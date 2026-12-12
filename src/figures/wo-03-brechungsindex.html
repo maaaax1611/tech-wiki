@@ -1,0 +1,43 @@
+<!-- title: Licht im Medium
+     lib: wo -->
+<figure class="fig">
+<canvas aria-label="Eine Welle läuft aus dem Vakuum in ein Medium mit Brechungsindex n. Im Medium ist die Wellenlänge um den Faktor n kürzer und die Welle langsamer, die Frequenz bleibt gleich." class="c-wo3" id="cv-wo3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo3-n">Brechungsindex n</label><output id="wo3-n-o"></output></div><input id="wo3-n" max="2.5" min="1" step="0.01" type="range" value="1.5"/></div>
+<button class="btn" id="wo3-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb.</b> Licht trifft senkrecht auf ein Medium (Reflexion vernachlässigt). Die Frequenz bleibt gleich, aber Geschwindigkeit und Wellenlänge sinken um den Faktor n: \(c = c_0/n\), \(\lambda = \lambda_0/n\). Beide Punkte markieren einen Wellenberg und laufen mit der jeweiligen Phasengeschwindigkeit. Werte: Wasser 1,33, Glas ca. 1,5, Diamant 2,42.</figcaption>
+</figure>
+<script>
+/* ---------- Licht im Medium ---------- */
+(() => {
+  const c = $('#cv-wo3'), inn = $('#wo3-n'), L0 = 1, XB = 4, X = 10; let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt * 0.5; },
+    draw() {
+      const { ctx, w, h } = fit(c), n = +inn.value, k0 = 2 * Math.PI / L0, om = k0; // c₀ = 1 Einheit pro Zeiteinheit
+      $('#wo3-n-o').textContent = nf(n, 2);
+      const x0 = 12, x1 = w - 12, sx = x => x0 + x / X * (x1 - x0), cy = h * 0.5, A = h * 0.22;
+      const phase = x => (x < XB ? k0 * x : k0 * XB + n * k0 * (x - XB)) - om * t;
+      ctx.fillStyle = rgba(tok('--accent'), 0.12); ctx.fillRect(sx(XB), 8, x1 - sx(XB), h - 16);
+      ctx.strokeStyle = tok('--rule'); ctx.beginPath(); ctx.moveTo(sx(XB), 8); ctx.lineTo(sx(XB), h - 8); ctx.stroke();
+      ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke();
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let x = 0; x <= X; x += X / 600) { const p = [sx(x), cy - A * Math.cos(phase(x))]; x ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.lineWidth = 1;
+      // je ein Wellenberg pro Bereich: phase = 2πm
+      const crest = (lo, hi) => { const m0 = Math.ceil(-om * t / (2 * Math.PI)); for (let mm = m0; mm < m0 + 80; mm++) { const p = 2 * Math.PI * mm + om * t; const x = p < k0 * XB ? p / k0 : XB + (p - k0 * XB) / (n * k0); if (x >= lo && x < hi) return x; } return null; };
+      const cA = crest(0.3, 0.3 + L0), cB = crest(XB + 0.3, XB + 0.3 + L0 / n);
+      ctx.fillStyle = tok('--hole');
+      for (const xc of [cA, cB]) if (xc !== null) { ctx.beginPath(); ctx.arc(sx(xc), cy - A, 5, 0, 2 * Math.PI); ctx.fill(); }
+      const brk = (xa, len, lab) => { const y = cy + A + 18; ctx.strokeStyle = tok('--fg'); ctx.beginPath(); ctx.moveTo(sx(xa), y - 4); ctx.lineTo(sx(xa), y + 4); ctx.moveTo(sx(xa), y); ctx.lineTo(sx(xa + len), y); ctx.moveTo(sx(xa + len), y - 4); ctx.lineTo(sx(xa + len), y + 4); ctx.stroke();
+        ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText(lab, sx(xa + len / 2), y + 18); };
+      brk(1, L0, 'λ₀'); brk(XB + 1, L0 / n, 'λ = λ₀/n');
+      ctx.font = `13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--muted');
+      ctx.fillText('Vakuum, n = 1', x0 + 4, 24); ctx.fillText(`Medium, n = ${nf(n, 2)}`, sx(XB) + 8, 24);
+      ctx.font = `12.5px ${MONO}`; ctx.fillStyle = tok('--fg');
+      ctx.fillText('c₀', x0 + 4, 42); ctx.fillText(`c = c₀/n = ${nf(1 / n, 2)} c₀`, sx(XB) + 8, 42);
+    }
+  });
+  inn.addEventListener('input', () => m.draw()); playBtn($('#wo3-play'), m); m.draw();
+})();
+</script>

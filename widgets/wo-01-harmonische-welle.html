@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonische Welle</title>
+<!-- Erzeugt von build.py aus src/figures/wo-01-harmonische-welle.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/wo.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Oben eine Momentaufnahme einer harmonischen Welle mit markierter Wellenlänge und einem mitlaufenden Wellenberg, unten die Schwingung an einem festen Ort über der Zeit mit markierter Periode." class="c-wo1" id="cv-wo1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo1-l">Wellenlänge λ</label><output id="wo1-l-o"></output></div><input id="wo1-l" max="2" min="0.5" step="0.05" type="range" value="1.2"/></div>
+<div class="ctrl"><div class="lab"><label for="wo1-f">Frequenz ν</label><output id="wo1-f-o"></output></div><input id="wo1-f" max="1" min="0.2" step="0.05" type="range" value="0.5"/></div>
+<div class="ctrl"><div class="lab"><label for="wo1-e">Anfangsphase ε</label><output id="wo1-e-o"></output></div><input id="wo1-e" max="2" min="0" step="0.05" type="range" value="0"/></div>
+<button class="btn" id="wo1-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 1</b> Harmonische Welle \(\psi(x,t) = A\sin(kx - \omega t + \varepsilon)\). Oben: Momentaufnahme über dem Ort, die Wellenlänge λ ist die räumliche Periode. Der rote Wellenberg wandert mit der Phasengeschwindigkeit \(v = \nu\lambda = \omega/k\). Unten: Schwingung am festen Ort \(x_0\) (blau) über der Zeit, die Periode ist \(\tau = 1/\nu\).</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/wo.js"></script>
+<script>
+/* ---------- Harmonische Welle ---------- */
+(() => {
+  const c = $('#cv-wo1'), il = $('#wo1-l'), iv = $('#wo1-f'), ie = $('#wo1-e'), X = 4, X0 = 1.5, TW = 4;
+  let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), L = +il.value, nu = +iv.value, eps = +ie.value * Math.PI, k = 2 * Math.PI / L, om = 2 * Math.PI * nu;
+      $('#wo1-l-o').textContent = `${nf(L, 2)} m`; $('#wo1-f-o').textContent = `${nf(nu, 2)} Hz`; $('#wo1-e-o').textContent = `${nf(+ie.value, 2)} π`;
+      const psi = (x, tt) => Math.sin(k * x - om * tt + eps);
+      // Ort
+      const f1 = frame(ctx, 0, 0, w, h * 0.55, { x0: 0, x1: X, y0: -1.5, y1: 1.5, xt: [0, 1, 2, 3, 4], yt: [-1, 0, 1], xl: 'Ort x (m)', yl: 'ψ(x, t)', l: 46, t: 18 });
+      clipBox(ctx, f1);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let x = 0; x <= X; x += X / 400) { const p = [f1.X(x), f1.Y(psi(x, t))]; x ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      // Wellenberge: kx - ωt + ε = π/2 + 2πn
+      const xc0 = ((((Math.PI / 2 - eps + om * t) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / k;
+      const xc = xc0 < 0.3 ? xc0 + L : xc0;
+      if (xc + L <= X) { // λ-Klammer zwischen zwei Bergen
+        const y = f1.Y(1.25); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1; ctx.beginPath();
+        ctx.moveTo(f1.X(xc), y + 4); ctx.lineTo(f1.X(xc), y - 4); ctx.moveTo(f1.X(xc), y); ctx.lineTo(f1.X(xc + L), y); ctx.moveTo(f1.X(xc + L), y + 4); ctx.lineTo(f1.X(xc + L), y - 4); ctx.stroke();
+        ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('λ', f1.X(xc + L / 2), y - 5);
+      }
+      ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(f1.X(xc), f1.Y(1), 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('v →', f1.X(xc) + 8, f1.Y(1) + 14);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f1.X(X0), f1.by); ctx.lineTo(f1.X(X0), f1.by + f1.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tok('--elec'); ctx.beginPath(); ctx.arc(f1.X(X0), f1.Y(psi(X0, t)), 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = tok('--elec'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('x₀', f1.X(X0), f1.by + f1.bh + 15);
+      // Zeit
+      const f2 = frame(ctx, 0, h * 0.57, w, h * 0.43, { x0: -TW, x1: 0, y0: -1.5, y1: 1.5, xt: [-4, -3, -2, -1, 0], yt: [-1, 0, 1], xl: 'Zeit relativ zu jetzt (s)', yl: 'ψ(x₀, t)', l: 46, t: 24 });
+      clipBox(ctx, f2);
+      ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 2; ctx.beginPath();
+      for (let s = -TW; s <= 0; s += TW / 300) { const p = [f2.X(s), f2.Y(psi(X0, t + s))]; s > -TW ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      const T = 1 / nu, t0 = (k * X0 + eps - Math.PI / 2) / om, tl = t0 + T * Math.floor((t - t0) / T); // letztes Maximum bei x₀
+      const a = tl - t - T >= -TW ? tl - t - T : null;
+      ctx.restore();
+      if (a !== null) { const y = f2.Y(-1.3); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1; ctx.beginPath();
+        ctx.moveTo(f2.X(a), y + 4); ctx.lineTo(f2.X(a), y - 4); ctx.moveTo(f2.X(a), y); ctx.lineTo(f2.X(a + T), y); ctx.moveTo(f2.X(a + T), y + 4); ctx.lineTo(f2.X(a + T), y - 4); ctx.stroke();
+        ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('τ', f2.X(a + T / 2), y - 5); }
+      ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right';
+      ctx.fillText(`k = ${nf(k, 2)} 1/m   ω = ${nf(om, 2)} 1/s   v = ${nf(nu * L, 2)} m/s`, f2.bx + f2.bw, h * 0.57 + 16);
+    }
+  });
+  [il, iv, ie].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#wo1-play'), m); m.draw();
+})();
+</script>
+</body>
+</html>

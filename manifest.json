@@ -8,7 +8,17 @@
   {
    "id": "physik",
    "title": "Physik",
-   "desc": "Röntgenphysik, Detektoren, CT-Rekonstruktion und MRT."
+   "desc": "Optik, Röntgenphysik, Detektoren, CT-Rekonstruktion und MRT.",
+   "groups": [
+    {
+     "id": "bildgebung",
+     "title": "Röntgen, CT und MRT"
+    },
+    {
+     "id": "optik",
+     "title": "Optik"
+    }
+   ]
   },
   {
    "id": "bildverarbeitung",
@@ -556,7 +566,8 @@
      "t": "Glossar",
      "a": true
     }
-   ]
+   ],
+   "group": "bildgebung"
   },
   {
    "id": "rekonstruktion",
@@ -621,7 +632,8 @@
      "t": "Formeln auf einen Blick",
      "a": true
     }
-   ]
+   ],
+   "group": "bildgebung"
   },
   {
    "id": "iterative-rekonstruktion",
@@ -684,7 +696,8 @@
      "t": "Befehle",
      "a": true
     }
-   ]
+   ],
+   "group": "bildgebung"
   },
   {
    "id": "photon-counting",
@@ -773,7 +786,133 @@
      "t": "Zahlen auf einen Blick",
      "a": true
     }
+   ],
+   "group": "bildgebung"
+  },
+  {
+   "id": "wellen",
+   "category": "physik",
+   "group": "optik",
+   "path": "physik/wellen-interferenz.html",
+   "title": "Wellen und Interferenz",
+   "desc": "Harmonische und räumliche Wellen, Licht als EM-Welle, Superposition, Schwebung sowie zeitliche und räumliche Kohärenz.",
+   "tags": [
+    "Optik",
+    "Photonik",
+    "Welle",
+    "Wellengleichung",
+    "Brechungsindex",
+    "Interferenz",
+    "Schwebung",
+    "Kohärenz",
+    "Kohärenzlänge",
+    "Laser"
+   ],
+   "sections": [
+    {
+     "id": "welle",
+     "n": "1",
+     "t": "Wellenbewegung",
+     "a": false
+    },
+    {
+     "id": "raum",
+     "n": "2",
+     "t": "Wellen im Raum",
+     "a": false
+    },
+    {
+     "id": "em",
+     "n": "3",
+     "t": "Licht als EM-Welle",
+     "a": false
+    },
+    {
+     "id": "superposition",
+     "n": "4",
+     "t": "Superposition",
+     "a": false
+    },
+    {
+     "id": "kohaerenz",
+     "n": "5",
+     "t": "Kohärenz",
+     "a": false
+    },
+    {
+     "id": "zeitlich",
+     "n": "6",
+     "t": "Zeitlich",
+     "a": false
+    },
+    {
+     "id": "oertlich",
+     "n": "7",
+     "t": "Räumlich",
+     "a": false
+    },
+    {
+     "id": "vier-faelle",
+     "n": "8",
+     "t": "Vier Fälle",
+     "a": false
+    }
    ]
+  },
+  {
+   "id": "beugung",
+   "category": "physik",
+   "group": "optik",
+   "path": "physik/beugung-aufloesung.html",
+   "title": "Beugung und Auflösung",
+   "desc": "Huygens-Fresnel, Beugung an Blenden, Fresnel- und Fraunhofer-Beugung, Airy-Scheibchen, Abbe und Rayleigh, Mikroskop, Wellenfrontmessung.",
+   "tags": [
+    "Optik",
+    "Beugung",
+    "Huygens",
+    "Airy",
+    "Abbe",
+    "Rayleigh",
+    "NA",
+    "Mikroskop",
+    "Shack-Hartmann"
+   ],
+   "status": "geplant"
+  },
+  {
+   "id": "gitter",
+   "category": "physik",
+   "group": "optik",
+   "path": "physik/gitter-interferometrie.html",
+   "title": "Gitter, Interferometrie, Spektroskopie",
+   "desc": "Mehrfachspalt und Gitter, spektrales Auflösungsvermögen, Faser-Bragg- und Blaze-Gitter, Michelson-Interferometer, Spektrographen, Hyperspektral-Imaging.",
+   "tags": [
+    "Optik",
+    "Gitter",
+    "Interferometer",
+    "Michelson",
+    "Spektrograph",
+    "Bragg",
+    "Hyperspektral"
+   ],
+   "status": "geplant"
+  },
+  {
+   "id": "polarisation",
+   "category": "physik",
+   "group": "optik",
+   "path": "physik/polarisation.html",
+   "title": "Polarisation",
+   "desc": "Lineare, zirkulare und elliptische Polarisation, Polarisatoren, Brewster-Winkel und Fresnel-Gleichungen, LCD, λ/4-Platte.",
+   "tags": [
+    "Optik",
+    "Polarisation",
+    "Brewster",
+    "Fresnel",
+    "LCD",
+    "Wellenplatte"
+   ],
+   "status": "geplant"
   },
   {
    "id": "mrt",
@@ -786,7 +925,8 @@
     "k-Raum",
     "Relaxation"
    ],
-   "status": "geplant"
+   "status": "geplant",
+   "group": "bildgebung"
   },
   {
    "id": "punktoperationen",
@@ -2019,6 +2159,62 @@
    "title": "Projektion, Sinogramm, Rekonstruktion",
    "interactive": true,
    "height": 580
+  },
+  {
+   "slug": "wo-01-harmonische-welle",
+   "page": "wellen-interferenz",
+   "title": "Harmonische Welle",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-02-ebene-kugelwelle",
+   "page": "wellen-interferenz",
+   "title": "Ebene Welle und Kugelwelle",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-03-brechungsindex",
+   "page": "wellen-interferenz",
+   "title": "Licht im Medium",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-04-schwebung",
+   "page": "wellen-interferenz",
+   "title": "Überlagerung und Schwebung",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-05-feste-phase",
+   "page": "wellen-interferenz",
+   "title": "Feste und zufällige Phasenbeziehung",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-06-zeitliche-kohaerenz",
+   "page": "wellen-interferenz",
+   "title": "Wellenzüge und zeitliche Kohärenz",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-07-raeumliche-kohaerenz",
+   "page": "wellen-interferenz",
+   "title": "Ausgedehnte Quelle und räumliche Kohärenz",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-08-vier-faelle",
+   "page": "wellen-interferenz",
+   "title": "Zeitliche und räumliche Kohärenz: vier Fälle",
+   "interactive": true,
+   "height": 640
   }
  ]
 }

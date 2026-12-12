@@ -1,0 +1,7 @@
+/* Zusatzstile der Seite physik/wellen-interferenz (nur, was page.css nicht schon enthält). */
+.c-wo1 { aspect-ratio: 2 / 1; } .c-wo2 { aspect-ratio: 2 / 1; } .c-wo3 { aspect-ratio: 2.6 / 1; } .c-wo4 { aspect-ratio: 2.4 / 1; }
+.c-wo5 { aspect-ratio: 2.4 / 1; } .c-wo6 { aspect-ratio: 1.9 / 1; } .c-wo7 { aspect-ratio: 2.1 / 1; } .c-wo8 { aspect-ratio: 1.75 / 1; }
+@media (max-width: 560px) {
+  .c-wo1 { aspect-ratio: 1.1 / 1; } .c-wo2 { aspect-ratio: 1.2 / 1; } .c-wo3 { aspect-ratio: 1.4 / 1; } .c-wo4 { aspect-ratio: 1.2 / 1; }
+  .c-wo5 { aspect-ratio: 1.2 / 1; } .c-wo6 { aspect-ratio: 1 / 1; } .c-wo7 { aspect-ratio: 0.8 / 1; } .c-wo8 { aspect-ratio: 1 / 1; }
+}
