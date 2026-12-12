@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weitere Abbildungsfehler</title>
+<!-- Erzeugt von build.py aus src/figures/li-07-abbildungsfehler.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/li.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Darstellung eines wählbaren Abbildungsfehlers: verzerrtes Gitter bei Verzeichnung, kometenförmiger Lichtfleck bei Koma, Lichtfleck an verschiedenen Fokuspositionen bei Astigmatismus, unterschiedlich scharfe Bildpunkte bei Bildfeldwölbung." class="c-li7" id="cv-li7" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li7-m">Fehler</label></div><select id="li7-m"><option value="dist">Verzeichnung</option><option value="feld">Bildfeldwölbung</option><option value="koma">Koma</option><option value="astig">Astigmatismus</option></select></div>
+<div class="ctrl"><div class="lab"><label for="li7-s" id="li7-l">Stärke</label><output id="li7-s-o"></output></div><input id="li7-s" max="1" min="-1" step="0.01" type="range" value="-0.6"/></div>
+</div>
+<figcaption><b>Abb. 6</b> Schematische Darstellungen. <b>Verzeichnung:</b> Der Abbildungsmaßstab ändert sich mit dem Abstand zur Bildmitte, gerade Linien werden tonnen- oder kissenförmig gebogen; das Bild ist scharf, aber geometrisch falsch. <b>Bildfeldwölbung:</b> Eine Ebene wird auf eine gekrümmte Fläche abgebildet, auf einem ebenen Sensor ist nur die Mitte oder ein Ring scharf. <b>Koma:</b> sphärische Aberration bei schrägem Lichteinfall, der Lichtfleck wird kometenförmig. <b>Astigmatismus:</b> unterschiedliche Brechkraft in x- und y-Richtung, statt eines Punkts entstehen zwei zueinander senkrechte Brennlinien.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/li.js"></script>
+<script>
+/* ---------- Abbildungsfehler ---------- */
+(() => {
+  const c = $('#cv-li7'), im = $('#li7-m'), is = $('#li7-s');
+  const LAB = { dist: 'Verzeichnung k', feld: 'Sensorposition', koma: 'Feldwinkel', astig: 'Fokusposition' };
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), mode = im.value, s = +is.value; $('#li7-l').textContent = LAB[mode]; $('#li7-s-o').textContent = nf(s, 2);
+      const S = Math.min(w, h) * 0.86, ox = (w - S) / 2, oy = (h - S) / 2 + 8, cx = w / 2, cy = oy + S / 2;
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left';
+      if (mode === 'dist') {
+        const k = 0.3 * s, map = (x, y) => { const r2 = x * x + y * y, q = 1 + k * r2; return [cx + x * q * S / 2.4, cy - y * q * S / 2.4]; };
+        ctx.strokeStyle = rgba(tok('--muted'), 0.4); ctx.lineWidth = 1; for (let i = -4; i <= 4; i++) { const v = i / 4; ctx.beginPath(); ctx.moveTo(cx + v * S / 2.4, cy - S / 2.4); ctx.lineTo(cx + v * S / 2.4, cy + S / 2.4); ctx.moveTo(cx - S / 2.4, cy - v * S / 2.4); ctx.lineTo(cx + S / 2.4, cy - v * S / 2.4); ctx.stroke(); }
+        ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 1.8;
+        for (let i = -4; i <= 4; i++) { const v = i / 4; for (const vert of [0, 1]) { ctx.beginPath(); for (let j = 0; j <= 40; j++) { const u = -1 + j / 20, p = vert ? map(v, u) : map(u, v); j ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); } }
+        ctx.fillStyle = tok('--fg'); ctx.fillText(Math.abs(s) < 0.02 ? 'keine Verzeichnung' : s < 0 ? 'tonnenförmig' : 'kissenförmig', 10, 18);
+      } else if (mode === 'feld') {
+        const pos = (s + 1) / 2; // Sensor von der Mitte (0) bis zum Rand (1) scharf
+        for (let i = -4; i <= 4; i++) for (let j = -3; j <= 3; j++) { const x = i / 4, y = j / 3 * 0.75, r2 = (x * x + y * y) / 1.56, blur = 2 + 26 * Math.abs(r2 - pos * 0.9);
+          const g = ctx.createRadialGradient(cx + x * S / 2.2, cy - y * S / 2.2, 0, cx + x * S / 2.2, cy - y * S / 2.2, blur); g.addColorStop(0, rgba(tok('--accent'), Math.min(1, 6 / blur))); g.addColorStop(1, rgba(tok('--accent'), 0));
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx + x * S / 2.2, cy - y * S / 2.2, blur, 0, 2 * Math.PI); ctx.fill(); }
+        ctx.fillStyle = tok('--fg'); ctx.fillText(pos < 0.1 ? 'Sensor im Mittenfokus: Rand unscharf' : pos > 0.85 ? 'Sensor im Randfokus: Mitte unscharf' : 'scharfer Ring, Mitte und Rand unscharf', 10, 18);
+      } else if (mode === 'koma') {
+        const a = (s + 1) / 2, k = 6 + 60 * a;
+        ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(cx - S / 2, cy); ctx.lineTo(cx + S / 2, cy); ctx.moveTo(cx, cy - S / 2); ctx.lineTo(cx, cy + S / 2); ctx.stroke();
+        for (let ri = 1; ri <= 8; ri++) { const rho = ri / 8; for (let p = 0; p < 48; p++) { const ph = p / 48 * 2 * Math.PI, x = k * rho * rho * (2 + Math.cos(2 * ph)) - k, y = k * rho * rho * Math.sin(2 * ph); ctx.fillStyle = `rgba(${Math.round(60 + 190 * rho)},${Math.round(90 - 40 * rho)},${Math.round(220 - 160 * rho)},0.8)`; ctx.beginPath(); ctx.arc(cx + x, cy - y, 1.8, 0, 2 * Math.PI); ctx.fill(); } }
+        ctx.fillStyle = tok('--fg'); ctx.fillText('Lichtfleck eines Punkts außerhalb der Achse', 10, 18);
+        ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.fillText('Farbe: Pupillenmitte blau → Pupillenrand rot', 10, h - 10);
+      } else {
+        const z = s, ax = Math.abs(z + 0.5), ay = Math.abs(z - 0.5), R = S * 0.32;
+        ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(cx - S / 2, cy); ctx.lineTo(cx + S / 2, cy); ctx.moveTo(cx, cy - S / 2); ctx.lineTo(cx, cy + S / 2); ctx.stroke();
+        for (let ri = 1; ri <= 8; ri++) for (let p = 0; p < 48; p++) { const ph = p / 48 * 2 * Math.PI, rho = ri / 8; ctx.fillStyle = rgba(tok('--accent'), 0.8); ctx.beginPath(); ctx.arc(cx + R * rho * ax * Math.cos(ph), cy - R * rho * ay * Math.sin(ph), 1.8, 0, 2 * Math.PI); ctx.fill(); }
+        ctx.fillStyle = tok('--fg'); ctx.fillText(Math.abs(z + 0.5) < 0.05 ? 'senkrechte Brennlinie' : Math.abs(z - 0.5) < 0.05 ? 'waagrechte Brennlinie' : Math.abs(z) < 0.05 ? 'Kreis kleinster Verwirrung' : 'elliptischer Fleck', 10, 18);
+      }
+    }
+  });
+  im.addEventListener('change', () => { is.value = im.value === 'dist' ? -0.6 : im.value === 'astig' ? 0.5 : 0.2; m.draw(); }); is.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

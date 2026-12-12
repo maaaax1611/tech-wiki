@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System aus zwei dünnen Linsen</title>
+<!-- Erzeugt von build.py aus src/figures/li-04-linsensystem.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/li.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Zwei dünne Linsen im einstellbaren Abstand. Parallele Strahlen laufen durch beide Linsen und schneiden sich im Brennpunkt des Systems. Gestrichelt die Ersatzlinse mit derselben effektiven Brennweite." class="c-li4" id="cv-li4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li4-p">Voreinstellung</label></div><select id="li4-p"><option value="">frei</option><option value="sz">Sammel + Zerstreu</option><option value="kep">Fernrohr</option><option value="touch">d = 0</option></select></div>
+<div class="ctrl"><div class="lab"><label for="li4-1">f₁</label><output id="li4-1-o"></output></div><input id="li4-1" max="150" min="-150" step="1" type="range" value="80"/></div>
+<div class="ctrl"><div class="lab"><label for="li4-2">f₂</label><output id="li4-2-o"></output></div><input id="li4-2" max="150" min="-150" step="1" type="range" value="60"/></div>
+<div class="ctrl"><div class="lab"><label for="li4-d">Abstand d</label><output id="li4-d-o"></output></div><input id="li4-d" max="250" min="0" step="1" type="range" value="40"/></div>
+</div>
+<figcaption><b>Abb. 4</b> Paraxiale Strahlen durch zwei dünne Linsen. Das System wirkt wie eine einzige Linse mit der effektiven Brennweite \(\frac{1}{f_s} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}\); ihre Lage (Hauptebene, gestrichelt) liegt um \(f_s\) vor dem Systembrennpunkt. Für d = 0 addieren sich die Brechkräfte. Eine Sammel- und eine Zerstreuungslinse mit gleichem |f| ergeben für 0 &lt; d &lt; f immer eine Sammellinse, \(f_s = f^2/d\). Für d = f₁ + f₂ verlassen parallele Strahlen das System wieder parallel (Fernrohr, \(f_s = \infty\)).</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/li.js"></script>
+<script>
+/* ---------- Linsensystem ---------- */
+(() => {
+  const c = $('#cv-li4'), ip = $('#li4-p'), i1 = $('#li4-1'), i2 = $('#li4-2'), id = $('#li4-d');
+  const fix = v => Math.abs(v) < 10 ? (v < 0 ? -10 : 10) : v;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), f1 = fix(+i1.value), f2 = fix(+i2.value), d = +id.value;
+      $('#li4-1-o').textContent = `${f1} mm`; $('#li4-2-o').textContent = `${f2} mm`; $('#li4-d-o').textContent = `${d} mm`;
+      const P = 1 / f1 + 1 / f2 - d / (f1 * f2), fs = Math.abs(P) < 1e-9 ? Infinity : 1 / P;
+      const span = 420, sc = w / span, x1 = w * 0.22, X = x => x1 + x * sc, cy = h * 0.55, Y = y => cy - y * sc * 1.6, lh = Math.min(h * 0.42, 40 * sc * 1.6);
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      const lens = (x, f, lab) => { ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(x), cy - lh); ctx.lineTo(X(x), cy + lh); ctx.stroke();
+        for (const s of [-1, 1]) { const y = cy + s * lh, k = f > 0 ? -s : s; ctx.beginPath(); ctx.moveTo(X(x) - 6, y + k * 8); ctx.lineTo(X(x), y); ctx.lineTo(X(x) + 6, y + k * 8); ctx.stroke(); }
+        ctx.fillStyle = tok('--muted'); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab, X(x), cy - lh - 8); };
+      lens(0, f1, 'L₁'); lens(d, f2, 'L₂');
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+      let bfp = null;
+      for (const y0 of [-14, -7, 7, 14]) { let y = y0, s = 0; const pts = [[-(x1 / sc), y]]; pts.push([0, y]); s -= y / f1; y = y + s * d; pts.push([d, y]); s -= y / f2; const L = span; pts.push([d + L, y + s * L]);
+        ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 1.7; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke();
+        if (Math.abs(s) > 1e-9) { bfp = d - y / s; if (bfp < d) { ctx.setLineDash([4, 3]); ctx.strokeStyle = rgba(tok('--hole'), 0.45); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(d), Y(y)); ctx.lineTo(X(bfp), Y(0)); ctx.stroke(); ctx.setLineDash([]); } }
+        if (isFinite(fs)) { const hp = bfp - fs; ctx.setLineDash([2, 4]); ctx.strokeStyle = rgba(tok('--accent'), 0.6); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(-(x1 / sc)), Y(y0)); ctx.lineTo(X(hp), Y(y0)); ctx.lineTo(X(bfp), Y(0)); ctx.stroke(); ctx.setLineDash([]); } }
+      if (isFinite(fs) && bfp !== null) { const hp = bfp - fs; ctx.setLineDash([6, 4]); ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(hp), cy - lh * 0.8); ctx.lineTo(X(hp), cy + lh * 0.8); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = tok('--accent'); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText('H′', X(hp), cy + lh * 0.8 + 14);
+        ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(X(bfp), cy, 4, 0, 2 * Math.PI); ctx.fill(); ctx.fillText("F'", X(bfp), cy + 18); }
+      ctx.restore();
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = !isFinite(fs) ? tok('--bin2') : fs > 0 ? tok('--accent') : tok('--hole');
+      ctx.fillText(!isFinite(fs) ? 'afokal: parallel rein, parallel raus' : fs > 0 ? 'wirkt als Sammellinse' : 'wirkt als Zerstreuungslinse', 10, 18);
+      ctx.font = `12.5px ${MONO}`; ctx.fillStyle = tok('--fg'); ctx.fillText(isFinite(fs) ? `f_s = ${nf(fs, 1)} mm` : 'f_s = ∞', 10, 36);
+    }
+  });
+  ip.addEventListener('change', () => { const v = ip.value; if (v === 'sz') { i1.value = 80; i2.value = -80; id.value = 40; } if (v === 'kep') { i1.value = 120; i2.value = 40; id.value = 160; } if (v === 'touch') { id.value = 0; } m.draw(); });
+  [i1, i2, id].forEach(i => i.addEventListener('input', () => { ip.value = ''; m.draw(); })); m.draw();
+})();
+</script>
+</body>
+</html>

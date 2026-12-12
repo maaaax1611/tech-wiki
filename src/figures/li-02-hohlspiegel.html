@@ -1,0 +1,38 @@
+<!-- title: Hohlspiegel
+     lib: li -->
+<figure class="fig">
+<canvas aria-label="Parallele Strahlen treffen auf einen kugelförmigen oder parabolischen Hohlspiegel. Beim Kugelspiegel treffen sich achsnahe Strahlen im Brennpunkt bei r halbe, randnahe Strahlen schneiden die Achse näher am Spiegel. Beim Parabolspiegel treffen sich alle im Brennpunkt." class="c-li2" id="cv-li2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li2-a">Öffnung (Anteil von r)</label><output id="li2-a-o"></output></div><input id="li2-a" max="0.95" min="0.1" step="0.01" type="range" value="0.7"/></div>
+<div class="ctrl"><div class="lab"><label for="li2-s">Spiegelform</label></div><select id="li2-s"><option value="k">Kugel</option><option value="p">Parabol</option></select></div>
+</div>
+<figcaption><b>Abb.</b> Ein Hohlspiegel bündelt parallele Strahlen wie eine Sammellinse. Für kleine Winkel folgt aus dem Reflexionsgesetz \(\sin\alpha = h/r \approx \alpha\) und \(\tan 2\alpha = h/f' \approx 2\alpha\) die Brennweite \(f = r/2\). Beim Kugelspiegel gilt das nur achsnah; Randstrahlen schneiden die Achse näher am Spiegel (sphärische Aberration). Ein Parabolspiegel bündelt alle achsparallelen Strahlen exakt in einem Punkt.</figcaption>
+</figure>
+<script>
+/* ---------- Hohlspiegel ---------- */
+(() => {
+  const c = $('#cv-li2'), ia = $('#li2-a'), is = $('#li2-s');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), A = +ia.value, par = is.value === 'p'; $('#li2-a-o').textContent = nf(A, 2);
+      const r = Math.min(h * 0.46, w * 0.75), V = w - 20, cy = h / 2, C = V - r, f = r / 2;
+      ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      const xs = y => par ? V - y * y / (4 * f) : C + Math.sqrt(Math.max(0, r * r - y * y));
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 3; ctx.beginPath(); for (let y = -r * 0.97; y <= r * 0.97; y += 2) { const p = [xs(y), cy - y]; y > -r * 0.97 ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+      const N = 9; let xmin = Infinity, xmax = -Infinity;
+      for (let i = 0; i < N; i++) { const y = -A * r + 2 * A * r * i / (N - 1); if (Math.abs(y) < 1) continue; const P = [xs(y), cy - y];
+        const nrm = par ? (() => { const g = [1, y / (2 * f)], L = Math.hypot(...g); return [-g[0] / L, g[1] / L]; })() : [(C - P[0]) / r, (cy - P[1]) / r];
+        const d = reflect([1, 0], nrm), q = Math.abs(y) / (A * r);
+        ctx.strokeStyle = rgba(tok('--hole'), 0.4 + 0.6 * q); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, P[1]); ctx.lineTo(...P); const L = (P[0] - (V - 1.7 * f)) / Math.max(1e-6, -d[0]); ctx.lineTo(P[0] + d[0] * L, P[1] + d[1] * L); ctx.stroke();
+        const tx = (cy - P[1]) / d[1]; const xc = P[0] + d[0] * tx; xmin = Math.min(xmin, xc); xmax = Math.max(xmax, xc); }
+      ctx.restore();
+      for (const [x, lab] of [[V - f, 'F'], [C, 'M']]) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(x, cy, 4, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab, x, cy + 18); }
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(par ? 'alle Strahlen treffen sich in F' : `Randstrahlen schneiden die Achse bis ${nf((xmax - (V - f)) / r * 100, 1)} % von r näher am Spiegel als F`, 10, 18);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.fillText('M: Krümmungsmittelpunkt, F: Brennpunkt bei r/2', 10, h - 10);
+    }
+  });
+  ia.addEventListener('input', () => m.draw()); is.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
