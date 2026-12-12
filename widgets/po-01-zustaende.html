@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polarisationszustände</title>
+<!-- Erzeugt von build.py aus src/figures/po-01-zustaende.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/po.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Links der elektrische Feldvektor entlang der Ausbreitungsrichtung in Schrägansicht, rechts die Spitze des Feldvektors in Blickrichtung gegen die Ausbreitung. Je nach Amplitudenverhältnis und Phase entsteht eine Linie, ein Kreis oder eine Ellipse; bei unpolarisiertem Licht springt die Richtung zufällig." class="c-po1" id="cv-po1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po1-p">Voreinstellung</label></div><select id="po1-p"><option value="lin">linear (Δφ = 0)</option><option value="lin2">linear (Δφ = π)</option><option value="L">linkszirkular</option><option value="R">rechtszirkular</option><option value="ell" selected>elliptisch</option><option value="un">unpolarisiert</option></select></div>
+<div class="ctrl"><div class="lab"><label for="po1-a">Amplitudenverhältnis E₀y/E₀x</label><output id="po1-a-o"></output></div><input id="po1-a" max="2" min="0" step="0.01" type="range" value="0.6"/></div>
+<div class="ctrl"><div class="lab"><label for="po1-f">Phasendifferenz Δφ</label><output id="po1-f-o"></output></div><input id="po1-f" max="1" min="-1" step="0.01" type="range" value="0.3"/></div>
+<button class="btn" id="po1-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 1</b> Licht als Überlagerung zweier senkrecht zueinander schwingender Teilwellen, \(E_x = E_{0x}\cos(kz-\omega t)\) und \(E_y = E_{0y}\cos(kz-\omega t+\Delta\varphi)\). Rechts der Blick gegen die Ausbreitungsrichtung (die Welle kommt auf den Betrachter zu). <b>Linear</b> für Δφ = 0 oder π, <b>zirkular</b> für gleiche Amplituden und Δφ = ±π/2 (+π/2 linksdrehend), sonst <b>elliptisch</b>. Bei <b>unpolarisiertem</b> Licht ändert sich die Richtung ständig und unvorhersagbar.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/po.js"></script>
+<script>
+/* ---------- Polarisationszustände ---------- */
+(() => {
+  const c = $('#cv-po1'), ip = $('#po1-p'), ia = $('#po1-a'), iff = $('#po1-f'), Z = 3;
+  let t = 0; const trail = []; const rnd = []; for (let i = 0; i < 4000; i++) rnd.push([Math.random() * Math.PI, 0.6 + 0.4 * Math.random()]);
+  const PRE = { lin: [1, 0], lin2: [0.7, 1], L: [1, 0.5], R: [1, -0.5], ell: [0.6, 0.3] };
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), un = ip.value === 'un', r = +ia.value, phi = +iff.value * Math.PI, narrow = w < 560;
+      ia.disabled = iff.disabled = un;
+      $('#po1-a-o').textContent = un ? '–' : nf(r, 2); $('#po1-f-o').textContent = un ? '–' : `${nf(+iff.value, 2)} π`;
+      const ax = 1 / Math.max(1, r), ay = r / Math.max(1, r), om = 2 * Math.PI * 0.5;
+      const seg = u => rnd[((Math.floor(u / 0.25) % 4000) + 4000) % 4000]; // unpolarisiert: Richtung je Wellenzug-Stück
+      const E = (z, tt) => { const p = 2 * Math.PI * z - om * tt; if (un) { const [a, A] = seg(z - om * tt / (2 * Math.PI)); const v = A * Math.cos(p); return [v * Math.cos(a), v * Math.sin(a)]; } return [ax * Math.cos(p), ay * Math.cos(p + phi)]; };
+      // Schrägansicht
+      const sw = narrow ? w : w * 0.6, sh = narrow ? h * 0.5 : h, x0 = 30, x1 = sw - 20, cy = sh * 0.52, A = Math.min(sh * 0.3, 70), X = z => x0 + z / Z * (x1 - x0);
+      const P = (z, ex, ey) => [X(z) - ex * A * 0.55, cy - ey * A + ex * A * 0.35];
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1 + 6, cy); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(x1 + 14, cy); ctx.lineTo(x1 + 4, cy - 4); ctx.lineTo(x1 + 4, cy + 4); ctx.fill();
+      ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText('z', x1 + 12, cy + 16);
+      const ax0 = P(0, 0, 0); ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(...P(0, -1.1, 0)); ctx.lineTo(...P(0, 1.1, 0)); ctx.moveTo(...P(0, 0, -1.1)); ctx.lineTo(...P(0, 0, 1.1)); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.textAlign = 'left'; ctx.fillText('y', ax0[0] + 4, cy - A * 1.1); ctx.fillText('x', P(0, 1.15, 0)[0] - 10, P(0, 1.15, 0)[1] + 4);
+      ctx.strokeStyle = rgba(tok('--accent'), 0.5); ctx.lineWidth = 1;
+      for (let z = 0; z <= Z; z += 0.06) { const [ex, ey] = E(z, t); ctx.beginPath(); ctx.moveTo(X(z), cy); ctx.lineTo(...P(z, ex, ey)); ctx.stroke(); }
+      if (!un) { ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath(); for (let z = 0; z <= Z; z += 0.01) { const p = P(z, ...E(z, t)); z ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      // Blick gegen die Ausbreitung (Betrachter bei z > 0, x nach rechts, y nach oben)
+      const qx = narrow ? w / 2 : sw + (w - sw) / 2, qy = narrow ? sh + (h - sh) / 2 + 4 : h / 2 + 6, R = Math.min(narrow ? w : w - sw, narrow ? h - sh : h) * 0.36;
+      ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(qx - R * 1.15, qy); ctx.lineTo(qx + R * 1.15, qy); ctx.moveTo(qx, qy - R * 1.15); ctx.lineTo(qx, qy + R * 1.15); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('x', qx + R * 1.15 - 6, qy + 14); ctx.fillText('y', qx + 5, qy - R * 1.15 + 8);
+      const [ex, ey] = E(0, t);
+      if (un) { trail.push([ex, ey]); if (trail.length > 60) trail.shift(); trail.forEach(([a, b], i) => { ctx.fillStyle = rgba(tok('--accent'), (i + 1) / trail.length * 0.8); ctx.beginPath(); ctx.arc(qx + a * R, qy - b * R, 2, 0, 2 * Math.PI); ctx.fill(); }); }
+      else { ctx.strokeStyle = rgba(tok('--accent'), 0.45); ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const p = i / 120 * 2 * Math.PI; const a = ax * Math.cos(p), b = ay * Math.cos(p + phi); i ? ctx.lineTo(qx + a * R, qy - b * R) : ctx.moveTo(qx + a * R, qy - b * R); } ctx.stroke(); ctx.setLineDash([]); }
+      arrow(ctx, qx, qy, qx + ex * R, qy - ey * R, tok('--hole'), 2.5, 9);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(un ? 'unpolarisiert' : polState(ax, ay, phi), qx, narrow ? sh + 16 : 16);
+      if (!narrow) { ctx.font = `12px ${DISP}`; ctx.fillStyle = tok('--muted'); ctx.fillText('Blick gegen die Ausbreitung', qx, h - 6); }
+    }
+  });
+  ip.addEventListener('change', () => { const p = PRE[ip.value]; if (p) { ia.value = p[0]; iff.value = p[1]; } trail.length = 0; m.draw(); });
+  [ia, iff].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#po1-play'), m); m.draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!-- title: Verzögerungsplatte (λ/4 und λ/2)
+     lib: po -->
+<figure class="fig">
+<canvas aria-label="Links die x- und y-Komponente des Feldes beim Durchgang durch eine doppelbrechende Platte; in der Platte bleibt die y-Komponente zurück. Rechts die Polarisation hinter der Platte: bei einer Verzögerung von einer Viertelwellenlänge wird linear polarisiertes Licht zirkular." class="c-po5" id="cv-po5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po5-g">Verzögerung Γ</label><output id="po5-g-o"></output></div><input id="po5-g" max="1" min="0" step="0.005" type="range" value="0.25"/></div>
+<div class="ctrl"><div class="lab"><label for="po5-a">Eingangspolarisation zur schnellen Achse</label><output id="po5-a-o"></output></div><input id="po5-a" max="90" min="0" step="1" type="range" value="45"/></div>
+<button class="btn" id="po5-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb.</b> Eine doppelbrechende Platte hat zwei Achsen mit verschiedenen Brechungsindizes. Die Komponente entlang der langsamen Achse (y) bleibt gegenüber der schnellen (x) um die Verzögerung Γ zurück. Bei Γ = λ/4 und 45° Eingangspolarisation entsteht aus linearer zirkulare Polarisation (<b>λ/4-Platte</b>), bei Γ = λ/2 wird die Polarisationsrichtung gespiegelt (<b>λ/2-Platte</b>). Eine zweite λ/4-Platte macht aus zirkularem wieder lineares Licht.</figcaption>
+</figure>
+<script>
+/* ---------- Verzögerungsplatte ---------- */
+(() => {
+  const c = $('#cv-po5'), ig = $('#po5-g'), ia = $('#po5-a'); let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), G = +ig.value, al = +ia.value * Math.PI / 180, narrow = w < 560;
+      $('#po5-g-o').textContent = `${nf(G, 3)} λ`; $('#po5-a-o').textContent = `${ia.value}°`;
+      const ax = Math.cos(al), ay = Math.sin(al), om = 2 * Math.PI * 0.5, Z = 6, z1 = 1.8, z2 = 4.2;
+      const ret = z => z < z1 ? 0 : z > z2 ? G : G * (z - z1) / (z2 - z1); // aufgelaufene Verzögerung in λ
+      const sw = narrow ? w : w * 0.6, sh = narrow ? h * 0.55 : h, x0 = 34, x1 = sw - 10, X = z => x0 + z / Z * (x1 - x0), A = Math.min(sh * 0.16, 40), yx = sh * 0.3, yy = sh * 0.72;
+      ctx.fillStyle = rgba(tok('--elec'), 0.12); ctx.fillRect(X(z1), 8, X(z2) - X(z1), sh - 16);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('doppelbrechende Platte', (X(z1) + X(z2)) / 2, 20);
+      for (const [cy, amp, col, lab, fn] of [[yx, ax, tok('--accent'), 'Ex (schnell)', z => 0], [yy, ay, tok('--hole'), 'Ey (langsam)', z => ret(z)]]) {
+        ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for (let z = 0; z <= Z; z += 0.02) { const p = [X(z), cy - A * amp * Math.cos(2 * Math.PI * (z - fn(z)) - om * t)]; z ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+        ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.fillText(lab, x0, cy - A - 6);
+      }
+      // Polarisation hinter der Platte
+      const phi = -2 * Math.PI * G; // y hinkt hinterher
+      const qx = narrow ? w / 2 : sw + (w - sw) / 2, qy = narrow ? sh + (h - sh) / 2 + 8 : h / 2 + 8, R = Math.min(narrow ? w : w - sw, narrow ? h - sh : h) * 0.34;
+      ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(qx - R * 1.15, qy); ctx.lineTo(qx + R * 1.15, qy); ctx.moveTo(qx, qy - R * 1.15); ctx.lineTo(qx, qy + R * 1.15); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.textAlign = 'left'; ctx.fillText('x', qx + R * 1.15 - 6, qy + 14); ctx.fillText('y', qx + 5, qy - R * 1.15 + 8);
+      ctx.strokeStyle = rgba(tok('--muted'), 0.6); ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(qx - ax * R, qy + ay * R); ctx.lineTo(qx + ax * R, qy - ay * R); ctx.stroke();
+      ctx.strokeStyle = rgba(tok('--accent'), 0.5); ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const p = i / 120 * 2 * Math.PI; const pt = [qx + ax * Math.cos(p) * R, qy - ay * Math.cos(p + phi) * R]; i ? ctx.lineTo(...pt) : ctx.moveTo(...pt); } ctx.stroke(); ctx.setLineDash([]);
+      const p = -om * t; arrow(ctx, qx, qy, qx + ax * Math.cos(p) * R, qy - ay * Math.cos(p + phi) * R, tok('--hole'), 2.5, 9);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(polState(ax, ay, phi), qx, narrow ? sh + 18 : 18);
+      ctx.font = `12px ${DISP}`; ctx.fillStyle = tok('--muted'); if (!narrow) ctx.fillText('hinter der Platte (gestrichelt: Eingang)', qx, h - 6);
+    }
+  });
+  [ig, ia].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#po5-play'), m); m.draw();
+})();
+</script>

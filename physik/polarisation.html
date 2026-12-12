@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polarisation</title>
+<!-- Erzeugt von build.py aus src/pages/physik/polarisation.md. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/po.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" aria-label="Inhalt">
+    <div class="eyebrow">Inhalt</div>
+    <ol>
+      <li><a href="#ueberblick"><span class="n">0</span><span>Überblick</span></a></li>
+      <li class="lv">Grundlagen</li>
+      <li><a href="#zustaende"><span class="n">1</span><span>Polarisationszustände</span></a></li>
+      <li><a href="#erzeugung"><span class="n">2</span><span>Erzeugung</span></a></li>
+      <li class="lv">Anwendungen</li>
+      <li><a href="#lcd"><span class="n">3</span><span>LCD</span></a></li>
+      <li><a href="#wellenplatte"><span class="n">4</span><span>λ/4-Platte</span></a></li>
+    </ol>
+  </nav>
+  <main>
+    <header id="ueberblick">
+      <p class="backlink"><a href="../index.html">← Wiki</a> · <a href="../index.html#physik">Physik</a></p>
+      <div class="topbar"><div class="eyebrow">Physik · Optik</div>
+        <div class="theme" role="group" aria-label="Darstellung"><button type="button" data-t="light">Hell</button><button type="button" data-t="dark">Dunkel</button><button type="button" data-t="system">System</button></div></div>
+      <h1>Polarisation</h1>
+      <p class="lede">Licht ist eine transversale elektromagnetische Welle (siehe <a href="wellen-interferenz.html#em">Wellen und Interferenz</a>). Die <strong>Polarisation</strong> beschreibt, in welche Richtung der elektrische Feldvektor schwingt. Betrachtet wird nur <span class="arithmatex">\(\vec E\)</span>, denn <span class="arithmatex">\(\vec B\)</span> steht immer senkrecht dazu. Alles hier gilt für elektromagnetische Wellen von Röntgen- bis Radiowellen, „Licht“ steht stellvertretend.</p>
+    </header>
+    <details class="toc-mobile"><summary><span class="lab">Inhalt</span><span class="cur"></span></summary><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#zustaende"><span class="n">1</span><span>Polarisationszustände</span></a></li><li><a href="#erzeugung"><span class="n">2</span><span>Erzeugung</span></a></li><li><a href="#lcd"><span class="n">3</span><span>LCD</span></a></li><li><a href="#wellenplatte"><span class="n">4</span><span>λ/4-Platte</span></a></li></ol></details>
+<section id="zustaende">
+<div class="step"><b>1</b><span class="eyebrow">Grundlagen</span></div>
+<h2>Polarisationszustände</h2>
+<p>Für eine Welle in z-Richtung zerlegt man das Feld in zwei senkrechte Teilwellen:</p>
+<div class="eq">\[
+\vec E = \vec e_x\,E_{0x}\cos(kz - \omega t) + \vec e_y\,E_{0y}\cos(kz - \omega t + \Delta\varphi)
+\]</div>
+<p>Je nach Amplituden und Phasendifferenz Δφ ergeben sich verschiedene Zustände:</p>
+<ul class="tight">
+<li><strong>Linear:</strong> Δφ = 0, ±2π, … (Feld schwingt im 1. und 3. Quadranten) oder Δφ = ±π, ±3π, … (2. und 4. Quadrant). Der Feldvektor schwingt in einer festen Ebene.</li>
+<li><strong>Zirkular:</strong> gleiche Amplituden und Δφ = ±π/2 + 2mπ. Der Feldvektor rotiert mit konstanter Länge. Für Δφ = +π/2 ist das Licht <strong>linkszirkular</strong> (Drehung gegen den Uhrzeigersinn), für Δφ = −π/2 <strong>rechtszirkular</strong> (im Uhrzeigersinn), jeweils mit Blick gegen die Ausbreitungsrichtung.</li>
+<li><strong>Elliptisch:</strong> beliebige Amplituden und Phasendifferenz, aber eine feste Phasenbeziehung. Linear und zirkular sind Spezialfälle davon. Elliptisches Licht entsteht auch, wenn man zirkular und linear polarisiertes Licht überlagert.</li>
+<li><strong>Unpolarisiert:</strong> Viele angeregte Elektronen senden zu zufälligen Zeitpunkten Photonen mit zufällig orientiertem Feldvektor aus. In der Summe ändert sich die Richtung ständig und unvorhersagbar.</li>
+</ul>
+<figure class="fig">
+<canvas aria-label="Links der elektrische Feldvektor entlang der Ausbreitungsrichtung in Schrägansicht, rechts die Spitze des Feldvektors in Blickrichtung gegen die Ausbreitung. Je nach Amplitudenverhältnis und Phase entsteht eine Linie, ein Kreis oder eine Ellipse; bei unpolarisiertem Licht springt die Richtung zufällig." class="c-po1" id="cv-po1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po1-p">Voreinstellung</label></div><select id="po1-p"><option value="lin">linear (Δφ = 0)</option><option value="lin2">linear (Δφ = π)</option><option value="L">linkszirkular</option><option value="R">rechtszirkular</option><option selected="" value="ell">elliptisch</option><option value="un">unpolarisiert</option></select></div>
+<div class="ctrl"><div class="lab"><label for="po1-a">Amplitudenverhältnis E₀y/E₀x</label><output id="po1-a-o"></output></div><input id="po1-a" max="2" min="0" step="0.01" type="range" value="0.6"/></div>
+<div class="ctrl"><div class="lab"><label for="po1-f">Phasendifferenz Δφ</label><output id="po1-f-o"></output></div><input id="po1-f" max="1" min="-1" step="0.01" type="range" value="0.3"/></div>
+<button class="btn" id="po1-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 1</b> Licht als Überlagerung zweier senkrecht zueinander schwingender Teilwellen, \(E_x = E_{0x}\cos(kz-\omega t)\) und \(E_y = E_{0y}\cos(kz-\omega t+\Delta\varphi)\). Rechts der Blick gegen die Ausbreitungsrichtung (die Welle kommt auf den Betrachter zu). <b>Linear</b> für Δφ = 0 oder π, <b>zirkular</b> für gleiche Amplituden und Δφ = ±π/2 (+π/2 linksdrehend), sonst <b>elliptisch</b>. Bei <b>unpolarisiertem</b> Licht ändert sich die Richtung ständig und unvorhersagbar.</figcaption>
+</figure>
+</section>
+<section id="erzeugung">
+<div class="step"><b>2</b><span class="eyebrow">Grundlagen</span></div>
+<h2>Polarisiertes Licht erzeugen</h2>
+<p>Aus unpolarisiertem Licht erhält man polarisiertes, indem man eine lineare Komponente absorbiert oder reflektiert. Da Licht eine elektromagnetische Welle ist, gelingt das mit passenden „Antennen“.</p>
+<p><strong>Drahtgitterpolarisator:</strong> Die Feldkomponente parallel zu den Drähten treibt Wechselströme an und wird reflektiert oder in Wärme umgewandelt. Durch kommt die Komponente senkrecht zu den Drähten. Hinter einem idealen Polarisator bleibt von unpolarisiertem Licht die Hälfte der Intensität. Trifft linear polarisiertes Licht unter dem Winkel θ auf die Durchlassrichtung, gilt das <strong>Gesetz von Malus</strong>:</p>
+<div class="eq">\[
+I = I_0\cos^2\theta
+\]</div>
+<figure class="fig">
+<canvas aria-label="Unpolarisiertes Licht durchläuft zwei, wahlweise drei Polarisationsfilter mit einstellbarer Durchlassrichtung. Zwischen den Filtern sind die Polarisationsrichtung und die verbleibende Intensität eingezeichnet." class="c-po2" id="cv-po2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po2-a">Polarisator 1</label><output id="po2-a-o"></output></div><input id="po2-a" max="180" min="0" step="1" type="range" value="0"/></div>
+<div class="ctrl"><div class="lab"><label for="po2-b">Polarisator 2</label><output id="po2-b-o"></output></div><input id="po2-b" max="180" min="0" step="1" type="range" value="90"/></div>
+<div class="ctrl"><div class="lab"><label for="po2-m">mittlerer Filter</label><output id="po2-m-o"></output></div><input id="po2-m" max="180" min="0" step="1" type="range" value="45"/></div>
+<label class="chk"><input id="po2-c" type="checkbox"/> mittleren Filter einsetzen</label>
+</div>
+<figcaption><b>Abb. 2</b> Ein Polarisator lässt nur die Feldkomponente entlang seiner Durchlassrichtung (Linie) durch. Ein Drahtgitter tut das, weil die Komponente parallel zu den Drähten (feine Striche) dort Ströme antreibt und reflektiert oder absorbiert wird. Aus unpolarisiertem Licht bleibt die Hälfte der Intensität, danach gilt das Gesetz von Malus \(I = I_0\cos^2\theta\). Zwei gekreuzte Filter sperren alles; setzt man einen dritten schräg dazwischen, kommt wieder Licht durch.</figcaption>
+</figure>
+<h3>Polarisation durch Streuung</h3>
+<p>An kleinen, optisch isotropen Molekülen gestreutes Licht (Rayleigh-Streuung) ist teilweise polarisiert, unter 90° zur Einfallsrichtung sogar vollständig. Deshalb wirkt ein Polarisationsfilter am Himmel.</p>
+<figure class="fig">
+<canvas aria-label="Unpolarisiertes Licht trifft von links auf ein Molekül. Das gestreute Licht hat je nach Beobachtungswinkel einen senkrechten und einen parallelen Anteil; unter 90 Grad fehlt der parallele Anteil, das Licht ist vollständig polarisiert. Rechts der Polarisationsgrad über dem Streuwinkel." class="c-po6" id="cv-po6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po6-t">Streuwinkel θ</label><output id="po6-t-o"></output></div><input id="po6-t" max="180" min="0" step="1" type="range" value="90"/></div>
+</div>
+<figcaption><b>Abb. 3</b> Rayleigh-Streuung an einem kleinen Molekül. Das einfallende Licht regt Elektronen zu Schwingungen senkrecht zu seiner Ausbreitung an, das Molekül strahlt wie ein Dipol, aber nicht in Richtung seiner Schwingung. Die Komponente senkrecht zur Streuebene (Punkte) wird in alle Richtungen gleich gestreut, die Komponente in der Streuebene (Pfeile) mit \(\cos^2\theta\). Unter 90° ist das Streulicht deshalb vollständig linear polarisiert. So ist auch der blaue Himmel senkrecht zur Sonnenrichtung stark polarisiert.</figcaption>
+</figure>
+<h3>Polarisation durch Reflexion</h3>
+<p>Die Fresnel-Gleichungen geben den Reflexionsgrad einer Oberfläche abhängig von Einfallswinkel <span class="arithmatex">\(\theta_E\)</span> und Polarisation an (<span class="arithmatex">\(\theta_T\)</span>: Brechungswinkel):</p>
+<div class="eq">\[
+R_\parallel = \frac{\tan^2(\theta_E - \theta_T)}{\tan^2(\theta_E + \theta_T)}, \qquad R_\perp = \frac{\sin^2(\theta_E - \theta_T)}{\sin^2(\theta_E + \theta_T)}, \qquad R_{ges} = \tfrac{1}{2}(R_\perp + R_\parallel)
+\]</div>
+<p><span class="arithmatex">\(R_\parallel\)</span> wird beim <strong>Brewster-Winkel</strong> <span class="arithmatex">\(\tan\theta_B = n_2/n_1\)</span> null, das reflektierte Licht schwingt dann nur noch senkrecht zur Einfallsebene. Bei Reflexionen an Wasser oder Glas ist das Licht also überwiegend horizontal polarisiert.</p>
+<figure class="fig">
+<canvas aria-label="Links ein Lichtstrahl, der an einer Grenzfläche reflektiert und gebrochen wird, mit Polarisationsanteilen senkrecht (Punkte) und parallel (Pfeile) zur Einfallsebene. Rechts der Reflexionsgrad beider Anteile über dem Einfallswinkel mit markiertem Brewster-Winkel." class="c-po3" id="cv-po3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po3-t">Einfallswinkel θ_E</label><output id="po3-t-o"></output></div><input id="po3-t" max="89" min="0" step="0.5" type="range" value="40"/></div>
+<div class="ctrl"><div class="lab"><label for="po3-n">Brechungsindex n₂</label><output id="po3-n-o"></output></div><input id="po3-n" max="2.5" min="1.1" step="0.01" type="range" value="1.5"/></div>
+</div>
+<figcaption><b>Abb. 4</b> Fresnel-Gleichungen für den Übergang von Luft in ein Medium mit n₂. Der Reflexionsgrad hängt von der Polarisation ab: \(R_\perp\) (senkrecht zur Einfallsebene) wächst stetig, \(R_\parallel\) (in der Einfallsebene) fällt beim <b>Brewster-Winkel</b> \(\tan\theta_B = n_2/n_1\) auf null. Dort ist das reflektierte Licht vollständig senkrecht polarisiert. Im Bild links sind die Anteile senkrecht (Punkte) und parallel (Pfeile) nach ihrer Amplitude skaliert.</figcaption>
+</figure>
+<div class="note">
+<p>Umfrage aus der Vorlesung: Ein Polfilter dämpft die Spiegelung auf einer Wasseroberfläche. Wie steht seine Durchlassrichtung? Antwort: vertikal. Das reflektierte Licht ist vorwiegend horizontal polarisiert und wird gedämpft, wenn die Durchlassrichtung senkrecht dazu steht. Anwendung: Polfilter in der Fotografie, Sonnenbrillen mit Polfilter.</p>
+</div>
+</section>
+<section id="lcd">
+<div class="step"><b>3</b><span class="eyebrow">Anwendungen</span></div>
+<h2>Flüssigkristallanzeigen</h2>
+<p><strong>LCDs</strong> beruhen auf Flüssigkristallen: Sie sind doppelbrechend wie Kristalle, aber zähflüssig wie Flüssigkeiten. Ohne äußeren Einfluss richten sich die Moleküle selbst aus, in einem elektrischen Feld richten sie sich nach dem Feld. Die Molekülachse ist dabei die optische Achse.</p>
+<p>Heute verbreitet sind <strong>Twisted-Nematic-Zellen</strong> wegen ihres höheren Kontrasts („nematisch“ bezeichnet die typische Ausrichtung). Die Kristalle werden an zwei Glasplatten verankert, die obere Platte ist um 90° gedreht. Zwischen gekreuzten Polarisatoren lässt sich Licht so schalten. Flüssigkristall, zwei Polarisationsfilter, ein Farbfilter (RGB) und eine Lichtquelle bilden zusammen ein Subpixel.</p>
+<figure class="fig">
+<canvas aria-label="Schrägansicht einer Flüssigkristallzelle zwischen gekreuzten Polarisatoren. Ohne Spannung sind die Moleküle schraubenförmig um 90 Grad verdreht und drehen die Polarisation mit, das Pixel ist hell. Mit Spannung richten sie sich entlang des Feldes aus, die Polarisation bleibt erhalten und das Pixel wird dunkel." class="c-po4" id="cv-po4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po4-u">Spannung U</label><output id="po4-u-o"></output></div><input id="po4-u" max="5" min="0" step="0.05" type="range" value="0"/></div>
+</div>
+<figcaption><b>Abb. 5</b> Twisted-Nematic-Zelle: Die Flüssigkristall-Moleküle sind an den beiden Glasplatten in um 90° verdrehten Richtungen verankert und bilden dazwischen eine Schraube. Ohne Spannung folgt die Polarisation (rote Pfeile) der Verdrehung, das Licht passiert den gekreuzten Analysator: hell. Mit Spannung richten sich die Moleküle entlang des elektrischen Feldes aus, die Drehung entfällt und der Analysator sperrt: dunkel. Mit Farbfilter ergibt das ein Subpixel. Vereinfachtes Modell.</figcaption>
+</figure>
+<div class="note">
+<p>TFT-Displays sind ebenfalls LCDs, TFT (Dünnschichttransistor) bezeichnet nur die Ansteuerung der Pixel. Auch bei LED-Fernsehern meint LED nur die Hintergrundbeleuchtung. In LCD-Projektoren teilen dichroitische Spiegel das Lampenlicht in Rot, Grün und Blau, jede Farbe läuft durch ein eigenes LCD, und ein dichroitisches Prisma setzt das Bild wieder zusammen. Polarisiertes Licht für eigene Versuche liefert praktisch jedes Handy- oder Monitor-Display.</p>
+</div>
+</section>
+<section id="wellenplatte">
+<div class="step"><b>4</b><span class="eyebrow">Anwendungen</span></div>
+<h2>Verzögerungsplatten</h2>
+<p>Eine doppelbrechende Platte verzögert die Komponente entlang ihrer langsamen Achse gegenüber der schnellen. Eine <strong>λ/4-Platte</strong> verzögert um eine Viertelwellenlänge und wandelt linear polarisiertes Licht unter 45° in zirkular polarisiertes um, eine zweite wandelt es wieder zurück.</p>
+<p>Das nutzen 3D-Kinos mit zirkularer Polarisation (z. B. RealD): Der Projektor sendet die Bilder für linkes und rechtes Auge mit entgegengesetzt zirkularer Polarisation, die Brillengläser enthalten je eine λ/4-Platte und einen Polarisator. Anders als bei linearer Polarisation bleibt die Trennung erhalten, wenn man den Kopf neigt, und Geisterbilder werden unterdrückt.</p>
+<figure class="fig">
+<canvas aria-label="Links die x- und y-Komponente des Feldes beim Durchgang durch eine doppelbrechende Platte; in der Platte bleibt die y-Komponente zurück. Rechts die Polarisation hinter der Platte: bei einer Verzögerung von einer Viertelwellenlänge wird linear polarisiertes Licht zirkular." class="c-po5" id="cv-po5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po5-g">Verzögerung Γ</label><output id="po5-g-o"></output></div><input id="po5-g" max="1" min="0" step="0.005" type="range" value="0.25"/></div>
+<div class="ctrl"><div class="lab"><label for="po5-a">Eingangspolarisation zur schnellen Achse</label><output id="po5-a-o"></output></div><input id="po5-a" max="90" min="0" step="1" type="range" value="45"/></div>
+<button class="btn" id="po5-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 6</b> Eine doppelbrechende Platte hat zwei Achsen mit verschiedenen Brechungsindizes. Die Komponente entlang der langsamen Achse (y) bleibt gegenüber der schnellen (x) um die Verzögerung Γ zurück. Bei Γ = λ/4 und 45° Eingangspolarisation entsteht aus linearer zirkulare Polarisation (<b>λ/4-Platte</b>), bei Γ = λ/2 wird die Polarisationsrichtung gespiegelt (<b>λ/2-Platte</b>). Eine zweite λ/4-Platte macht aus zirkularem wieder lineares Licht.</figcaption>
+</figure>
+</section>
+    <footer>Alle Abbildungen sind didaktische Modelle. Inhalt nach der Vorlesung Photonik (FAU, Lehrstuhl für Photonische Technologien), Kapitel Polarisation.</footer>
+  </main>
+</div>
+<script src="../assets/ui.js"></script>
+<script src="../assets/po.js"></script>
+<script>
+/* ---------- Polarisationszustände ---------- */
+(() => {
+  const c = $('#cv-po1'), ip = $('#po1-p'), ia = $('#po1-a'), iff = $('#po1-f'), Z = 3;
+  let t = 0; const trail = []; const rnd = []; for (let i = 0; i < 4000; i++) rnd.push([Math.random() * Math.PI, 0.6 + 0.4 * Math.random()]);
+  const PRE = { lin: [1, 0], lin2: [0.7, 1], L: [1, 0.5], R: [1, -0.5], ell: [0.6, 0.3] };
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), un = ip.value === 'un', r = +ia.value, phi = +iff.value * Math.PI, narrow = w < 560;
+      ia.disabled = iff.disabled = un;
+      $('#po1-a-o').textContent = un ? '–' : nf(r, 2); $('#po1-f-o').textContent = un ? '–' : `${nf(+iff.value, 2)} π`;
+      const ax = 1 / Math.max(1, r), ay = r / Math.max(1, r), om = 2 * Math.PI * 0.5;
+      const seg = u => rnd[((Math.floor(u / 0.25) % 4000) + 4000) % 4000]; // unpolarisiert: Richtung je Wellenzug-Stück
+      const E = (z, tt) => { const p = 2 * Math.PI * z - om * tt; if (un) { const [a, A] = seg(z - om * tt / (2 * Math.PI)); const v = A * Math.cos(p); return [v * Math.cos(a), v * Math.sin(a)]; } return [ax * Math.cos(p), ay * Math.cos(p + phi)]; };
+      // Schrägansicht
+      const sw = narrow ? w : w * 0.6, sh = narrow ? h * 0.5 : h, x0 = 30, x1 = sw - 20, cy = sh * 0.52, A = Math.min(sh * 0.3, 70), X = z => x0 + z / Z * (x1 - x0);
+      const P = (z, ex, ey) => [X(z) - ex * A * 0.55, cy - ey * A + ex * A * 0.35];
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1 + 6, cy); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(x1 + 14, cy); ctx.lineTo(x1 + 4, cy - 4); ctx.lineTo(x1 + 4, cy + 4); ctx.fill();
+      ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText('z', x1 + 12, cy + 16);
+      const ax0 = P(0, 0, 0); ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(...P(0, -1.1, 0)); ctx.lineTo(...P(0, 1.1, 0)); ctx.moveTo(...P(0, 0, -1.1)); ctx.lineTo(...P(0, 0, 1.1)); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.textAlign = 'left'; ctx.fillText('y', ax0[0] + 4, cy - A * 1.1); ctx.fillText('x', P(0, 1.15, 0)[0] - 10, P(0, 1.15, 0)[1] + 4);
+      ctx.strokeStyle = rgba(tok('--accent'), 0.5); ctx.lineWidth = 1;
+      for (let z = 0; z <= Z; z += 0.06) { const [ex, ey] = E(z, t); ctx.beginPath(); ctx.moveTo(X(z), cy); ctx.lineTo(...P(z, ex, ey)); ctx.stroke(); }
+      if (!un) { ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath(); for (let z = 0; z <= Z; z += 0.01) { const p = P(z, ...E(z, t)); z ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      // Blick gegen die Ausbreitung (Betrachter bei z > 0, x nach rechts, y nach oben)
+      const qx = narrow ? w / 2 : sw + (w - sw) / 2, qy = narrow ? sh + (h - sh) / 2 + 4 : h / 2 + 6, R = Math.min(narrow ? w : w - sw, narrow ? h - sh : h) * 0.36;
+      ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(qx - R * 1.15, qy); ctx.lineTo(qx + R * 1.15, qy); ctx.moveTo(qx, qy - R * 1.15); ctx.lineTo(qx, qy + R * 1.15); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('x', qx + R * 1.15 - 6, qy + 14); ctx.fillText('y', qx + 5, qy - R * 1.15 + 8);
+      const [ex, ey] = E(0, t);
+      if (un) { trail.push([ex, ey]); if (trail.length > 60) trail.shift(); trail.forEach(([a, b], i) => { ctx.fillStyle = rgba(tok('--accent'), (i + 1) / trail.length * 0.8); ctx.beginPath(); ctx.arc(qx + a * R, qy - b * R, 2, 0, 2 * Math.PI); ctx.fill(); }); }
+      else { ctx.strokeStyle = rgba(tok('--accent'), 0.45); ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const p = i / 120 * 2 * Math.PI; const a = ax * Math.cos(p), b = ay * Math.cos(p + phi); i ? ctx.lineTo(qx + a * R, qy - b * R) : ctx.moveTo(qx + a * R, qy - b * R); } ctx.stroke(); ctx.setLineDash([]); }
+      arrow(ctx, qx, qy, qx + ex * R, qy - ey * R, tok('--hole'), 2.5, 9);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(un ? 'unpolarisiert' : polState(ax, ay, phi), qx, narrow ? sh + 16 : 16);
+      if (!narrow) { ctx.font = `12px ${DISP}`; ctx.fillStyle = tok('--muted'); ctx.fillText('Blick gegen die Ausbreitung', qx, h - 6); }
+    }
+  });
+  ip.addEventListener('change', () => { const p = PRE[ip.value]; if (p) { ia.value = p[0]; iff.value = p[1]; } trail.length = 0; m.draw(); });
+  [ia, iff].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#po1-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Polarisatoren ---------- */
+(() => {
+  const c = $('#cv-po2'), ia = $('#po2-a'), ib = $('#po2-b'), im = $('#po2-m'), ic = $('#po2-c');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), mid = ic.checked, A = +ia.value, B = +ib.value, M = +im.value, narrow = w < 560;
+      im.disabled = !mid; $('#po2-a-o').textContent = `${A}°`; $('#po2-b-o').textContent = `${B}°`; $('#po2-m-o').textContent = mid ? `${M}°` : '–';
+      const filters = mid ? [A, M, B] : [A, B], els = [];
+      let I = 1, prev = null; const states = [{ I: 1, ang: null }];
+      for (const f of filters) { I = prev === null ? I / 2 : I * Math.cos((f - prev) * Math.PI / 180) ** 2; prev = f; states.push({ I, ang: f }); }
+      // Layout: Quelle, dann je Filter + Zustand danach
+      const n = filters.length, cols = 2 * n + 1, cw = w / cols, cy = narrow ? h * 0.42 : h * 0.48, R = Math.min(cw * 0.42, h * 0.3);
+      ctx.strokeStyle = rgba(tok('--hole'), 0.25); for (let i = 0; i < cols - 1; i++) { const I_ = states[Math.floor((i + 1) / 2)].I; ctx.lineWidth = 2 + 14 * I_; ctx.beginPath(); ctx.moveTo((i + 0.5) * cw, cy); ctx.lineTo((i + 1.5) * cw, cy); ctx.stroke(); }
+      const stateIcon = (x, s) => { const r = R * 0.7 * Math.sqrt(s.I);
+        if (s.ang === null) { for (let k = 0; k < 4; k++) { const a = k * Math.PI / 4; arrow(ctx, x, cy, x + r * Math.cos(a), cy - r * Math.sin(a), tok('--hole'), 2, 7); arrow(ctx, x, cy, x - r * Math.cos(a), cy + r * Math.sin(a), tok('--hole'), 2, 7); } }
+        else if (s.I > 0.002) { const a = s.ang * Math.PI / 180; arrow(ctx, x, cy, x + r * Math.cos(a), cy - r * Math.sin(a), tok('--hole'), 2.4, 8); arrow(ctx, x, cy, x - r * Math.cos(a), cy + r * Math.sin(a), tok('--hole'), 2.4, 8); }
+        else { ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('dunkel', x, cy + 4); }
+        ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(`${nf(100 * s.I, 0)} %`, x, cy + R + 22); };
+      stateIcon(0.5 * cw, states[0]); ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('unpolarisiert', 0.5 * cw, cy - R - 10);
+      filters.forEach((f, i) => { const x = (2 * i + 1.5) * cw, a = f * Math.PI / 180;
+        ctx.fillStyle = rgba(tok('--muted'), 0.15); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, cy, R, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+        ctx.save(); ctx.beginPath(); ctx.arc(x, cy, R - 1, 0, 2 * Math.PI); ctx.clip(); ctx.strokeStyle = rgba(tok('--muted'), 0.7); ctx.lineWidth = 0.8; // Drähte senkrecht zur Durchlassrichtung
+        for (let k = -R; k <= R; k += 5) { const px = x + k * Math.cos(a), py = cy - k * Math.sin(a); ctx.beginPath(); ctx.moveTo(px - R * Math.sin(a), py - R * Math.cos(a)); ctx.lineTo(px + R * Math.sin(a), py + R * Math.cos(a)); ctx.stroke(); }
+        ctx.restore();
+        ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - R * Math.cos(a), cy + R * Math.sin(a)); ctx.lineTo(x + R * Math.cos(a), cy - R * Math.sin(a)); ctx.stroke();
+        ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText(mid && i === 1 ? 'Mitte' : `P${mid && i === 2 ? 2 : i + 1}`, x, cy - R - 10);
+        stateIcon((2 * i + 2.5) * cw, states[i + 1]); });
+    }
+  });
+  [ia, ib, im].forEach(i => i.addEventListener('input', () => m.draw())); ic.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Streuung ---------- */
+(() => {
+  const c = $('#cv-po6'), it = $('#po6-t');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), th = +it.value * Math.PI / 180, narrow = w < 560; $('#po6-t-o').textContent = `${it.value}°`;
+      const Ip = Math.cos(th) ** 2, Is = 1, P = (Is - Ip) / (Is + Ip);
+      // Skizze
+      const sw = narrow ? w : w * 0.5, sh = narrow ? h * 0.52 : h, cx = sw * 0.55, cy = sh * 0.55, R = Math.min(sw * 0.4, sh * 0.4);
+      ctx.strokeStyle = rgba(tok('--muted'), 0.5); ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.beginPath(); // Streudiagramm (1 + cos²θ)/2
+      for (let i = 0; i <= 120; i++) { const a = i / 120 * 2 * Math.PI, r = R * 0.8 * (1 + Math.cos(a) ** 2) / 2, p = [cx + r * Math.cos(a), cy - r * Math.sin(a)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = rgba(tok('--hole'), 0.6); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(8, cy); ctx.lineTo(cx - 10, cy); ctx.stroke();
+      for (const x of [cx - R * 0.95, cx - R * 0.6]) { if (x < 14) continue; ctx.fillStyle = tok('--accent'); ctx.beginPath(); ctx.arc(x, cy - 16, 4, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x + 14, cy - 28); ctx.lineTo(x + 14, cy - 4); ctx.stroke(); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('unpolarisiert', 10, cy + 20);
+      ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 2 * Math.PI); ctx.fill();
+      const ex = cx + R * Math.cos(th), ey = cy - R * Math.sin(th);
+      ctx.strokeStyle = rgba(tok('--hole'), 0.6); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+      const mx = cx + R * 0.62 * Math.cos(th), my = cy - R * 0.62 * Math.sin(th), ux = Math.cos(th), uy = -Math.sin(th);
+      ctx.fillStyle = tok('--accent'); ctx.beginPath(); ctx.arc(mx + uy * 14, my - ux * 14, 4.5, 0, 2 * Math.PI); ctx.fill();
+      const s = 14 * Math.abs(Math.cos(th)); if (s > 0.8) { ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(mx - uy * s - ux * 12, my + ux * s - uy * 12); ctx.lineTo(mx + uy * s - ux * 12, my - ux * s - uy * 12); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(cx, cy, 26, -th, 0); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.stroke(); ctx.fillStyle = tok('--muted'); ctx.fillText('θ', cx + 30 * Math.cos(th / 2), cy - 30 * Math.sin(th / 2));
+      ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 2 * Math.PI); ctx.fill(); ctx.textAlign = 'center'; ctx.fillText('Beobachter', ex, ey + (Math.sin(th) > 0.3 ? -10 : 18));
+      ctx.fillStyle = tok('--accent'); ctx.textAlign = 'left'; ctx.fillText('● senkrecht', 10, 16); ctx.fillStyle = tok('--bin2'); ctx.fillText('| in der Streuebene', 90, 16);
+      // Polarisationsgrad
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0, x1: 180, y0: 0, y1: 1.05, xt: [0, 45, 90, 135, 180], yt: [0, 0.5, 1], yf: v => `${nf(100 * v, 0)} %`, xl: 'Streuwinkel θ (°)', yl: 'Polarisationsgrad', l: 50, t: 26 });
+      clipBox(ctx, f); ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let i = 0; i <= 180; i++) { const a = i * Math.PI / 180, v = Math.sin(a) ** 2 / (1 + Math.cos(a) ** 2), p = [f.X(i), f.Y(v)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(f.X(+it.value), f.Y(P), 5, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`P = ${nf(100 * P, 0)} %`, f.bx + f.bw, py + 14);
+    }
+  });
+  it.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Fresnel und Brewster ---------- */
+(() => {
+  const c = $('#cv-po3'), it = $('#po3-t'), inn = $('#po3-n');
+  const fres = (ti, n) => { if (ti < 1e-4) { const r = (n - 1) / (n + 1); return [r * r, r * r, 0]; } const tt = Math.asin(Math.sin(ti) / n);
+    const rs = Math.sin(ti - tt) / Math.sin(ti + tt), rp = Math.tan(ti - tt) / Math.tan(ti + tt); return [rs * rs, rp * rp, tt]; };
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), th = +it.value * Math.PI / 180, n = +inn.value, narrow = w < 560;
+      $('#po3-t-o').textContent = `${nf(+it.value, 1)}°`; $('#po3-n-o').textContent = nf(n, 2);
+      const [Rs, Rp, tt] = fres(th, n), tB = Math.atan(n);
+      // Skizze
+      const sw = narrow ? w : w * 0.44, sh = narrow ? h * 0.48 : h, ox = sw / 2, oy = sh * 0.52, L = Math.min(sw * 0.45, sh * 0.45);
+      ctx.fillStyle = rgba(tok('--elec'), 0.12); ctx.fillRect(8, oy, sw - 16, sh - oy - 8);
+      ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(8, oy); ctx.lineTo(sw - 8, oy); ctx.stroke();
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(ox, oy - L); ctx.lineTo(ox, oy + L * 0.8); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('Luft, n₁ = 1', 12, oy - 8); ctx.fillText(`n₂ = ${nf(n, 2)}`, 12, oy + 18);
+      const ray = (x0, y0, x1, y1, as, ap, lab) => { ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
+        for (const q of [0.3, 0.6]) { const px = x0 + dx * q, py = y0 + dy * q;
+          ctx.fillStyle = tok('--accent'); if (as > 0.02) { ctx.beginPath(); ctx.arc(px + ux * 10, py + uy * 10, 2 + 3.5 * as, 0, 2 * Math.PI); ctx.fill(); }
+          const s = 14 * ap; if (s > 1) { ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px - uy * s, py + ux * s); ctx.lineTo(px + uy * s, py - ux * s); ctx.stroke(); } } };
+      const sx = Math.sin(th), cx_ = Math.cos(th);
+      ray(ox - sx * L, oy - cx_ * L, ox, oy, 1, 1);
+      ray(ox, oy, ox + sx * L, oy - cx_ * L, Math.sqrt(Rs), Math.sqrt(Rp));
+      ray(ox, oy, ox + Math.sin(tt) * L * 0.8, oy + Math.cos(tt) * L * 0.8, Math.sqrt(1 - Rs), Math.sqrt(1 - Rp));
+      ctx.fillStyle = tok('--accent'); ctx.textAlign = 'left'; ctx.fillText('● senkrecht', 12, 16); ctx.fillStyle = tok('--bin2'); ctx.fillText('| parallel', 90, 16);
+      // Diagramm
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0, x1: 90, y0: 0, y1: 1, xt: [0, 15, 30, 45, 60, 75, 90], yt: [0, 0.25, 0.5, 0.75, 1], yf: v => `${nf(100 * v, 0)} %`, xl: 'Einfallswinkel θ_E (°)', yl: 'Reflexionsgrad', l: 50, t: 26 });
+      clipBox(ctx, f);
+      const cur = (k, col, wd) => { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const d = 89.99 * i / 300, r = fres(d * Math.PI / 180, n), v = k === 2 ? (r[0] + r[1]) / 2 : r[k], p = [f.X(d), f.Y(v)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); };
+      cur(0, tok('--accent'), 2.2); cur(1, tok('--bin2'), 2.2); ctx.setLineDash([5, 4]); cur(2, tok('--muted'), 1.5); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(+it.value), f.by); ctx.lineTo(f.X(+it.value), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(f.X(tB * 180 / Math.PI), f.Y(0), 4, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--accent'); ctx.fillText(`R⊥ = ${nf(100 * Rs, 1)} %`, f.bx, py + 14);
+      ctx.fillStyle = tok('--bin2'); ctx.fillText(`R∥ = ${nf(100 * Rp, 1)} %`, f.bx + 120, py + 14);
+      ctx.fillStyle = tok('--fg'); ctx.textAlign = 'right'; ctx.fillText(`θ_B = ${nf(tB * 180 / Math.PI, 1)}°`, f.bx + f.bw, py + 14);
+    }
+  });
+  [it, inn].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- LCD ---------- */
+(() => {
+  const c = $('#cv-po4'), iu = $('#po4-u'), NL = 9;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), U = +iu.value, narrow = w < 560; $('#po4-u-o').textContent = `${nf(U, 2)} V`;
+      const g = 1 / (1 + Math.exp((U - 2.2) / 0.3)), tilt = (1 - g) * 1.35, T = Math.sin(g * Math.PI / 2) ** 2; // Anteil der Drehung, Kippwinkel, Transmission
+      const x0 = 40, x1 = w - Math.min(110, w * 0.22), cy = h * 0.5, A = narrow ? Math.min(h * 0.2, 32) : Math.min(h * 0.28, 60), Z = x => x0 + x * (x1 - x0);
+      const P = (z, ex, ey, ez = 0) => [Z(z) - ex * A * 0.5 + ez * A, cy - ey * A + ex * A * 0.3];
+      ctx.strokeStyle = rgba(tok('--hole'), 0.25); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(8, cy); ctx.lineTo(Z(0.92), cy); ctx.stroke();
+      ctx.strokeStyle = rgba(tok('--hole'), 0.25 * T); ctx.beginPath(); ctx.moveTo(Z(0.92), cy); ctx.lineTo(x1 + 30, cy); ctx.stroke();
+      const plate = (z, axisAng, lab, col) => { const c4 = [[-1.1, -1.1], [1.1, -1.1], [1.1, 1.1], [-1.1, 1.1]].map(([a, b]) => P(z, a, b));
+        ctx.fillStyle = rgba(col, 0.12); ctx.strokeStyle = rgba(col, 0.8); ctx.lineWidth = 1.2; ctx.beginPath(); c4.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (axisAng !== null) { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(...P(z, -Math.sin(axisAng), -Math.cos(axisAng))); ctx.lineTo(...P(z, Math.sin(axisAng), Math.cos(axisAng))); ctx.stroke(); }
+        if (narrow && lab[0] === 'Glas,') return; ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; (narrow ? lab.slice(0, 1) : lab).forEach((s, i) => ctx.fillText(s, P(z, 0, 0)[0], cy + A * 1.55 + 12 + 13 * i)); };
+      plate(0.06, 0, ['Polarisator', '(vertikal)'], tok('--accent'));
+      plate(0.18, null, ['Glas,', 'Elektrode'], tok('--muted'));
+      plate(0.82, null, ['Glas,', 'Elektrode'], tok('--muted'));
+      plate(0.94, Math.PI / 2, ['Analysator', '(horizontal)'], tok('--accent'));
+      // Moleküle und Polarisation
+      for (let i = 0; i < NL; i++) { const q = i / (NL - 1), z = 0.24 + 0.52 * q, phi = Math.PI / 2 * q, t = tilt * Math.sin(Math.PI * q);
+        const dx = Math.sin(phi) * Math.cos(t), dy = Math.cos(phi) * Math.cos(t), dz = Math.sin(t) * 0.18;
+        ctx.strokeStyle = tok('--bin1'); ctx.lineWidth = narrow ? 3 : 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...P(z, -dx * 0.8, -dy * 0.8, -dz)); ctx.lineTo(...P(z, dx * 0.8, dy * 0.8, dz)); ctx.stroke(); ctx.lineCap = 'butt';
+        if (i % 2 === 0) { const ps = phi * g; const [ax, ay] = P(z, 0, 0), [bx, by] = P(z, Math.sin(ps) * 1.1, Math.cos(ps) * 1.1); arrow(ctx, ax, ay - A * 1.3, bx, by - A * 1.3, tok('--hole'), 2, 7); } }
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Flüssigkristall', Z(0.5), cy + A * 1.55 + 12);
+      // Pixel
+      const sx = x1 + 30, s = Math.min(70, w - sx - 10), s0 = rgb(tok('--fg')), s1 = [255, 255, 255];
+      ctx.fillStyle = `rgb(${[0, 1, 2].map(k => Math.round(s0[k] * 0.15 + (s1[k] - s0[k] * 0.15) * T * 0.95)).join(',')})`; ctx.fillRect(sx, cy - s / 2, s, s); ctx.strokeStyle = tok('--rule'); ctx.strokeRect(sx, cy - s / 2, s, s);
+      ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(`${nf(100 * T, 0)} %`, sx + s / 2, cy + s / 2 + 18);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = T > 0.5 ? tok('--accent') : tok('--hole'); ctx.fillText(T > 0.5 ? 'hell: Polarisation wird um 90° gedreht' : 'dunkel: Polarisation bleibt vertikal', 10, 16);
+    }
+  });
+  iu.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Verzögerungsplatte ---------- */
+(() => {
+  const c = $('#cv-po5'), ig = $('#po5-g'), ia = $('#po5-a'); let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), G = +ig.value, al = +ia.value * Math.PI / 180, narrow = w < 560;
+      $('#po5-g-o').textContent = `${nf(G, 3)} λ`; $('#po5-a-o').textContent = `${ia.value}°`;
+      const ax = Math.cos(al), ay = Math.sin(al), om = 2 * Math.PI * 0.5, Z = 6, z1 = 1.8, z2 = 4.2;
+      const ret = z => z < z1 ? 0 : z > z2 ? G : G * (z - z1) / (z2 - z1); // aufgelaufene Verzögerung in λ
+      const sw = narrow ? w : w * 0.6, sh = narrow ? h * 0.55 : h, x0 = 34, x1 = sw - 10, X = z => x0 + z / Z * (x1 - x0), A = Math.min(sh * 0.16, 40), yx = sh * 0.3, yy = sh * 0.72;
+      ctx.fillStyle = rgba(tok('--elec'), 0.12); ctx.fillRect(X(z1), 8, X(z2) - X(z1), sh - 16);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('doppelbrechende Platte', (X(z1) + X(z2)) / 2, 20);
+      for (const [cy, amp, col, lab, fn] of [[yx, ax, tok('--accent'), 'Ex (schnell)', z => 0], [yy, ay, tok('--hole'), 'Ey (langsam)', z => ret(z)]]) {
+        ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for (let z = 0; z <= Z; z += 0.02) { const p = [X(z), cy - A * amp * Math.cos(2 * Math.PI * (z - fn(z)) - om * t)]; z ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+        ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.fillText(lab, x0, cy - A - 6);
+      }
+      // Polarisation hinter der Platte
+      const phi = -2 * Math.PI * G; // y hinkt hinterher
+      const qx = narrow ? w / 2 : sw + (w - sw) / 2, qy = narrow ? sh + (h - sh) / 2 + 8 : h / 2 + 8, R = Math.min(narrow ? w : w - sw, narrow ? h - sh : h) * 0.34;
+      ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(qx - R * 1.15, qy); ctx.lineTo(qx + R * 1.15, qy); ctx.moveTo(qx, qy - R * 1.15); ctx.lineTo(qx, qy + R * 1.15); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.textAlign = 'left'; ctx.fillText('x', qx + R * 1.15 - 6, qy + 14); ctx.fillText('y', qx + 5, qy - R * 1.15 + 8);
+      ctx.strokeStyle = rgba(tok('--muted'), 0.6); ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(qx - ax * R, qy + ay * R); ctx.lineTo(qx + ax * R, qy - ay * R); ctx.stroke();
+      ctx.strokeStyle = rgba(tok('--accent'), 0.5); ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const p = i / 120 * 2 * Math.PI; const pt = [qx + ax * Math.cos(p) * R, qy - ay * Math.cos(p + phi) * R]; i ? ctx.lineTo(...pt) : ctx.moveTo(...pt); } ctx.stroke(); ctx.setLineDash([]);
+      const p = -om * t; arrow(ctx, qx, qy, qx + ax * Math.cos(p) * R, qy - ay * Math.cos(p + phi) * R, tok('--hole'), 2.5, 9);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(polState(ax, ay, phi), qx, narrow ? sh + 18 : 18);
+      ctx.font = `12px ${DISP}`; ctx.fillStyle = tok('--muted'); if (!narrow) ctx.fillText('hinter der Platte (gestrichelt: Eingang)', qx, h - 6);
+    }
+  });
+  [ig, ia].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#po5-play'), m); m.draw();
+})();
+</script>
+</body>
+</html>

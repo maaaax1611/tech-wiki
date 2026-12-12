@@ -1,0 +1,45 @@
+<!-- title: Flüssigkristallzelle (Twisted Nematic)
+     lib: po -->
+<figure class="fig">
+<canvas aria-label="Schrägansicht einer Flüssigkristallzelle zwischen gekreuzten Polarisatoren. Ohne Spannung sind die Moleküle schraubenförmig um 90 Grad verdreht und drehen die Polarisation mit, das Pixel ist hell. Mit Spannung richten sie sich entlang des Feldes aus, die Polarisation bleibt erhalten und das Pixel wird dunkel." class="c-po4" id="cv-po4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po4-u">Spannung U</label><output id="po4-u-o"></output></div><input id="po4-u" max="5" min="0" step="0.05" type="range" value="0"/></div>
+</div>
+<figcaption><b>Abb.</b> Twisted-Nematic-Zelle: Die Flüssigkristall-Moleküle sind an den beiden Glasplatten in um 90° verdrehten Richtungen verankert und bilden dazwischen eine Schraube. Ohne Spannung folgt die Polarisation (rote Pfeile) der Verdrehung, das Licht passiert den gekreuzten Analysator: hell. Mit Spannung richten sich die Moleküle entlang des elektrischen Feldes aus, die Drehung entfällt und der Analysator sperrt: dunkel. Mit Farbfilter ergibt das ein Subpixel. Vereinfachtes Modell.</figcaption>
+</figure>
+<script>
+/* ---------- LCD ---------- */
+(() => {
+  const c = $('#cv-po4'), iu = $('#po4-u'), NL = 9;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), U = +iu.value, narrow = w < 560; $('#po4-u-o').textContent = `${nf(U, 2)} V`;
+      const g = 1 / (1 + Math.exp((U - 2.2) / 0.3)), tilt = (1 - g) * 1.35, T = Math.sin(g * Math.PI / 2) ** 2; // Anteil der Drehung, Kippwinkel, Transmission
+      const x0 = 40, x1 = w - Math.min(110, w * 0.22), cy = h * 0.5, A = narrow ? Math.min(h * 0.2, 32) : Math.min(h * 0.28, 60), Z = x => x0 + x * (x1 - x0);
+      const P = (z, ex, ey, ez = 0) => [Z(z) - ex * A * 0.5 + ez * A, cy - ey * A + ex * A * 0.3];
+      ctx.strokeStyle = rgba(tok('--hole'), 0.25); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(8, cy); ctx.lineTo(Z(0.92), cy); ctx.stroke();
+      ctx.strokeStyle = rgba(tok('--hole'), 0.25 * T); ctx.beginPath(); ctx.moveTo(Z(0.92), cy); ctx.lineTo(x1 + 30, cy); ctx.stroke();
+      const plate = (z, axisAng, lab, col) => { const c4 = [[-1.1, -1.1], [1.1, -1.1], [1.1, 1.1], [-1.1, 1.1]].map(([a, b]) => P(z, a, b));
+        ctx.fillStyle = rgba(col, 0.12); ctx.strokeStyle = rgba(col, 0.8); ctx.lineWidth = 1.2; ctx.beginPath(); c4.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (axisAng !== null) { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(...P(z, -Math.sin(axisAng), -Math.cos(axisAng))); ctx.lineTo(...P(z, Math.sin(axisAng), Math.cos(axisAng))); ctx.stroke(); }
+        if (narrow && lab[0] === 'Glas,') return; ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; (narrow ? lab.slice(0, 1) : lab).forEach((s, i) => ctx.fillText(s, P(z, 0, 0)[0], cy + A * 1.55 + 12 + 13 * i)); };
+      plate(0.06, 0, ['Polarisator', '(vertikal)'], tok('--accent'));
+      plate(0.18, null, ['Glas,', 'Elektrode'], tok('--muted'));
+      plate(0.82, null, ['Glas,', 'Elektrode'], tok('--muted'));
+      plate(0.94, Math.PI / 2, ['Analysator', '(horizontal)'], tok('--accent'));
+      // Moleküle und Polarisation
+      for (let i = 0; i < NL; i++) { const q = i / (NL - 1), z = 0.24 + 0.52 * q, phi = Math.PI / 2 * q, t = tilt * Math.sin(Math.PI * q);
+        const dx = Math.sin(phi) * Math.cos(t), dy = Math.cos(phi) * Math.cos(t), dz = Math.sin(t) * 0.18;
+        ctx.strokeStyle = tok('--bin1'); ctx.lineWidth = narrow ? 3 : 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...P(z, -dx * 0.8, -dy * 0.8, -dz)); ctx.lineTo(...P(z, dx * 0.8, dy * 0.8, dz)); ctx.stroke(); ctx.lineCap = 'butt';
+        if (i % 2 === 0) { const ps = phi * g; const [ax, ay] = P(z, 0, 0), [bx, by] = P(z, Math.sin(ps) * 1.1, Math.cos(ps) * 1.1); arrow(ctx, ax, ay - A * 1.3, bx, by - A * 1.3, tok('--hole'), 2, 7); } }
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Flüssigkristall', Z(0.5), cy + A * 1.55 + 12);
+      // Pixel
+      const sx = x1 + 30, s = Math.min(70, w - sx - 10), s0 = rgb(tok('--fg')), s1 = [255, 255, 255];
+      ctx.fillStyle = `rgb(${[0, 1, 2].map(k => Math.round(s0[k] * 0.15 + (s1[k] - s0[k] * 0.15) * T * 0.95)).join(',')})`; ctx.fillRect(sx, cy - s / 2, s, s); ctx.strokeStyle = tok('--rule'); ctx.strokeRect(sx, cy - s / 2, s, s);
+      ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(`${nf(100 * T, 0)} %`, sx + s / 2, cy + s / 2 + 18);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = T > 0.5 ? tok('--accent') : tok('--hole'); ctx.fillText(T > 0.5 ? 'hell: Polarisation wird um 90° gedreht' : 'dunkel: Polarisation bleibt vertikal', 10, 16);
+    }
+  });
+  iu.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
