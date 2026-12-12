@@ -1,0 +1,47 @@
+<!-- title: Beugungsbild einer Blende (Airy-Scheibchen)
+     lib: bg -->
+<figure class="fig">
+<canvas aria-label="Links das zweidimensionale Fraunhofer-Beugungsbild einer runden oder quadratischen Blende, rechts der Intensitätsverlauf durch die Mitte mit markiertem Radius des Airy-Scheibchens." class="c-bg4" id="cv-bg4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg4-d">Blendendurchmesser D</label><output id="bg4-d-o"></output></div><input id="bg4-d" max="2" min="0.2" step="0.01" type="range" value="0.6"/></div>
+<div class="ctrl"><div class="lab"><label for="bg4-l">Wellenlänge λ</label><output id="bg4-l-o"></output></div><input id="bg4-l" max="700" min="400" step="5" type="range" value="550"/></div>
+<div class="ctrl"><div class="lab"><label for="bg4-s">Blendenform</label></div><select id="bg4-s"><option value="r">rund</option><option value="q">quadratisch</option></select></div>
+</div>
+<figcaption><b>Abb.</b> Fraunhofer-Beugung an einer Blende im Abstand R = 1 m. Bei der runden Blende beschreibt eine Besselfunktion das Muster: ein helles zentrales <b>Airy-Scheibchen</b>, umgeben von schwachen Ringen. Sein Radius bis zum ersten Minimum ist \(r_{Airy} = 1{,}22\,R\lambda/D\). Kleinere Blende oder größere Wellenlänge vergrößern das Scheibchen. Das Bild ist kontrastverstärkt, damit die Ringe sichtbar sind; die quadratische Blende zeigt ein Kreuzmuster.</figcaption>
+</figure>
+<script>
+/* ---------- Airy-Scheibchen ---------- */
+(() => {
+  const c = $('#cv-bg4'), id = $('#bg4-d'), il = $('#bg4-l'), is = $('#bg4-s'), XM = 3, G = 160, LUT = new Float32Array(2001), VMAX = 40;
+  for (let i = 0; i <= 2000; i++) LUT[i] = airy(i / 2000 * VMAX);
+  const air = v => { const q = Math.abs(v) / VMAX * 2000; return q >= 2000 ? 0 : LUT[Math.round(q)]; };
+  const off = document.createElement('canvas'); off.width = G; off.height = G; const octx = off.getContext('2d'), img = octx.createImageData(G, G);
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), D = +id.value, lam = +il.value * 1e-6, sq = is.value === 'q', narrow = w < 560; // mm
+      $('#bg4-d-o').textContent = `${nf(D, 2)} mm`; $('#bg4-l-o').textContent = `${il.value} nm`;
+      const a = Math.PI * D / (lam * 1000); // v = a·r, r in mm, R = 1000 mm
+      const I = (x, y) => sq ? (sinc(a * x) * sinc(a * y)) ** 2 : air(a * Math.hypot(x, y));
+      const s0 = rgb(tok('--surface')), s1 = rgb(tok('--accent'));
+      for (let gy = 0; gy < G; gy++) for (let gx = 0; gx < G; gx++) { const x = (gx + 0.5) / G * 2 * XM - XM, y = (gy + 0.5) / G * 2 * XM - XM; heat(img, 4 * (gy * G + gx), Math.pow(I(x, y), 0.3), s0, s1); }
+      octx.putImageData(img, 0, 0);
+      const S = narrow ? Math.min(w, h * 0.5) - 20 : Math.min(h - 40, w * 0.45), ix = narrow ? (w - S) / 2 : 6, iy = 22;
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(off, ix, iy, S, S); ctx.strokeStyle = tok('--rule'); ctx.strokeRect(ix + 0.5, iy + 0.5, S - 1, S - 1);
+      const rA = 1.22 * lam * 1000 / D;
+      if (!sq && rA < XM) { ctx.setLineDash([4, 3]); ctx.strokeStyle = tok('--hole'); ctx.beginPath(); ctx.arc(ix + S / 2, iy + S / 2, rA / (2 * XM) * S, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText(`Schirm, ±${XM} mm`, ix, 14);
+      const px = narrow ? 0 : ix + S + 14, py = narrow ? iy + S + 10 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: -XM, x1: XM, y0: 0, y1: 1.08, xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Ort r (mm)', yl: 'Intensität', l: 46, t: 24 });
+      clipBox(ctx, f);
+      const curve = (sc, col, wd, dash) => { ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); for (let i = 0; i <= 400; i++) { const x = -XM + 2 * XM * i / 400, p = [f.X(x), f.Y(Math.min(1.2, sc * I(x, 0)))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.setLineDash([]); };
+      curve(20, rgba(tok('--muted'), 0.8), 1.2, [4, 3]); curve(1, tok('--accent'), 2.2, []);
+      if (!sq) for (const sg of [-1, 1]) { ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(f.X(sg * rA), f.by); ctx.lineTo(f.X(sg * rA), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--hole');
+      if (!sq) ctx.fillText(`r_Airy = ${nf(rA, 2)} mm`, f.bx + f.bw, py + 14);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('gestrichelt: 20-fach', f.bx, py + 14);
+    }
+  });
+  [id, il].forEach(i => i.addEventListener('input', () => m.draw())); is.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>

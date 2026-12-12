@@ -1,0 +1,7 @@
+/* Zusatzstile der Seite physik/beugung-aufloesung (nur, was page.css nicht schon enthält). */
+.c-bg1 { aspect-ratio: 2 / 1; } .c-bg2 { aspect-ratio: 2.1 / 1; } .c-bg3 { aspect-ratio: 2.2 / 1; } .c-bg4 { aspect-ratio: 2 / 1; }
+.c-bg5 { aspect-ratio: 2.2 / 1; } .c-bg6 { aspect-ratio: 2 / 1; } .c-bg7 { aspect-ratio: 2.1 / 1; } .c-bg8 { aspect-ratio: 2.1 / 1; }
+@media (max-width: 560px) {
+  .c-bg1 { aspect-ratio: 1.2 / 1; } .c-bg2 { aspect-ratio: 0.8 / 1; } .c-bg3 { aspect-ratio: 1.2 / 1; } .c-bg4 { aspect-ratio: 0.75 / 1; }
+  .c-bg5 { aspect-ratio: 0.8 / 1; } .c-bg6 { aspect-ratio: 0.7 / 1; } .c-bg7 { aspect-ratio: 0.8 / 1; } .c-bg8 { aspect-ratio: 0.75 / 1; }
+}

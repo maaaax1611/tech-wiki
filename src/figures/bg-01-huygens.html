@@ -1,0 +1,57 @@
+<!-- title: Huygens-Prinzip am Spalt
+     lib: bg -->
+<figure class="fig">
+<canvas aria-label="Eine ebene Welle trifft von links auf eine Wand mit Spalt. Hinter dem Spalt ist das Feld als Summe vieler Elementarwellen berechnet: Bei schmalem Spalt entsteht eine fast kreisförmige Welle, bei breitem Spalt ein gerader Strahl mit Beugung an den Rändern." class="c-bg1" id="cv-bg1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg1-b">Spaltbreite</label><output id="bg1-b-o"></output></div><input id="bg1-b" max="8" min="0.4" step="0.1" type="range" value="3"/></div>
+<label class="chk"><input checked id="bg1-w" type="checkbox"/> Elementarwellen zeigen</label>
+<button class="btn" id="bg1-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb.</b> Huygens-Fresnel-Prinzip: Jeder Punkt im Spalt ist Quelle einer Elementarwelle (Kreise). Das Feld dahinter ist ihre Überlagerung, hier tatsächlich so berechnet. Ist der Spalt schmal gegen λ, interferieren alle Elementarwellen überall konstruktiv und es entsteht fast eine Kugelwelle. Ist er breit, verstärken sie sich nur in einem engen Winkelbereich, daneben entstehen Beugungsstreifen.</figcaption>
+</figure>
+<script>
+/* ---------- Huygens am Spalt ---------- */
+(() => {
+  const c = $('#cv-bg1'), ib = $('#bg1-b'), iw = $('#bg1-w'), WL = 22, XS = 5;
+  const off = document.createElement('canvas'), octx = off.getContext('2d');
+  let img = null, RE = null, IM = null, key = '', t = 0, GX = 0, GY = 0, HL = 0, srcs = [];
+  function compute(w, h) {
+    GX = Math.min(260, Math.round(w / 2.5)); GY = Math.max(40, Math.round(GX * h / w)); HL = WL * GY / GX;
+    const b = +ib.value, N = Math.max(3, Math.round(b / 0.12)), k = 2 * Math.PI;
+    srcs = []; for (let j = 0; j < N; j++) srcs.push(-b / 2 + b * (j + 0.5) / N);
+    RE = new Float32Array(GX * GY); IM = new Float32Array(GX * GY);
+    let mx = 0;
+    for (let gy = 0; gy < GY; gy++) for (let gx = 0; gx < GX; gx++) {
+      const x = (gx + 0.5) / GX * WL, y = (gy + 0.5) / GY * HL - HL / 2, o = gy * GX + gx;
+      if (x < XS) { RE[o] = Math.cos(k * x); IM[o] = Math.sin(k * x); continue; }
+      let re = 0, im = 0;
+      for (const s of srcs) { const r = Math.hypot(x - XS, y - s) + 1e-3, a = 1 / Math.sqrt(r), p = k * (XS + r); re += a * Math.cos(p); im += a * Math.sin(p); }
+      RE[o] = re; IM[o] = im; if (x > XS + 1.5) mx = Math.max(mx, Math.hypot(re, im));
+    }
+    for (let o = 0; o < GX * GY; o++) if ((o % GX + 0.5) / GX * WL >= XS) { RE[o] /= mx; IM[o] /= mx; }
+    off.width = GX; off.height = GY; img = octx.createImageData(GX, GY);
+  }
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), b = +ib.value; $('#bg1-b-o').textContent = `${nf(b, 1)} λ`;
+      const kk = `${w}x${h}|${b}`; if (kk !== key) { key = kk; compute(w, h); }
+      const s0 = rgb(tok('--surface')), sp = rgb(tok('--elec')), sn = rgb(tok('--hole')), ph = 2 * Math.PI * 0.7 * t, cs = Math.cos(ph), sn_ = Math.sin(ph);
+      for (let o = 0; o < GX * GY; o++) { const v = RE[o] * cs + IM[o] * sn_, q = Math.min(1, Math.abs(v)); heat(img, 4 * o, q, s0, v > 0 ? sp : sn); }
+      octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, w, h);
+      const sx = x => x / WL * w, sy = y => (y + HL / 2) / HL * h;
+      ctx.fillStyle = tok('--fg'); const wx = sx(XS) - 3;
+      ctx.fillRect(wx, 0, 6, sy(-b / 2)); ctx.fillRect(wx, sy(b / 2), 6, h - sy(b / 2));
+      if (iw.checked) {
+        ctx.strokeStyle = rgba(tok('--fg'), 0.55); ctx.lineWidth = 1;
+        const show = srcs.length <= 5 ? srcs : [0, 0.25, 0.5, 0.75, 1].map(q => srcs[Math.round(q * (srcs.length - 1))]);
+        const fr = (0.7 * t) % 1;
+        for (const s of show) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(sx(XS), sy(s), 2.5, 0, 2 * Math.PI); ctx.fill();
+          for (let n = 0; n < 3; n++) { const r = (n + fr) * w / WL; ctx.beginPath(); ctx.arc(sx(XS), sy(s), r, -Math.PI / 2, Math.PI / 2); ctx.stroke(); } }
+      }
+      ctx.strokeStyle = tok('--rule'); ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+    }
+  });
+  ib.addEventListener('input', () => m.draw()); iw.addEventListener('change', () => m.draw()); playBtn($('#bg1-play'), m); m.draw();
+})();
+</script>

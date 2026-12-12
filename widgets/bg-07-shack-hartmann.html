@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shack-Hartmann-Wellenfrontsensor</title>
+<!-- Erzeugt von build.py aus src/figures/bg-07-shack-hartmann.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/bg.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Links die Seitenansicht: Eine Wellenfront trifft auf ein Mikrolinsen-Array, jede Linse fokussiert ihren Ausschnitt auf die Kamera, der Fleck verschiebt sich mit der lokalen Neigung. Rechts die Draufsicht auf die Kamera mit Sollpositionen und verschobenen Flecken." class="c-bg7" id="cv-bg7" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg7-t">Wellenfrontfehler</label></div><select id="bg7-t"><option value="tilt">Verkippung</option><option value="def" selected>Defokus</option><option value="ast">Astigmatismus</option><option value="sph">sphärische Aberration</option></select></div>
+<div class="ctrl"><div class="lab"><label for="bg7-a">Stärke</label><output id="bg7-a-o"></output></div><input id="bg7-a" max="1" min="-1" step="0.01" type="range" value="0.5"/></div>
+</div>
+<figcaption><b>Abb. 5</b> Shack-Hartmann-Sensor: Ein Mikrolinsen-Array teilt die Wellenfront in Teilaperturen. Jede Linse fokussiert ihren Ausschnitt auf die Kamera. Ist die Wellenfront dort geneigt, wandert der Fleck seitlich, um Brennweite mal lokale Neigung. Aus allen Verschiebungen (Pfeile) rekonstruiert man die Wellenfront. Kreuze: Sollpositionen bei ebener Welle.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/bg.js"></script>
+<script>
+/* ---------- Shack-Hartmann ---------- */
+(() => {
+  const c = $('#cv-bg7'), it = $('#bg7-t'), ia = $('#bg7-a'), N = 7;
+  const W = { // Wellenfront W(x, y) auf [−1, 1]², Ableitungen analytisch
+    tilt: [(x, y) => x, (x, y) => [1, 0]], def: [(x, y) => x * x + y * y, (x, y) => [2 * x, 2 * y]],
+    ast: [(x, y) => x * x - y * y, (x, y) => [2 * x, -2 * y]], sph: [(x, y) => (x * x + y * y) ** 2, (x, y) => { const r2 = x * x + y * y; return [4 * x * r2, 4 * y * r2]; }] };
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), [Wf, dW] = W[it.value], A = +ia.value, narrow = w < 560; $('#bg7-a-o').textContent = nf(A, 2);
+      // Seitenansicht (Schnitt y = 0)
+      const sw = narrow ? w : w * 0.55, sh = narrow ? h * 0.5 : h, top = 22, bot = sh - 14, H = bot - top, cy = (top + bot) / 2, pitch = H / N;
+      const xw = sw * 0.2, xl = sw * 0.5, xc = sw * 0.88, f = xc - xl, amp = sw * 0.08, sl = 0.35 * pitch / f; // Fleckverschiebung skaliert
+      const ys = i => top + (i + 0.5) * pitch, yn = y => (y - cy) / (H / 2);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let y = top; y <= bot; y += 2) { const p = [xw - amp * A * Wf(yn(y), 0), y]; y === top ? ctx.moveTo(...p) : ctx.lineTo(...p); } ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Wellenfront', xw, 14); ctx.fillText('Mikrolinsen', xl, 14); ctx.fillText('Kamera', xc, 12);
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xc, top); ctx.lineTo(xc, bot); ctx.stroke();
+      for (let i = 0; i < N; i++) {
+        const y0 = ys(i), s = A * dW(yn(y0), 0)[0], off = s * sl * f * 2.2, yspot = Math.max(top + 4, Math.min(bot - 4, y0 + Math.max(-pitch * 0.9, Math.min(pitch * 0.9, off))));
+        ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(xl, y0, 5, pitch * 0.46, 0, 0, 2 * Math.PI); ctx.stroke();
+        ctx.strokeStyle = rgba(tok('--accent'), 0.6); ctx.lineWidth = 1;
+        for (const e of [-0.38, 0.38]) { const yy = y0 + e * pitch; ctx.beginPath(); ctx.moveTo(xw - amp * A * Wf(yn(yy), 0), yy); ctx.lineTo(xl, yy); ctx.lineTo(xc, yspot); ctx.stroke(); }
+        ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(xc - 5, y0); ctx.lineTo(xc + 5, y0); ctx.stroke();
+        ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(xc, yspot, 3.5, 0, 2 * Math.PI); ctx.fill();
+      }
+      // Draufsicht Kamera
+      const px = narrow ? 0 : sw + 12, py = narrow ? sh + 6 : 22, S = Math.min((narrow ? w : w - px) - 8, (narrow ? h - py : h - py) - 8), ox = px + ((narrow ? w : w - px) - S) / 2, p2 = S / N;
+      ctx.strokeStyle = tok('--rule'); ctx.strokeRect(ox + 0.5, py + 0.5, S - 1, S - 1);
+      if (!narrow) { ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Kamera, Draufsicht', ox + S / 2, 14); }
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const x0 = ox + (i + 0.5) * p2, y0 = py + (j + 0.5) * p2, [gx, gy] = dW((i + 0.5) / N * 2 - 1, -((j + 0.5) / N * 2 - 1)), k = A * 0.22 * p2;
+        const dx = Math.max(-p2 * 0.48, Math.min(p2 * 0.48, gx * k)), dy = Math.max(-p2 * 0.48, Math.min(p2 * 0.48, -gy * k));
+        ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 - 4, y0); ctx.lineTo(x0 + 4, y0); ctx.moveTo(x0, y0 - 4); ctx.lineTo(x0, y0 + 4); ctx.stroke();
+        ctx.strokeStyle = rgba(tok('--hole'), 0.6); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + dx, y0 + dy); ctx.stroke();
+        ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(x0 + dx, y0 + dy, 3, 0, 2 * Math.PI); ctx.fill();
+      }
+    }
+  });
+  it.addEventListener('change', () => m.draw()); ia.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>
