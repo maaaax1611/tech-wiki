@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermische Linse im Laserstab</title>
+<!-- Erzeugt von build.py aus src/figures/ls-05-thermische-linse.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/ls.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Links ein gekühlter Laserstab im Längsschnitt, durch den parallele Strahlen laufen und dahinter fokussiert werden. Rechts das parabelförmige Temperaturprofil über dem Stabradius." class="c-ls5" id="cv-ls5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls5-p">Wärmeleistung im Stab</label><output id="ls5-p-o"></output></div><input id="ls5-p" max="200" min="0" step="1" type="range" value="60"/></div>
+</div>
+<figcaption><b>Abb. 5</b> Thermische Linse in einem Nd:YAG-Stab (Radius 3 mm, Länge 100 mm, Wärmeleitfähigkeit κ = 14 W/(m·K), \(dn/dT = 7{,}3\cdot10^{-6}\,\mathrm{K}^{-1}\)). Die Pumpwärme Q wird nur außen abgeführt, innen ist der Stab heißer: Das Temperaturprofil ist parabelförmig, \(T(r) = T_0 + \frac{Q}{4\kappa}(R^2 - r^2)\). Weil n mit T steigt, ist der optische Weg in der Mitte länger, der Stab wirkt wie eine Sammellinse und verändert die Resonatorparameter. Spannungsdoppelbrechung ist vernachlässigt; Strahlen überhöht gezeichnet.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/ls.js"></script>
+<script>
+/* ---------- Thermische Linse ---------- */
+(() => {
+  const c = $('#cv-ls5'), ip = $('#ls5-p'), R = 3e-3, L = 0.1, K = 14, DNDT = 7.3e-6;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), Ph = +ip.value, narrow = w < 560; $('#ls5-p-o').textContent = `${Ph} W`;
+      const Q = Ph / (Math.PI * R * R * L), f = Q > 0 ? 2 * K / (L * DNDT * Q) : Infinity, dT = Q * R * R / (4 * K);
+      // Längsschnitt
+      const sw = narrow ? w : w * 0.6, sh = narrow ? h * 0.55 : h, x0 = 20, rx0 = x0 + 30, rx1 = rx0 + sw * 0.35, cy = sh / 2, rr = Math.min(sh * 0.22, 46), xe = sw - 10;
+      const grd = ctx.createLinearGradient(0, cy - rr, 0, cy + rr); const hot = Math.min(1, dT / 60);
+      grd.addColorStop(0, rgba(tok('--elec'), 0.2)); grd.addColorStop(0.5, rgba(tok('--hole'), 0.15 + 0.6 * hot)); grd.addColorStop(1, rgba(tok('--elec'), 0.2));
+      ctx.fillStyle = grd; ctx.fillRect(rx0, cy - rr, rx1 - rx0, 2 * rr); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1.5; ctx.strokeRect(rx0, cy - rr, rx1 - rx0, 2 * rr);
+      ctx.fillStyle = rgba(tok('--elec'), 0.25); ctx.fillRect(rx0, cy - rr - 10, rx1 - rx0, 8); ctx.fillRect(rx0, cy + rr + 2, rx1 - rx0, 8);
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Kühlwasser', (rx0 + rx1) / 2, cy - rr - 14); ctx.fillText('Laserstab', (rx0 + rx1) / 2, cy + rr + 24);
+      const fpx = isFinite(f) ? Math.min(1e5, f / 2 * (xe - rx1)) : 1e5; // 2 m ≙ Strecke bis zum Rand
+      ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 1.6;
+      for (const q of [-0.8, -0.5, -0.2, 0.2, 0.5, 0.8]) { const y0 = cy + q * rr; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(rx1, y0); const slope = -(y0 - cy) / fpx; ctx.lineTo(xe, y0 + slope * (xe - rx1)); ctx.stroke(); }
+      if (fpx < xe - rx1) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(rx1 + fpx, cy, 4, 0, 2 * Math.PI); ctx.fill(); }
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(isFinite(f) ? `thermische Brennweite f ≈ ${f > 10 ? '> 10' : nf(f, 2)} m` : 'keine thermische Linse', x0, 16);
+      // Temperaturprofil
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, ym = Math.max(2, dT * 1.25), tk = ticks(0, ym);
+      const g = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: -3, x1: 3, y0: 0, y1: ym, xt: [-3, -2, -1, 0, 1, 2, 3], yt: tk.a, yf: v => nf(v, tk.d), xl: 'Radius r (mm)', yl: 'T − T₀ (K)', l: 46, t: 26 });
+      clipBox(ctx, g); ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let i = 0; i <= 120; i++) { const r = -3 + 6 * i / 120, v = Q / (4 * K) * (R * R - (r / 1000) ** 2), q = [g.X(r), g.Y(v)]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke(); ctx.restore();
+      ctx.font = `12px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`ΔT Mitte–Rand = ${nf(dT, 0)} K`, g.bx + g.bw, py + 14);
+    }
+  });
+  ip.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

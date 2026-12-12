@@ -1020,6 +1020,63 @@
    ]
   },
   {
+   "id": "laser",
+   "category": "physik",
+   "group": "optik",
+   "path": "physik/laser.html",
+   "title": "Laser",
+   "desc": "Absorption und stimulierte Emission, Resonator, Besetzungsinversion, Lasertypen, Güteschaltung, Modenkopplung, Frequenzverdopplung.",
+   "tags": [
+    "Optik",
+    "Photonik",
+    "Laser",
+    "Inversion",
+    "Laserdiode",
+    "Nd:YAG",
+    "Q-Switch",
+    "Modenkopplung",
+    "SHG"
+   ],
+   "sections": [
+    {
+     "id": "emission",
+     "n": "1",
+     "t": "Absorption und Emission",
+     "a": false
+    },
+    {
+     "id": "resonator",
+     "n": "2",
+     "t": "Laserresonator",
+     "a": false
+    },
+    {
+     "id": "inversion",
+     "n": "3",
+     "t": "Besetzungsinversion",
+     "a": false
+    },
+    {
+     "id": "typen",
+     "n": "4",
+     "t": "Lasertypen",
+     "a": false
+    },
+    {
+     "id": "pulse",
+     "n": "5",
+     "t": "Gepulste Laser",
+     "a": false
+    },
+    {
+     "id": "konversion",
+     "n": "6",
+     "t": "Frequenzkonversion",
+     "a": false
+    }
+   ]
+  },
+  {
    "id": "mrt",
    "category": "physik",
    "path": "physik/mrt.html",
@@ -2171,6 +2228,62 @@
    "slug": "ir-06-datenkonsistenz",
    "page": "iterative-rekonstruktion",
    "title": "Nachverarbeitung gegen Datenkonsistenz",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "ls-01-emission",
+   "page": "laser",
+   "title": "Absorption, spontane und stimulierte Emission",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "ls-03-resonator",
+   "page": "laser",
+   "title": "Laserresonator und Laserschwelle",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "ls-02-niveausysteme",
+   "page": "laser",
+   "title": "Zwei-, Drei- und Vier-Niveau-System",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "ls-04-laserdiode",
+   "page": "laser",
+   "title": "Laserdiode: von der LED zum Laser",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "ls-05-thermische-linse",
+   "page": "laser",
+   "title": "Thermische Linse im Laserstab",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "ls-06-gueteschaltung",
+   "page": "laser",
+   "title": "Dauerstrich, Pulsbetrieb und Güteschaltung",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "ls-07-modenkopplung",
+   "page": "laser",
+   "title": "Modenkopplung",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "ls-08-frequenzverdopplung",
+   "page": "laser",
+   "title": "Frequenzverdopplung",
    "interactive": true,
    "height": 640
   },

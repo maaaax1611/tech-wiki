@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequenzverdopplung</title>
+<!-- Erzeugt von build.py aus src/figures/ls-08-frequenzverdopplung.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/ls.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Links das anregende Lichtfeld und die verzerrte Dipolschwingung im Kristall, rechts das Spektrum der Schwingung mit Grundfrequenz und doppelter Frequenz. Darunter die Photonenkette von 1064 über 532 nach 266 Nanometern." class="c-ls8" id="cv-ls8" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls8-e">Feldstärke (Intensität)</label><output id="ls8-e-o"></output></div><input id="ls8-e" max="1" min="0" step="0.01" type="range" value="0.5"/></div>
+</div>
+<figcaption><b>Abb. 8</b> Licht treibt im Kristall Dipolschwingungen an. Bei kleiner Auslenkung ist die Rückstellkraft linear, der Dipol schwingt harmonisch mit der Lichtfrequenz. Bei großer Auslenkung wirken die Nachbaratome, der Dipol schwingt anharmonisch, hier modelliert als \(P = \varepsilon_0(\chi_1 E + \chi_2 E^2)\). Dann enthält die Schwingung die doppelte Frequenz, deren Intensität quadratisch mit der eingestrahlten Intensität wächst. Zwei Photonen bei 1064 nm werden so zu einem bei 532 nm (grüner Laserpointer), zweimal hintereinander zu 266 nm im UV.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/ls.js"></script>
+<script>
+/* ---------- Frequenzverdopplung ---------- */
+(() => {
+  const c = $('#cv-ls8'), ie = $('#ls8-e'), CH = 0.6;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), E0 = +ie.value, narrow = w < 560; $('#ls8-e-o').textContent = nf(E0, 2);
+      const sw = narrow ? w : w * 0.55, sh = narrow ? h * 0.4 : h * 0.68;
+      const f = frame(ctx, 0, 0, sw, sh, { x0: 0, x1: 3, y0: -1.3, y1: 1.6, xt: [0, 1, 2, 3], yt: [-1, 0, 1], yf: v => nf(v, 0), xl: 'Zeit (Lichtperioden)', yl: 'normiert', l: 44, t: 24 });
+      clipBox(ctx, f);
+      const Pz = t => { const e = E0 * Math.cos(2 * Math.PI * t); return e + CH * e * e; };
+      ctx.strokeStyle = rgba(tok('--muted'), 0.9); ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.beginPath(); for (let i = 0; i <= 300; i++) { const t = 3 * i / 300, q = [f.X(t), f.Y(E0 * Math.cos(2 * Math.PI * t))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const t = 3 * i / 300, q = [f.X(t), f.Y(Pz(t))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke(); ctx.restore();
+      ctx.font = `11.5px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--muted'); ctx.fillText('Lichtfeld E (gestrichelt)', f.bx, 14); ctx.fillStyle = tok('--accent'); ctx.fillText('Dipolschwingung P', f.bx + 140, 14);
+      // Spektrum: P = χ₂E0²/2 + E0 cos ωt + χ₂E0²/2 cos 2ωt
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 2 : 0, pw = narrow ? w : w - px;
+      const g = frame(ctx, px, py, pw, sh, { x0: -0.5, x1: 2.5, y0: 0, y1: 1.1, xt: [0, 1, 2], xf: v => ['0', 'ω', '2ω'][v], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Frequenz', yl: 'Amplitude', l: 44, t: 24 });
+      const bars = [[0, CH * E0 * E0 / 2, tok('--muted')], [1, E0, wlcol(1064)], [2, CH * E0 * E0 / 2, wlcol(532)]];
+      for (const [x, v, col] of bars) { ctx.fillStyle = col; ctx.fillRect(g.X(x) - 12, g.Y(v), 24, g.Y(0) - g.Y(v)); }
+      ctx.font = `12px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`Amplitude 2ω/ω: ${nf(E0 > 0 ? 100 * (CH * E0 / 2) : 0, 0)} % von ω`, g.bx + g.bw, py + 14);
+      // Photonenkette
+      const ky = narrow ? sh + (h - sh) * 0.55 + 8 : sh + (h - sh) * 0.55, items = [[1064, '4 × 1064 nm', 4], [532, '2 × 532 nm', 2], [266, '1 × 266 nm', 1]];
+      const seg = w / 3;
+      items.forEach(([l, lab, k], i) => { const cx = seg * (i + 0.5); for (let j = 0; j < k; j++) { const x = cx - (k - 1) * 9 + j * 18; ctx.fillStyle = wlcol(l); ctx.beginPath(); ctx.arc(x, ky - 6, 6, 0, 2 * Math.PI); ctx.fill(); }
+        ctx.fillStyle = tok('--fg'); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab, cx, ky + 16);
+        if (i < 2) { arrow(ctx, cx + seg * 0.28, ky - 6, cx + seg * 0.72, ky - 6, tok('--muted'), 1.5, 7); ctx.fillStyle = tok('--muted'); ctx.font = `10.5px ${DISP}`; ctx.fillText('Verdoppler', cx + seg / 2, ky - 14); } });
+    }
+  });
+  ie.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

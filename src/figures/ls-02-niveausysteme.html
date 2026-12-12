@@ -1,0 +1,56 @@
+<!-- title: Zwei-, Drei- und Vier-Niveau-System
+     lib: ls -->
+<figure class="fig">
+<canvas aria-label="Energieniveauschema mit Besetzungsbalken für ein Zwei-, Drei- oder Vier-Niveau-System bei einstellbarer Pumprate. Rechts der zeitliche Verlauf der Besetzungen der beiden Laserniveaus und die Anzeige, ob eine Besetzungsinversion erreicht ist." class="c-ls2" id="cv-ls2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls2-s">System</label></div><select id="ls2-s"><option value="2">Zwei-Niveau</option><option value="3">Drei-Niveau</option><option value="4" selected>Vier-Niveau</option></select></div>
+<div class="ctrl"><div class="lab"><label for="ls2-p">Pumprate</label><output id="ls2-p-o"></output></div><input id="ls2-p" max="3" min="0" step="0.01" type="range" value="0.6"/></div>
+<button class="btn" id="ls2-r" type="button">Neu starten</button>
+</div>
+<figcaption><b>Abb.</b> Besetzungen der Niveaus, berechnet mit einfachen Ratengleichungen (Laserbetrieb selbst nicht modelliert). <b>Zwei Niveaus:</b> Pumpen und Laserübergang sind dieselben, mehr als die Hälfte der Atome bekommt man nie nach oben, keine Inversion. <b>Drei Niveaus:</b> Das Pumpniveau zerfällt schnell ins langlebige obere Laserniveau; die Inversion gegenüber dem Grundzustand braucht aber mehr als die Hälfte aller Atome, also starkes Pumpen. <b>Vier Niveaus:</b> Das untere Laserniveau leert sich schnell in den Grundzustand, schon schwaches Pumpen erzeugt Inversion.</figcaption>
+</figure>
+<script>
+/* ---------- Niveausysteme ---------- */
+(() => {
+  const c = $('#cv-ls2'), is = $('#ls2-s'), ip = $('#ls2-p'), TW = 12;
+  let n = [], t = 0, hist = [];
+  const reset = () => { const k = +is.value; n = Array(k).fill(0); n[0] = 1; t = 0; hist = []; };
+  // Raten (willkürliche Einheiten): schnell = 20, langsam = 0.5
+  function deriv(k, P, x) {
+    const d = Array(k).fill(0);
+    if (k === 2) { const pump = P * (x[0] - x[1]); d[0] = -pump + 0.5 * x[1]; d[1] = pump - 0.5 * x[1]; } // Pumpen auch stimuliert zurück
+    if (k === 3) { const pump = P * (x[0] - x[2]); d[0] = -pump + 0.5 * x[1]; d[2] = pump - 20 * x[2]; d[1] = 20 * x[2] - 0.5 * x[1]; }
+    if (k === 4) { const pump = P * (x[0] - x[3]); d[0] = -pump + 20 * x[1]; d[3] = pump - 20 * x[3]; d[2] = 20 * x[3] - 0.5 * x[2]; d[1] = 0.5 * x[2] - 20 * x[1]; }
+    return d;
+  }
+  const lasers = k => k === 2 ? [1, 0] : k === 3 ? [1, 0] : [2, 1]; // [oberes, unteres] Laserniveau
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { const k = +is.value, P = +ip.value; for (let s = 0; s < 40; s++) { const d = deriv(k, P, n); n = n.map((v, i) => Math.max(0, v + d[i] * dt / 40)); } t += dt; const [u, l] = lasers(k); hist.push([t, n[u], n[l]]); while (hist.length && hist[0][0] < t - TW) hist.shift(); },
+    draw() {
+      const { ctx, w, h } = fit(c), k = +is.value, P = +ip.value, narrow = w < 560; $('#ls2-p-o').textContent = nf(P, 2);
+      if (n.length !== k) reset();
+      const [u, l] = lasers(k), inv = n[u] - n[l] > 0.005;
+      // Niveauschema
+      const sw = narrow ? w : w * 0.48, sh = narrow ? h * 0.5 : h, top = 30, bot = sh - 20, lx0 = 50, lx1 = sw * 0.55, bx = lx1 + 14, bmax = sw - bx - 14;
+      const E = k === 2 ? [0, 0.75] : k === 3 ? [0, 0.6, 0.95] : [0, 0.22, 0.65, 0.95], Y = e => bot - e * (bot - top);
+      const names = k === 2 ? ['W₀ Grundzustand', 'W₁ Pump- = Laserniveau'] : k === 3 ? ['W₀ Grundz. = unteres', 'W₁ oberes Laserniveau', 'W₂ Pumpniveau'] : ['W₀ Grundzustand', 'W₁ unteres Laserniveau', 'W₂ oberes Laserniveau', 'W₃ Pumpniveau'];
+      E.forEach((e, i) => { const y = Y(e); ctx.strokeStyle = i === u || i === l ? tok('--hole') : tok('--fg'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(lx0, y); ctx.lineTo(lx1, y); ctx.stroke();
+        ctx.fillStyle = rgba(tok('--accent'), 0.8); ctx.fillRect(bx, y - 7, bmax * n[i], 14); ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.strokeRect(bx, y - 7, bmax, 14);
+        ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText(names[i], lx0, y - 6); ctx.fillStyle = tok('--fg'); ctx.font = `11px ${MONO}`; ctx.textAlign = 'right'; ctx.fillText(`${nf(100 * n[i], 0)} %`, bx + bmax, y - 10); });
+      const top_ = E.length - 1; arrow(ctx, lx0 - 14, Y(0), lx0 - 14, Y(E[top_]), tok('--bin2'), 2.5, 8);
+      ctx.save(); ctx.translate(lx0 - 24, (Y(0) + Y(E[top_])) / 2); ctx.rotate(-Math.PI / 2); ctx.fillStyle = tok('--bin2'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Pumpen', 0, 0); ctx.restore();
+      if (k > 2) { const xa = (lx0 + lx1) / 2; arrow(ctx, xa, Y(E[u]) + 4, xa, Y(E[l]) - 4, tok('--hole'), 3, 9); ctx.fillStyle = tok('--hole'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('Laser', xa + 6, (Y(E[u]) + Y(E[l])) / 2 + 4); }
+      // Verlauf
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: -TW, x1: 0, y0: 0, y1: 1.05, xt: [-12, -8, -4, 0], yt: [0, 0.5, 1], yf: v => `${nf(100 * v, 0)} %`, xl: 'Zeit (willk. Einheiten)', yl: 'Besetzung', l: 46, t: 26 });
+      clipBox(ctx, f);
+      for (const [j, col] of [[1, tok('--hole')], [2, tok('--elec')]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); hist.forEach((p, i) => { const q = [f.X(p[0] - t), f.Y(p[j])]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke(); }
+      ctx.restore();
+      ctx.font = `11.5px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--hole'); ctx.fillText('oberes Laserniveau', f.bx, py + 32); ctx.fillStyle = tok('--elec'); ctx.fillText('unteres', f.bx + 118, py + 32);
+      ctx.font = `600 13px ${DISP}`; ctx.fillStyle = inv ? tok('--accent') : tok('--hole'); ctx.fillText(inv ? 'Besetzungsinversion' : 'keine Inversion', f.bx, py + 14);
+    }
+  });
+  is.addEventListener('change', () => { reset(); m.draw(); }); ip.addEventListener('input', () => m.draw()); $('#ls2-r').addEventListener('click', () => { reset(); m.draw(); });
+  reset(); m.draw();
+})();
+</script>

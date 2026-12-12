@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laserresonator und Laserschwelle</title>
+<!-- Erzeugt von build.py aus src/figures/ls-03-resonator.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/ls.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Oben ein Laserresonator aus zwei Spiegeln mit aktivem Medium, in dem Photonen hin und her laufen und sich vermehren; durch den teildurchlässigen Spiegel tritt der Laserstrahl aus. Unten der zeitliche Verlauf von Inversion und Ausgangsleistung." class="c-ls3" id="cv-ls3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls3-p">Pumpleistung</label><output id="ls3-p-o"></output></div><input id="ls3-p" max="3" min="0" step="0.01" type="range" value="1.6"/></div>
+<div class="ctrl"><div class="lab"><label for="ls3-r">Reflexionsgrad Auskoppelspiegel</label><output id="ls3-r-o"></output></div><input id="ls3-r" max="0.99" min="0.5" step="0.01" type="range" value="0.9"/></div>
+<button class="btn" id="ls3-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 2</b> Laserprinzip: Eine Energiequelle pumpt das aktive Medium in die Inversion. Spontan ausgesandte Photonen entlang der Achse werden zwischen den Spiegeln hin und her reflektiert und lösen dabei stimulierte Emission aus, die Photonenzahl wächst lawinenartig. Durch den teildurchlässigen Spiegel tritt ein Teil als Laserstrahl aus. Das gelingt nur, wenn die Verstärkung pro Umlauf die Verluste übersteigt (<b>Laserschwelle</b>); oberhalb davon bleibt die Inversion auf dem Schwellwert stehen. Normierte Ratengleichungen.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/ls.js"></script>
+<script>
+/* ---------- Resonator ---------- */
+(() => {
+  const c = $('#cv-ls3'), ip = $('#ls3-p'), ir = $('#ls3-r'), TW = 30;
+  let N = 0, F = 1e-4, t = 0; const hist = []; let dots = [];
+  const loss = () => 0.2 + (1 - +ir.value) * 4; // Resonatorverluste
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) {
+      const P = +ip.value, g = loss();
+      for (let s = 0; s < 50; s++) { const h = dt / 50; const dN = P - N - 3 * N * F, dF = (3 * N - g) * F * 3 + 1e-4 * N; N += dN * h; F = Math.max(0, F + dF * h); }
+      t += dt; hist.push([t, N, F * (1 - +ir.value) * 4]); while (hist.length && hist[0][0] < t - TW) hist.shift();
+      const target = Math.min(60, Math.round(Math.sqrt(F) * 40)); while (dots.length < target) dots.push({ x: Math.random(), v: Math.random() < 0.5 ? 1 : -1, y: Math.random() }); while (dots.length > target) dots.pop();
+      for (const d of dots) { d.x += d.v * dt * 0.9; if (d.x > 1) { d.x = 2 - d.x; d.v = -1; } if (d.x < 0) { d.x = -d.x; d.v = 1; } }
+    },
+    draw() {
+      const { ctx, w, h } = fit(c), P = +ip.value, R = +ir.value, g = loss(); $('#ls3-p-o').textContent = nf(P, 2); $('#ls3-r-o').textContent = `${nf(100 * R, 0)} %`;
+      const th = g / 3, Pth = th; // Schwellinversion und Schwellpumpe (N_th = g/3, P_th = N_th bei F = 0)
+      const sy = 26, shh = Math.min(h * 0.32, 90), x0 = 30, x1 = w - 70, cy = sy + shh / 2;
+      ctx.fillStyle = rgba(tok('--bin1'), 0.12 + 0.35 * Math.min(1, N)); ctx.fillRect(x0 + 18, cy - shh * 0.3, x1 - x0 - 36, shh * 0.6);
+      ctx.strokeStyle = tok('--bin1'); ctx.lineWidth = 1; ctx.strokeRect(x0 + 18, cy - shh * 0.3, x1 - x0 - 36, shh * 0.6);
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(x0, cy - shh * 0.45, 6, shh * 0.9); ctx.fillStyle = rgba(tok('--fg'), 0.4 + 0.5 * R); ctx.fillRect(x1 - 6, cy - shh * 0.45, 6, shh * 0.9);
+      for (const d of dots) { const x = x0 + 8 + d.x * (x1 - x0 - 16), y = cy - shh * 0.22 + d.y * shh * 0.44; ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 2 * Math.PI); ctx.fill(); }
+      const out = Math.min(1, F * (1 - R) * 4 / 1.5); if (out > 0.01) { ctx.strokeStyle = rgba(tok('--hole'), 0.2 + 0.7 * out); ctx.lineWidth = 2 + 10 * out; ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(w - 6, cy); ctx.stroke(); }
+      arrow(ctx, (x0 + x1) / 2, cy - shh / 2 - 12 + 4, (x0 + x1) / 2, cy - shh * 0.32, tok('--bin2'), 2, 7);
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Pumpen', (x0 + x1) / 2 + 30, sy - 6);
+      ctx.fillText('Spiegel', x0 + 3, sy + shh + 12); ctx.fillText('teildurchlässig', x1 - 3, sy + shh + 12); ctx.fillText('aktives Medium', (x0 + x1) / 2, cy + shh * 0.3 + 14);
+      const f = frame(ctx, 0, sy + shh + 18, w, h - sy - shh - 18, { x0: -TW, x1: 0, y0: 0, y1: 3.2, xt: [-30, -20, -10, 0], yt: [0, 1, 2, 3], xl: 'Zeit (willk. Einheiten)', yl: 'normiert', l: 46, t: 22 });
+      clipBox(ctx, f);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(f.bx, f.Y(th)); ctx.lineTo(f.bx + f.bw, f.Y(th)); ctx.stroke(); ctx.setLineDash([]);
+      for (const [j, col] of [[1, tok('--bin1')], [2, tok('--hole')]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); hist.forEach((p, i) => { const q = [f.X(p[0] - t), f.Y(Math.min(3.3, p[j]))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke(); }
+      ctx.restore();
+      ctx.font = `11.5px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--bin1'); ctx.fillText('Inversion', f.bx, sy + shh + 34); ctx.fillStyle = tok('--hole'); ctx.fillText('Ausgangsleistung', f.bx + 64, sy + shh + 34); ctx.fillStyle = tok('--muted'); ctx.fillText('gestrichelt: Schwelle', f.bx + 172, sy + shh + 34);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = P > Pth ? tok('--accent') : tok('--hole'); ctx.fillText(P > Pth ? 'über der Laserschwelle' : `unter der Schwelle (P_th = ${nf(Pth, 2)})`, 8, 14);
+    }
+  });
+  [ip, ir].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#ls3-play'), m); m.draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser</title>
+<!-- Erzeugt von build.py aus src/pages/physik/laser.md. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/ls.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" aria-label="Inhalt">
+    <div class="eyebrow">Inhalt</div>
+    <ol>
+      <li><a href="#ueberblick"><span class="n">0</span><span>Überblick</span></a></li>
+      <li class="lv">Laserprinzip</li>
+      <li><a href="#emission"><span class="n">1</span><span>Absorption und Emission</span></a></li>
+      <li><a href="#resonator"><span class="n">2</span><span>Laserresonator</span></a></li>
+      <li><a href="#inversion"><span class="n">3</span><span>Besetzungsinversion</span></a></li>
+      <li class="lv">Lasertypen</li>
+      <li><a href="#typen"><span class="n">4</span><span>Lasertypen</span></a></li>
+      <li class="lv">Pulse und Wellenlängen</li>
+      <li><a href="#pulse"><span class="n">5</span><span>Gepulste Laser</span></a></li>
+      <li><a href="#konversion"><span class="n">6</span><span>Frequenzkonversion</span></a></li>
+    </ol>
+  </nav>
+  <main>
+    <header id="ueberblick">
+      <p class="backlink"><a href="../index.html">← Wiki</a> · <a href="../index.html#physik">Physik</a></p>
+      <div class="topbar"><div class="eyebrow">Physik · Optik</div>
+        <div class="theme" role="group" aria-label="Darstellung"><button type="button" data-t="light">Hell</button><button type="button" data-t="dark">Dunkel</button><button type="button" data-t="system">System</button></div></div>
+      <h1>Laser</h1>
+      <p class="lede">Der Laser ist die wichtigste Lichtquelle der Photonik: schmalbandig, gerichtet und hochkohärent (siehe <a href="wellen-interferenz.html#kohaerenz">Kohärenz</a>). Diese Seite erklärt das Laserprinzip, stellt die wichtigsten Lasertypen vor und zeigt, wie man kurze Pulse und neue Wellenlängen erzeugt.</p>
+    </header>
+    <details class="toc-mobile"><summary><span class="lab">Inhalt</span><span class="cur"></span></summary><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#emission"><span class="n">1</span><span>Absorption und Emission</span></a></li><li><a href="#resonator"><span class="n">2</span><span>Laserresonator</span></a></li><li><a href="#inversion"><span class="n">3</span><span>Besetzungsinversion</span></a></li><li><a href="#typen"><span class="n">4</span><span>Lasertypen</span></a></li><li><a href="#pulse"><span class="n">5</span><span>Gepulste Laser</span></a></li><li><a href="#konversion"><span class="n">6</span><span>Frequenzkonversion</span></a></li></ol></details>
+<section id="emission">
+<div class="step"><b>1</b><span class="eyebrow">Laserprinzip</span></div>
+<h2>Absorption und Emission</h2>
+<p>Licht tauscht mit Atomen oder Molekülen Energie in Portionen aus, die zur Differenz zweier Energieniveaus passen:</p>
+<div class="eq">\[
+h\nu = W_2 - W_1
+\]</div>
+<ul class="tight">
+<li><strong>Absorption:</strong> Ein Photon mit passender Energie wird aufgenommen, das Atom ist danach angeregt.</li>
+<li><strong>Spontane Emission:</strong> Ein angeregtes Atom fällt von selbst in einen niedrigeren Zustand und gibt die freie Energie als Photon ab, in zufällige Richtung und mit zufälliger Phase.</li>
+<li><strong>Stimulierte (induzierte) Emission:</strong> Trifft ein Photon mit der Resonanzenergie auf ein angeregtes Atom, sendet dieses ein zweites Photon aus, mit derselben Richtung, Energie, Phase und Polarisation.</li>
+</ul>
+<figure class="fig">
+<canvas aria-label="Drei Felder mit je zwei Energieniveaus eines Atoms. Absorption: Ein Photon wird verschluckt, das Elektron springt nach oben. Spontane Emission: Das Elektron fällt von selbst zurück und sendet ein Photon in zufällige Richtung. Stimulierte Emission: Ein ankommendes Photon löst ein zweites, identisches Photon aus." class="c-ls1" id="cv-ls1" role="img"></canvas>
+<div class="ctrls">
+<button class="btn" id="ls1-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 1</b> Die drei Wechselwirkungen von Licht mit einem Atom, das zwei Energieniveaus W₁ und W₂ hat. Die Photonenenergie passt jeweils zur Energiedifferenz, \(h\nu = W_2 - W_1\). Bei der <b>stimulierten Emission</b> hat das zusätzliche Photon dieselbe Richtung, Energie, Phase und Polarisation wie das auslösende. Darauf beruht der Laser.</figcaption>
+</figure>
+</section>
+<section id="resonator">
+<div class="step"><b>2</b><span class="eyebrow">Laserprinzip</span></div>
+<h2>Laserresonator</h2>
+<p>Ein Laser besteht aus einem <strong>aktiven Medium</strong>, einer <strong>Energiequelle</strong>, die es anregt (Pumpen), und zwei Spiegeln, von denen einer teildurchlässig ist. Spontan emittierte Photonen entlang der Achse laufen zwischen den Spiegeln hin und her, lösen stimulierte Emission aus und werden so immer mehr. Durch den teildurchlässigen Spiegel tritt der Laserstrahl aus. Das funktioniert nur, wenn die Verstärkung pro Umlauf die Verluste übersteigt, also oberhalb der <strong>Laserschwelle</strong>.</p>
+<figure class="fig">
+<canvas aria-label="Oben ein Laserresonator aus zwei Spiegeln mit aktivem Medium, in dem Photonen hin und her laufen und sich vermehren; durch den teildurchlässigen Spiegel tritt der Laserstrahl aus. Unten der zeitliche Verlauf von Inversion und Ausgangsleistung." class="c-ls3" id="cv-ls3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls3-p">Pumpleistung</label><output id="ls3-p-o"></output></div><input id="ls3-p" max="3" min="0" step="0.01" type="range" value="1.6"/></div>
+<div class="ctrl"><div class="lab"><label for="ls3-r">Reflexionsgrad Auskoppelspiegel</label><output id="ls3-r-o"></output></div><input id="ls3-r" max="0.99" min="0.5" step="0.01" type="range" value="0.9"/></div>
+<button class="btn" id="ls3-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 2</b> Laserprinzip: Eine Energiequelle pumpt das aktive Medium in die Inversion. Spontan ausgesandte Photonen entlang der Achse werden zwischen den Spiegeln hin und her reflektiert und lösen dabei stimulierte Emission aus, die Photonenzahl wächst lawinenartig. Durch den teildurchlässigen Spiegel tritt ein Teil als Laserstrahl aus. Das gelingt nur, wenn die Verstärkung pro Umlauf die Verluste übersteigt (<b>Laserschwelle</b>); oberhalb davon bleibt die Inversion auf dem Schwellwert stehen. Normierte Ratengleichungen.</figcaption>
+</figure>
+</section>
+<section id="inversion">
+<div class="step"><b>3</b><span class="eyebrow">Laserprinzip</span></div>
+<h2>Besetzungsinversion</h2>
+<p>Im thermischen Gleichgewicht sind die Niveaus nach Boltzmann besetzt, höhere Energien seltener:</p>
+<div class="eq">\[
+n = n_0\,e^{-E/kT}
+\]</div>
+<p>Ein Photon wird dann öfter absorbiert als dass es stimulierte Emission auslöst. Verstärkung gibt es erst bei <strong>Besetzungsinversion</strong>: Das obere Laserniveau j ist stärker besetzt als das untere i, <span class="arithmatex">\(n_j - n_i &gt; 0\)</span>. Das erreicht man nur durch Pumpen und ein geeignetes Niveauschema:</p>
+<ul class="tight">
+<li><strong>Zwei-Niveau-System:</strong> Pump- und Laserniveau sind identisch. Ein emittiertes Photon würde sofort wieder absorbiert, eine Inversion ist unmöglich.</li>
+<li><strong>Drei-Niveau-System:</strong> Gepumpt wird in ein kurzlebiges Niveau W₂, das schnell ins langlebige obere Laserniveau W₁ zerfällt. Dort sammeln sich die Atome. Weil das untere Laserniveau der Grundzustand ist, muss mehr als die Hälfte aller Atome angeregt werden.</li>
+<li><strong>Vier-Niveau-System:</strong> Zusätzlich ist das untere Laserniveau W₁ kurzlebig und leert sich schnell in den Grundzustand. Schon wenige angeregte Atome ergeben Inversion.</li>
+</ul>
+<figure class="fig">
+<canvas aria-label="Energieniveauschema mit Besetzungsbalken für ein Zwei-, Drei- oder Vier-Niveau-System bei einstellbarer Pumprate. Rechts der zeitliche Verlauf der Besetzungen der beiden Laserniveaus und die Anzeige, ob eine Besetzungsinversion erreicht ist." class="c-ls2" id="cv-ls2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls2-s">System</label></div><select id="ls2-s"><option value="2">Zwei-Niveau</option><option value="3">Drei-Niveau</option><option selected="" value="4">Vier-Niveau</option></select></div>
+<div class="ctrl"><div class="lab"><label for="ls2-p">Pumprate</label><output id="ls2-p-o"></output></div><input id="ls2-p" max="3" min="0" step="0.01" type="range" value="0.6"/></div>
+<button class="btn" id="ls2-r" type="button">Neu starten</button>
+</div>
+<figcaption><b>Abb. 3</b> Besetzungen der Niveaus, berechnet mit einfachen Ratengleichungen (Laserbetrieb selbst nicht modelliert). <b>Zwei Niveaus:</b> Pumpen und Laserübergang sind dieselben, mehr als die Hälfte der Atome bekommt man nie nach oben, keine Inversion. <b>Drei Niveaus:</b> Das Pumpniveau zerfällt schnell ins langlebige obere Laserniveau; die Inversion gegenüber dem Grundzustand braucht aber mehr als die Hälfte aller Atome, also starkes Pumpen. <b>Vier Niveaus:</b> Das untere Laserniveau leert sich schnell in den Grundzustand, schon schwaches Pumpen erzeugt Inversion.</figcaption>
+</figure>
+</section>
+<section id="typen">
+<div class="step"><b>4</b><span class="eyebrow">Lasertypen</span></div>
+<h2>Lasertypen</h2>
+<p>Nach dem aktiven Medium unterscheidet man vier Hauptgruppen: <strong>Gaslaser</strong>, <strong>Festkörperlaser</strong>, <strong>Laserdioden</strong> (Halbleiter) und <strong>Farbstofflaser</strong>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Laser</th>
+<th>Wellenlänge</th>
+<th>Typische Anwendung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HeNe</td>
+<td>633 nm</td>
+<td>Justage, Interferometrie</td>
+</tr>
+<tr>
+<td>Excimer (ArF)</td>
+<td>193 nm</td>
+<td>Augenchirurgie</td>
+</tr>
+<tr>
+<td>Rubin</td>
+<td>694 nm</td>
+<td>erster Laser (Maiman 1960)</td>
+</tr>
+<tr>
+<td>Nd:YAG</td>
+<td>1064 nm</td>
+<td>Materialbearbeitung, bis 10 kW</td>
+</tr>
+<tr>
+<td>Er:YAG</td>
+<td>2940 nm</td>
+<td>Dermatologie, Zahnmedizin</td>
+</tr>
+<tr>
+<td>Alexandrit</td>
+<td>755 nm</td>
+<td>Haarentfernung</td>
+</tr>
+<tr>
+<td>Laserdiode</td>
+<td>ca. 400–3000 nm</td>
+<td>Pumpquelle, Photokoagulation</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Laserdiode</h3>
+<p>Eine Laserdiode ist ein pn-Übergang. Bei kleiner Spannung in Durchlassrichtung rekombinieren Elektronen und Löcher spontan, die Diode leuchtet schwach wie eine LED. Bei höherer Spannung wird die aktive Zone invertiert, die polierten Endflächen des Chips bilden den Resonator: Laserbetrieb.</p>
+<p>Laserdioden gibt es für etwa 400 bis 3000 nm. Sie sind billig, kompakt und effizient (über 50 % möglich) und liefern als Einzelemitter bis in den Watt-Bereich, als Arrays mehr. Anwendungen: Pumpen anderer Laser, Photokoagulation, endovenöse Lasertherapie (Krampfadern), Haarentfernung.</p>
+<figure class="fig">
+<canvas aria-label="Links das Bänderschema eines pn-Übergangs mit Elektronen und Löchern, rechts oben die Kennlinie Lichtleistung über Strom mit Schwellstrom, rechts unten das Emissionsspektrum: unterhalb der Schwelle breit und schwach, oberhalb schmal und intensiv." class="c-ls4" id="cv-ls4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls4-i">Strom in Durchlassrichtung</label><output id="ls4-i-o"></output></div><input id="ls4-i" max="80" min="0" step="0.5" type="range" value="15"/></div>
+</div>
+<figcaption><b>Abb. 4</b> Laserdiode (Modellwerte, 808 nm). Ohne Spannung trennt die Raumladungszone Elektronen (n-Seite) und Löcher (p-Seite). Bei kleiner Durchlassspannung rekombinieren sie in der aktiven Zone spontan: schwaches, breitbandiges Licht wie bei einer LED. Ab dem <b>Schwellstrom</b> ist die Zone invertiert, die polierten Endflächen wirken als Resonator, die Leistung steigt steil an und das Spektrum wird schmal: Laserbetrieb.</figcaption>
+</figure>
+<h3>Gaslaser</h3>
+<p>Beispiele sind der <strong>HeNe-Laser</strong> (rot, 633 nm) und der <strong>Excimer-Laser</strong>, der gepulstes UV-Licht liefert.</p>
+<h3>Festkörperlaser</h3>
+<p>Festkörperlaser sind die Arbeitspferde der Lasertechnik. Der erste Laser überhaupt war 1960 Maimans Rubinlaser.</p>
+<p>Der <strong>Nd:YAG-Laser</strong> ist einer der meistgenutzten. Aktiv sind Nd³⁺-Ionen in einem YAG-Wirtskristall (Y₃Al₅O₁₂) mit guten mechanischen und thermischen Eigenschaften. Er hat viele Übergänge im Infraroten, meist genutzt wird 1064 nm, und eignet sich für Dauerstrich- wie Pulsbetrieb. Industrielle Systeme erreichen bis 10 kW.</p>
+<p>Gepumpt wird entweder mit Blitzlampen (Xenon, Krypton), die breitbandig anregen und daher wenig effizient sind, oder mit GaAlAs-Laserdioden bei 805 bis 808 nm, genau auf einer Absorptionslinie, mit hohem Wirkungsgrad.</p>
+<p>Beim <strong>Er:YAG-Laser</strong> (2940 nm) ist Er³⁺ das aktive Medium. Diese Wellenlänge wird stark von Wasser absorbiert. Medizinische Systeme haben einige Watt bei Pulsfrequenzen von wenigen Hertz, meist blitzlampengepumpt; Hauptanwendungen sind Dermatologie und Zahnmedizin.</p>
+<h3>Thermische Linse</h3>
+<p>Die Pumpwärme wird über die Staboberfläche ins Kühlwasser abgeführt, innen ist der Stab heißer. Da der Brechungsindex temperaturabhängig ist, ist der optische Weg in der Mitte länger. Der Stab wirkt wie eine Linse und verändert die Resonatorparameter, abhängig von der Pumpleistung.</p>
+<figure class="fig">
+<canvas aria-label="Links ein gekühlter Laserstab im Längsschnitt, durch den parallele Strahlen laufen und dahinter fokussiert werden. Rechts das parabelförmige Temperaturprofil über dem Stabradius." class="c-ls5" id="cv-ls5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls5-p">Wärmeleistung im Stab</label><output id="ls5-p-o"></output></div><input id="ls5-p" max="200" min="0" step="1" type="range" value="60"/></div>
+</div>
+<figcaption><b>Abb. 5</b> Thermische Linse in einem Nd:YAG-Stab (Radius 3 mm, Länge 100 mm, Wärmeleitfähigkeit κ = 14 W/(m·K), \(dn/dT = 7{,}3\cdot10^{-6}\,\mathrm{K}^{-1}\)). Die Pumpwärme Q wird nur außen abgeführt, innen ist der Stab heißer: Das Temperaturprofil ist parabelförmig, \(T(r) = T_0 + \frac{Q}{4\kappa}(R^2 - r^2)\). Weil n mit T steigt, ist der optische Weg in der Mitte länger, der Stab wirkt wie eine Sammellinse und verändert die Resonatorparameter. Spannungsdoppelbrechung ist vernachlässigt; Strahlen überhöht gezeichnet.</figcaption>
+</figure>
+<h3>Faserlaser</h3>
+<p>Beim Faserlaser ist das aktive Medium der dotierte Kern einer Glasfaser. Laserdioden werden in einen umgebenden Pumpkern eingekoppelt, das Pumplicht tritt auf der ganzen Länge in den aktiven Kern über. Die Leistung skaliert mit der Faserlänge, Single-Mode-Faserlaser gibt es mit mehreren Kilowatt.</p>
+</section>
+<section id="pulse">
+<div class="step"><b>5</b><span class="eyebrow">Pulse und Wellenlängen</span></div>
+<h2>Gepulste Laser</h2>
+<ul class="tight">
+<li><strong>Dauerstrichlaser (cw):</strong> kontinuierliches Pumpen und Emittieren.</li>
+<li><strong>Gepulst gepumpt:</strong> Pumpen mit Blitzlampen, Pulsdauern im ms- bis µs-Bereich.</li>
+<li><strong>Güteschaltung (Q-Switch):</strong> Solange der Güteschalter hohe Verluste erzeugt, setzt keine Laseremission ein und die Inversion baut sich auf. Wird er geöffnet, entlädt sich die gespeicherte Energie in einem energiereichen Puls von typisch 1 bis 500 ns.</li>
+</ul>
+<figure class="fig">
+<canvas aria-label="Drei Zeilen für Dauerstrichlaser, gepulst gepumpten Laser und gütegeschalteten Laser. Links jeweils der Aufbau mit Spiegeln, aktivem Medium, Pumpquelle und gegebenenfalls Güteschalter, rechts die Verläufe von Pumpen, Inversion und Ausgangsleistung über der Zeit. Ein Zeitcursor läuft durch, Pumpquelle, Strahl und Güteschalter in der Skizze folgen ihm." class="c-ls6" id="cv-ls6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls6-t">Zeit</label><output id="ls6-t-o"></output></div><input id="ls6-t" max="10" min="0" step="0.01" type="range" value="0"/></div>
+<button class="btn" id="ls6-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 6</b> Schematische Verläufe wie in der Vorlesung, gelb das Pumpen (Anregung), grün gestrichelt die Inversion, rot die Ausgangsleistung. <b>Dauerstrich:</b> kontinuierlich gepumpt, kontinuierliche Emission. <b>Gepulst gepumpt:</b> Die Blitzlampe pumpt nur kurz; sobald die Inversion die Schwelle erreicht, lasert der Laser, bis der Blitz vorbei ist (ms bis µs). <b>Güteschaltung:</b> Der aktive Güteschalter lenkt das Licht aus dem Resonator, es kann keine Laserlawine entstehen und die Inversion steigt weit über die Schwelle. Wird er abgeschaltet, entlädt sich die gespeicherte Energie in einem kurzen Riesenpuls (1 bis 500 ns).</figcaption>
+</figure>
+<h3>Modenkopplung</h3>
+<p>Mit <strong>Modenkopplung</strong> erzeugt man extrem kurze Pulse. Viele Resonatormoden mit leicht unterschiedlichen Frequenzen schwingen mit fester Phasenbeziehung und addieren sich periodisch zu kurzen Pulsen. Möglich sind wenige Femtosekunden (1 fs = 10⁻¹⁵ s), üblich 100 fs bis 10 ps.</p>
+<figure class="fig">
+<canvas aria-label="Oben mehrere Schwingungen leicht unterschiedlicher Frequenz, unten ihre Summenintensität. Mit festen, gleichen Phasen entsteht eine periodische Folge kurzer Pulse; mit zufälligen Phasen ein unregelmäßiges Rauschen." class="c-ls7" id="cv-ls7" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls7-n">Anzahl Moden N</label><output id="ls7-n-o"></output></div><input id="ls7-n" max="25" min="1" step="1" type="range" value="7"/></div>
+<label class="chk"><input checked="" id="ls7-l" type="checkbox"/> Phasen gekoppelt</label>
+<button class="btn" id="ls7-r" type="button">Neue Zufallsphasen</button>
+</div>
+<figcaption><b>Abb. 7</b> Ein Laserresonator kann viele longitudinale Moden mit gleichem Frequenzabstand schwingen lassen (oben, je eine Farbe). Sind ihre Phasen <b>gekoppelt</b>, addieren sie sich in regelmäßigen Abständen phasenrichtig (senkrechte Linien) zu kurzen, intensiven Pulsen; dazwischen löschen sie sich aus. Je mehr Moden beteiligt sind, desto kürzer die Pulse, bis hinunter zu wenigen Femtosekunden; üblich sind 100 fs bis 10 ps. Mit zufälligen Phasen bleibt nur unregelmäßiges Rauschen.</figcaption>
+</figure>
+<p>Kurze Pulse ermöglichen hohe Intensitäten. Manche Laser können gepulst und kontinuierlich laufen (Nd:YAG, CO₂), andere nur gepulst (Excimer). Meist ist ein System aber für eine der beiden Betriebsarten optimiert.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Gepulster medizinischer Laser</th>
+<th>Anwendung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excimer, meist ArF 193 nm</td>
+<td>Augenchirurgie</td>
+</tr>
+<tr>
+<td>Alexandrit 755 nm</td>
+<td>Haarentfernung</td>
+</tr>
+<tr>
+<td>Er:YAG 2940 nm</td>
+<td>Hautverjüngung (stark von Wasser absorbiert)</td>
+</tr>
+<tr>
+<td>Femtosekundenlaser</td>
+<td>Hornhautschnitte ohne Klinge</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="konversion">
+<div class="step"><b>6</b><span class="eyebrow">Pulse und Wellenlängen</span></div>
+<h2>Frequenzkonversion</h2>
+<p>Licht breitet sich in Materie aus, indem es Dipolschwingungen anregt. Ist das rückstellende Potential parabelförmig, schwingen die Dipole harmonisch. Bei großen Auslenkungen wirken die Nachbaratome, die Schwingung wird anharmonisch und enthält höhere Harmonische. Dieser nichtlineare Effekt wächst mit <span class="arithmatex">\(I^2\)</span>.</p>
+<p>Bei der <strong>Frequenzverdopplung</strong> (Second Harmonic Generation) verschmelzen zwei Photonen zu einem mit doppelter Energie, also halber Wellenlänge:</p>
+<div class="eq">\[
+E_{IR} + E_{IR} = \frac{hc}{1064\ \mathrm{nm}} + \frac{hc}{1064\ \mathrm{nm}} = \frac{hc}{532\ \mathrm{nm}} = E_{grün}
+\]</div>
+<p>Der Wirkungsgrad kann 60 bis 70 % erreichen, es gibt kontinuierliche und gepulste frequenzverdoppelte Laser. Ein Beispiel ist der grüne Laserpointer.</p>
+<p>Zweimal hintereinander verdoppelt erhält man die <strong>Frequenzvervierfachung</strong>: Vier IR-Photonen bei 1064 nm werden zu zwei grünen bei 532 nm und dann zu einem UV-Photon bei 266 nm. So lässt sich UV aus IR erzeugen; frequenzvervierfachte Laser sind gepulst. Analog erzeugt man in Hochleistungs-Festkörperlasern auch die dritte Harmonische.</p>
+<figure class="fig">
+<canvas aria-label="Links das anregende Lichtfeld und die verzerrte Dipolschwingung im Kristall, rechts das Spektrum der Schwingung mit Grundfrequenz und doppelter Frequenz. Darunter die Photonenkette von 1064 über 532 nach 266 Nanometern." class="c-ls8" id="cv-ls8" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls8-e">Feldstärke (Intensität)</label><output id="ls8-e-o"></output></div><input id="ls8-e" max="1" min="0" step="0.01" type="range" value="0.5"/></div>
+</div>
+<figcaption><b>Abb. 8</b> Licht treibt im Kristall Dipolschwingungen an. Bei kleiner Auslenkung ist die Rückstellkraft linear, der Dipol schwingt harmonisch mit der Lichtfrequenz. Bei großer Auslenkung wirken die Nachbaratome, der Dipol schwingt anharmonisch, hier modelliert als \(P = \varepsilon_0(\chi_1 E + \chi_2 E^2)\). Dann enthält die Schwingung die doppelte Frequenz, deren Intensität quadratisch mit der eingestrahlten Intensität wächst. Zwei Photonen bei 1064 nm werden so zu einem bei 532 nm (grüner Laserpointer), zweimal hintereinander zu 266 nm im UV.</figcaption>
+</figure>
+</section>
+    <footer>Alle Abbildungen sind didaktische Modelle. Inhalt nach der Vorlesung Photonik (FAU, Lehrstuhl für Photonische Technologien), Kapitel Lichtquellen.</footer>
+  </main>
+</div>
+<script src="../assets/ui.js"></script>
+<script src="../assets/ls.js"></script>
+<script>
+/* ---------- Absorption und Emission ---------- */
+(() => {
+  const c = $('#cv-ls1'); let t = 0, cyc = -1, dir = 0;
+  const photon = (ctx, x, y, ang, col) => { // Wellenpaket entlang ang
+    const L = 34, ux = Math.cos(ang), uy = Math.sin(ang); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath();
+    for (let s = -L / 2; s <= L / 2; s += 1) { const a = 5 * Math.sin(s / 3) * Math.cos(Math.PI * s / L), px = x + ux * s - uy * a, py = y + uy * s + ux * a; s > -L / 2 ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+    const ex = x + ux * (L / 2 + 6), ey = y + uy * (L / 2 + 6); arrow(ctx, x + ux * L / 2, y + uy * L / 2, ex, ey, col, 2, 6); };
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt * 0.32; },
+    draw() {
+      const { ctx, w, h } = fit(c), narrow = w < 560, tau = t % 1, n = Math.floor(t);
+      if (n !== cyc) { cyc = n; dir = -Math.PI * (0.15 + 0.7 * Math.random()) * (Math.random() < 0.5 ? 1 : -1); }
+      const col = tok('--hole'), panels = [['Absorption', 'abs'], ['spontane Emission', 'spo'], ['stimulierte Emission', 'sti']];
+      panels.forEach(([lab, k], i) => {
+        const pw = narrow ? w : w / 3, ph = narrow ? h / 3 : h, px = narrow ? 0 : i * pw, py = narrow ? i * ph : 0;
+        const ax = px + pw / 2, y2 = py + ph * 0.38, y1 = py + ph * 0.72, lx0 = ax - pw * 0.16, lx1 = ax + pw * 0.16;
+        ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; for (const y of [y1, y2]) { ctx.beginPath(); ctx.moveTo(lx0, y); ctx.lineTo(lx1, y); ctx.stroke(); }
+        ctx.fillStyle = tok('--muted'); ctx.font = `12px ${MONO}`; ctx.textAlign = 'left'; ctx.fillText('W₂', lx1 + 6, y2 + 4); ctx.fillText('W₁', lx1 + 6, y1 + 4);
+        ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillStyle = tok('--fg'); ctx.fillText(lab, ax, py + 18);
+        if (i > 0 && !narrow) { ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px, 26); ctx.lineTo(px, h - 6); ctx.stroke(); }
+        if (i > 0 && narrow) { ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(8, py); ctx.lineTo(w - 8, py); ctx.stroke(); }
+        const T0 = 0.45, inX = (q) => px + 24 + (ax - 30 - px - 24) * q, ym = (y1 + y2) / 2;
+        let up;
+        if (k === 'abs') { up = tau > T0; if (!up) photon(ctx, inX(tau / T0), ym, 0, col); }
+        else if (k === 'spo') { up = tau < T0; if (!up) { const d = (tau - T0) / (1 - T0) * pw * 0.42; photon(ctx, ax + Math.cos(dir) * d, ym + Math.sin(dir) * d, dir, col); } }
+        else { up = tau < T0; if (tau < T0) photon(ctx, inX(tau / T0), ym, 0, col); else { const d = (tau - T0) / (1 - T0) * pw * 0.4; photon(ctx, ax + d - 10, ym - 9, 0, col); photon(ctx, ax + d - 10, ym + 9, 0, col); } }
+        ctx.fillStyle = tok('--accent'); ctx.beginPath(); ctx.arc(ax, up ? y2 : y1, 6, 0, 2 * Math.PI); ctx.fill();
+      });
+    }
+  });
+  playBtn($('#ls1-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Resonator ---------- */
+(() => {
+  const c = $('#cv-ls3'), ip = $('#ls3-p'), ir = $('#ls3-r'), TW = 30;
+  let N = 0, F = 1e-4, t = 0; const hist = []; let dots = [];
+  const loss = () => 0.2 + (1 - +ir.value) * 4; // Resonatorverluste
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) {
+      const P = +ip.value, g = loss();
+      for (let s = 0; s < 50; s++) { const h = dt / 50; const dN = P - N - 3 * N * F, dF = (3 * N - g) * F * 3 + 1e-4 * N; N += dN * h; F = Math.max(0, F + dF * h); }
+      t += dt; hist.push([t, N, F * (1 - +ir.value) * 4]); while (hist.length && hist[0][0] < t - TW) hist.shift();
+      const target = Math.min(60, Math.round(Math.sqrt(F) * 40)); while (dots.length < target) dots.push({ x: Math.random(), v: Math.random() < 0.5 ? 1 : -1, y: Math.random() }); while (dots.length > target) dots.pop();
+      for (const d of dots) { d.x += d.v * dt * 0.9; if (d.x > 1) { d.x = 2 - d.x; d.v = -1; } if (d.x < 0) { d.x = -d.x; d.v = 1; } }
+    },
+    draw() {
+      const { ctx, w, h } = fit(c), P = +ip.value, R = +ir.value, g = loss(); $('#ls3-p-o').textContent = nf(P, 2); $('#ls3-r-o').textContent = `${nf(100 * R, 0)} %`;
+      const th = g / 3, Pth = th; // Schwellinversion und Schwellpumpe (N_th = g/3, P_th = N_th bei F = 0)
+      const sy = 26, shh = Math.min(h * 0.32, 90), x0 = 30, x1 = w - 70, cy = sy + shh / 2;
+      ctx.fillStyle = rgba(tok('--bin1'), 0.12 + 0.35 * Math.min(1, N)); ctx.fillRect(x0 + 18, cy - shh * 0.3, x1 - x0 - 36, shh * 0.6);
+      ctx.strokeStyle = tok('--bin1'); ctx.lineWidth = 1; ctx.strokeRect(x0 + 18, cy - shh * 0.3, x1 - x0 - 36, shh * 0.6);
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(x0, cy - shh * 0.45, 6, shh * 0.9); ctx.fillStyle = rgba(tok('--fg'), 0.4 + 0.5 * R); ctx.fillRect(x1 - 6, cy - shh * 0.45, 6, shh * 0.9);
+      for (const d of dots) { const x = x0 + 8 + d.x * (x1 - x0 - 16), y = cy - shh * 0.22 + d.y * shh * 0.44; ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 2 * Math.PI); ctx.fill(); }
+      const out = Math.min(1, F * (1 - R) * 4 / 1.5); if (out > 0.01) { ctx.strokeStyle = rgba(tok('--hole'), 0.2 + 0.7 * out); ctx.lineWidth = 2 + 10 * out; ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(w - 6, cy); ctx.stroke(); }
+      arrow(ctx, (x0 + x1) / 2, cy - shh / 2 - 12 + 4, (x0 + x1) / 2, cy - shh * 0.32, tok('--bin2'), 2, 7);
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Pumpen', (x0 + x1) / 2 + 30, sy - 6);
+      ctx.fillText('Spiegel', x0 + 3, sy + shh + 12); ctx.fillText('teildurchlässig', x1 - 3, sy + shh + 12); ctx.fillText('aktives Medium', (x0 + x1) / 2, cy + shh * 0.3 + 14);
+      const f = frame(ctx, 0, sy + shh + 18, w, h - sy - shh - 18, { x0: -TW, x1: 0, y0: 0, y1: 3.2, xt: [-30, -20, -10, 0], yt: [0, 1, 2, 3], xl: 'Zeit (willk. Einheiten)', yl: 'normiert', l: 46, t: 22 });
+      clipBox(ctx, f);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(f.bx, f.Y(th)); ctx.lineTo(f.bx + f.bw, f.Y(th)); ctx.stroke(); ctx.setLineDash([]);
+      for (const [j, col] of [[1, tok('--bin1')], [2, tok('--hole')]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); hist.forEach((p, i) => { const q = [f.X(p[0] - t), f.Y(Math.min(3.3, p[j]))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke(); }
+      ctx.restore();
+      ctx.font = `11.5px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--bin1'); ctx.fillText('Inversion', f.bx, sy + shh + 34); ctx.fillStyle = tok('--hole'); ctx.fillText('Ausgangsleistung', f.bx + 64, sy + shh + 34); ctx.fillStyle = tok('--muted'); ctx.fillText('gestrichelt: Schwelle', f.bx + 172, sy + shh + 34);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = P > Pth ? tok('--accent') : tok('--hole'); ctx.fillText(P > Pth ? 'über der Laserschwelle' : `unter der Schwelle (P_th = ${nf(Pth, 2)})`, 8, 14);
+    }
+  });
+  [ip, ir].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#ls3-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Niveausysteme ---------- */
+(() => {
+  const c = $('#cv-ls2'), is = $('#ls2-s'), ip = $('#ls2-p'), TW = 12;
+  let n = [], t = 0, hist = [];
+  const reset = () => { const k = +is.value; n = Array(k).fill(0); n[0] = 1; t = 0; hist = []; };
+  // Raten (willkürliche Einheiten): schnell = 20, langsam = 0.5
+  function deriv(k, P, x) {
+    const d = Array(k).fill(0);
+    if (k === 2) { const pump = P * (x[0] - x[1]); d[0] = -pump + 0.5 * x[1]; d[1] = pump - 0.5 * x[1]; } // Pumpen auch stimuliert zurück
+    if (k === 3) { const pump = P * (x[0] - x[2]); d[0] = -pump + 0.5 * x[1]; d[2] = pump - 20 * x[2]; d[1] = 20 * x[2] - 0.5 * x[1]; }
+    if (k === 4) { const pump = P * (x[0] - x[3]); d[0] = -pump + 20 * x[1]; d[3] = pump - 20 * x[3]; d[2] = 20 * x[3] - 0.5 * x[2]; d[1] = 0.5 * x[2] - 20 * x[1]; }
+    return d;
+  }
+  const lasers = k => k === 2 ? [1, 0] : k === 3 ? [1, 0] : [2, 1]; // [oberes, unteres] Laserniveau
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { const k = +is.value, P = +ip.value; for (let s = 0; s < 40; s++) { const d = deriv(k, P, n); n = n.map((v, i) => Math.max(0, v + d[i] * dt / 40)); } t += dt; const [u, l] = lasers(k); hist.push([t, n[u], n[l]]); while (hist.length && hist[0][0] < t - TW) hist.shift(); },
+    draw() {
+      const { ctx, w, h } = fit(c), k = +is.value, P = +ip.value, narrow = w < 560; $('#ls2-p-o').textContent = nf(P, 2);
+      if (n.length !== k) reset();
+      const [u, l] = lasers(k), inv = n[u] - n[l] > 0.005;
+      // Niveauschema
+      const sw = narrow ? w : w * 0.48, sh = narrow ? h * 0.5 : h, top = 30, bot = sh - 20, lx0 = 50, lx1 = sw * 0.55, bx = lx1 + 14, bmax = sw - bx - 14;
+      const E = k === 2 ? [0, 0.75] : k === 3 ? [0, 0.6, 0.95] : [0, 0.22, 0.65, 0.95], Y = e => bot - e * (bot - top);
+      const names = k === 2 ? ['W₀ Grundzustand', 'W₁ Pump- = Laserniveau'] : k === 3 ? ['W₀ Grundz. = unteres', 'W₁ oberes Laserniveau', 'W₂ Pumpniveau'] : ['W₀ Grundzustand', 'W₁ unteres Laserniveau', 'W₂ oberes Laserniveau', 'W₃ Pumpniveau'];
+      E.forEach((e, i) => { const y = Y(e); ctx.strokeStyle = i === u || i === l ? tok('--hole') : tok('--fg'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(lx0, y); ctx.lineTo(lx1, y); ctx.stroke();
+        ctx.fillStyle = rgba(tok('--accent'), 0.8); ctx.fillRect(bx, y - 7, bmax * n[i], 14); ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.strokeRect(bx, y - 7, bmax, 14);
+        ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText(names[i], lx0, y - 6); ctx.fillStyle = tok('--fg'); ctx.font = `11px ${MONO}`; ctx.textAlign = 'right'; ctx.fillText(`${nf(100 * n[i], 0)} %`, bx + bmax, y - 10); });
+      const top_ = E.length - 1; arrow(ctx, lx0 - 14, Y(0), lx0 - 14, Y(E[top_]), tok('--bin2'), 2.5, 8);
+      ctx.save(); ctx.translate(lx0 - 24, (Y(0) + Y(E[top_])) / 2); ctx.rotate(-Math.PI / 2); ctx.fillStyle = tok('--bin2'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Pumpen', 0, 0); ctx.restore();
+      if (k > 2) { const xa = (lx0 + lx1) / 2; arrow(ctx, xa, Y(E[u]) + 4, xa, Y(E[l]) - 4, tok('--hole'), 3, 9); ctx.fillStyle = tok('--hole'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('Laser', xa + 6, (Y(E[u]) + Y(E[l])) / 2 + 4); }
+      // Verlauf
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: -TW, x1: 0, y0: 0, y1: 1.05, xt: [-12, -8, -4, 0], yt: [0, 0.5, 1], yf: v => `${nf(100 * v, 0)} %`, xl: 'Zeit (willk. Einheiten)', yl: 'Besetzung', l: 46, t: 26 });
+      clipBox(ctx, f);
+      for (const [j, col] of [[1, tok('--hole')], [2, tok('--elec')]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); hist.forEach((p, i) => { const q = [f.X(p[0] - t), f.Y(p[j])]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke(); }
+      ctx.restore();
+      ctx.font = `11.5px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--hole'); ctx.fillText('oberes Laserniveau', f.bx, py + 32); ctx.fillStyle = tok('--elec'); ctx.fillText('unteres', f.bx + 118, py + 32);
+      ctx.font = `600 13px ${DISP}`; ctx.fillStyle = inv ? tok('--accent') : tok('--hole'); ctx.fillText(inv ? 'Besetzungsinversion' : 'keine Inversion', f.bx, py + 14);
+    }
+  });
+  is.addEventListener('change', () => { reset(); m.draw(); }); ip.addEventListener('input', () => m.draw()); $('#ls2-r').addEventListener('click', () => { reset(); m.draw(); });
+  reset(); m.draw();
+})();
+</script>
+<script>
+/* ---------- Laserdiode ---------- */
+(() => {
+  const c = $('#cv-ls4'), ii = $('#ls4-i'), ITH = 30, IMAX = 80; // mA; Steigung oberhalb der Schwelle 0,9 mW/mA
+  const P = I => I < ITH ? 0.004 * I : 0.004 * ITH + 0.9 * (I - ITH);
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), I = +ii.value, narrow = w < 560, las = I > ITH; $('#ls4-i-o').textContent = `${nf(I, 1)} mA`;
+      // Bänderschema
+      const sw = narrow ? w : w * 0.42, sh = narrow ? h * 0.42 : h, x0 = 14, x1 = sw - 10, xm = (x0 + x1) / 2, Eg = sh * 0.28, step = sh * 0.22 * (1 - Math.min(1, I / ITH) * 0.95), cy = sh * 0.55;
+      const band = (yoff) => { ctx.beginPath(); for (let x = x0; x <= x1; x += 2) { const s = Math.tanh((x - xm) / 16), y = cy + yoff + step / 2 * s; x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); };
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; band(-Eg / 2); band(Eg / 2);
+      ctx.fillStyle = rgba(tok('--bin1'), 0.15 + 0.3 * Math.min(1, I / ITH)); ctx.fillRect(xm - 14, cy - Eg / 2 - step / 2 - 6, 28, Eg + step + 12);
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('p-dotiert', x0 + (xm - x0) / 2, 16); ctx.fillText('n-dotiert', xm + (x1 - xm) / 2, 16); ctx.fillText('aktive Zone', xm, cy + Eg / 2 + step / 2 + 22);
+      ctx.textAlign = 'left'; ctx.fillText('Leitungsband', x0, cy - Eg / 2 - step / 2 - 10); ctx.fillText('Valenzband', x0, cy + Eg / 2 + step / 2 + 36);
+      const ne = 5 + Math.round(Math.min(1, I / ITH) * 6);
+      for (let k = 0; k < 9; k++) { const xe = xm + 18 + k * (x1 - xm - 26) / 8, s = Math.tanh((xe - xm) / 16); ctx.fillStyle = tok('--elec'); ctx.beginPath(); ctx.arc(xe, cy - Eg / 2 + step / 2 * s - 5, 3.5, 0, 2 * Math.PI); ctx.fill();
+        const xh = xm - 18 - k * (xm - x0 - 26) / 8, sh_ = Math.tanh((xh - xm) / 16); ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(xh, cy + Eg / 2 + step / 2 * sh_ + 5, 3.5, 0, 2 * Math.PI); ctx.stroke(); }
+      if (I > 1) for (let k = 0; k < Math.min(ne, 4); k++) { const x = xm - 6 + k * 4; arrow(ctx, x, cy - Eg / 2 + 2, x, cy + Eg / 2 - 2, rgba(tok('--hole'), 0.6), 1.2, 5); }
+      // Kennlinie
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, pw = narrow ? w : w - px, ph = narrow ? h - py : h;
+      const f = frame(ctx, px, py, pw, ph * 0.52, { x0: 0, x1: IMAX, y0: 0, y1: 50, xt: [0, 20, 40, 60, 80], yt: [0, 25, 50], xl: 'Strom (mA)', yl: 'Leistung (mW)', l: 46, t: 24 });
+      clipBox(ctx, f); ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath(); for (let i = 0; i <= 200; i++) { const x = IMAX * i / 200, q = [f.X(x), f.Y(P(x))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke();
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(f.X(ITH), f.by); ctx.lineTo(f.X(ITH), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(f.X(I), f.Y(P(I)), 5, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('I_th', f.X(ITH), py + 18);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = las ? tok('--accent') : tok('--elec'); ctx.fillText(las ? 'Laserbetrieb' : I > 0.5 ? 'LED-Betrieb' : 'aus', f.bx, py + 14);
+      ctx.font = `12px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`${nf(P(I), P(I) < 1 ? 2 : 1)} mW`, f.bx + f.bw, py + 14);
+      // Spektrum
+      const g = frame(ctx, px, py + ph * 0.52, pw, ph * 0.48, { x0: 770, x1: 850, y0: 0, y1: 1.1, xt: [780, 800, 820, 840], yt: [0, 1], yf: v => nf(v, 0), xl: 'Wellenlänge (nm)', yl: 'Spektrum', l: 46, t: 8 });
+      clipBox(ctx, g); const spont = Math.min(I, ITH) / ITH, peak = las ? 1 : 0;
+      ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i <= 400; i++) { const l = 770 + 80 * i / 400, v = 0.12 * spont * Math.exp(-(((l - 805) / 12) ** 2)) + peak * Math.min(1, 0.25 + (I - ITH) / 30) * Math.exp(-(((l - 808) / 0.6) ** 2)), q = [g.X(l), g.Y(v)]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke(); ctx.restore();
+    }
+  });
+  ii.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Thermische Linse ---------- */
+(() => {
+  const c = $('#cv-ls5'), ip = $('#ls5-p'), R = 3e-3, L = 0.1, K = 14, DNDT = 7.3e-6;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), Ph = +ip.value, narrow = w < 560; $('#ls5-p-o').textContent = `${Ph} W`;
+      const Q = Ph / (Math.PI * R * R * L), f = Q > 0 ? 2 * K / (L * DNDT * Q) : Infinity, dT = Q * R * R / (4 * K);
+      // Längsschnitt
+      const sw = narrow ? w : w * 0.6, sh = narrow ? h * 0.55 : h, x0 = 20, rx0 = x0 + 30, rx1 = rx0 + sw * 0.35, cy = sh / 2, rr = Math.min(sh * 0.22, 46), xe = sw - 10;
+      const grd = ctx.createLinearGradient(0, cy - rr, 0, cy + rr); const hot = Math.min(1, dT / 60);
+      grd.addColorStop(0, rgba(tok('--elec'), 0.2)); grd.addColorStop(0.5, rgba(tok('--hole'), 0.15 + 0.6 * hot)); grd.addColorStop(1, rgba(tok('--elec'), 0.2));
+      ctx.fillStyle = grd; ctx.fillRect(rx0, cy - rr, rx1 - rx0, 2 * rr); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1.5; ctx.strokeRect(rx0, cy - rr, rx1 - rx0, 2 * rr);
+      ctx.fillStyle = rgba(tok('--elec'), 0.25); ctx.fillRect(rx0, cy - rr - 10, rx1 - rx0, 8); ctx.fillRect(rx0, cy + rr + 2, rx1 - rx0, 8);
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Kühlwasser', (rx0 + rx1) / 2, cy - rr - 14); ctx.fillText('Laserstab', (rx0 + rx1) / 2, cy + rr + 24);
+      const fpx = isFinite(f) ? Math.min(1e5, f / 2 * (xe - rx1)) : 1e5; // 2 m ≙ Strecke bis zum Rand
+      ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 1.6;
+      for (const q of [-0.8, -0.5, -0.2, 0.2, 0.5, 0.8]) { const y0 = cy + q * rr; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(rx1, y0); const slope = -(y0 - cy) / fpx; ctx.lineTo(xe, y0 + slope * (xe - rx1)); ctx.stroke(); }
+      if (fpx < xe - rx1) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(rx1 + fpx, cy, 4, 0, 2 * Math.PI); ctx.fill(); }
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(isFinite(f) ? `thermische Brennweite f ≈ ${f > 10 ? '> 10' : nf(f, 2)} m` : 'keine thermische Linse', x0, 16);
+      // Temperaturprofil
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, ym = Math.max(2, dT * 1.25), tk = ticks(0, ym);
+      const g = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: -3, x1: 3, y0: 0, y1: ym, xt: [-3, -2, -1, 0, 1, 2, 3], yt: tk.a, yf: v => nf(v, tk.d), xl: 'Radius r (mm)', yl: 'T − T₀ (K)', l: 46, t: 26 });
+      clipBox(ctx, g); ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let i = 0; i <= 120; i++) { const r = -3 + 6 * i / 120, v = Q / (4 * K) * (R * R - (r / 1000) ** 2), q = [g.X(r), g.Y(v)]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke(); ctx.restore();
+      ctx.font = `12px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`ΔT Mitte–Rand = ${nf(dT, 0)} K`, g.bx + g.bw, py + 14);
+    }
+  });
+  ip.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Dauerstrich, Pulsbetrieb, Güteschaltung ---------- */
+(() => {
+  const c = $('#cv-ls6'), it = $('#ls6-t'), T = 10, TQ = 7.5;
+  const sm = (a, b, x) => { const q = Math.min(1, Math.max(0, (x - a) / (b - a))); return q * q * (3 - 2 * q); };
+  // schematische Verläufe [Pumpen, Inversion, Ausgang], Ausgang normiert auf den jeweiligen Höchstwert
+  const MODES = [
+    { name: 'Dauerstrich (cw)', q: false, f: t => { const p = t > 0.8 ? 1 : 0; return [p, 0.45 * sm(0.8, 1.6, t), 0.55 * sm(1.4, 2.2, t)]; } },
+    { name: 'gepulst gepumpt', q: false, f: t => { const on = t > 1.5 && t < 7; const inv = t < 7 ? 0.45 * sm(1.5, 2.3, t) : 0.45 * (1 - sm(7, 7.6, t)); return [on ? 1 : 0, inv, t < 7 ? 0.55 * sm(2.1, 3, t) : 0.55 * (1 - sm(7, 7.4, t))]; } },
+    { name: 'Güteschaltung (Q-Switch)', q: true, f: t => { const on = t > 1 && t < TQ + 0.4; const inv = t < TQ ? 0.95 * sm(1, TQ, t) * (t > 1 ? 1 : 0) : 0.95 * Math.exp(-(t - TQ) * 6); const pk = t >= TQ ? Math.exp(-(((t - TQ - 0.18) / 0.12) ** 2)) : 0; return [on ? 1 : 0, Math.max(0, inv), pk]; } }];
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { let t = +it.value + dt * 1.1; if (t > T) t = 0; it.value = t; },
+    draw() {
+      const { ctx, w, h } = fit(c), t = +it.value, narrow = w < 560; $('#ls6-t-o').textContent = nf(t, 1);
+      const rh = h / 3;
+      MODES.forEach((md, r) => {
+        const y0 = r * rh, [P, Nv, O] = md.f(t);
+        if (r) { ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(w, y0); ctx.stroke(); }
+        ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(md.name, 6, y0 + 17);
+        // Skizze
+        const sx0 = 10, sx1 = narrow ? w - 10 : w * 0.46, sy = narrow ? y0 + 26 : y0 + 24, sh = narrow ? rh * 0.42 : rh - 34, cy = sy + sh * 0.55, H = Math.min(sh * 0.36, 22);
+        const mL = sx0 + 6, mR = sx1 - 60, qs0 = mL + (mR - mL) * 0.1, qs1 = qs0 + (mR - mL) * 0.16, med0 = mL + (mR - mL) * (md.q ? 0.42 : 0.3), med1 = med0 + (mR - mL) * 0.36;
+        const qAct = md.q && t < TQ, inner = md.q ? (qAct ? 0 : O) : O;
+        ctx.strokeStyle = rgba(tok('--hole'), 0.12 + 0.8 * inner); ctx.lineWidth = 2 + 6 * inner; ctx.beginPath(); ctx.moveTo(mL, cy); ctx.lineTo(mR, cy); ctx.stroke();
+        if (O > 0.01) { ctx.strokeStyle = rgba(tok('--hole'), 0.25 + 0.75 * O); ctx.lineWidth = 2 + 10 * O; ctx.beginPath(); ctx.moveTo(mR + 4, cy); ctx.lineTo(sx1, cy); ctx.stroke(); }
+        ctx.fillStyle = tok('--fg'); ctx.fillRect(mL - 5, cy - H, 5, 2 * H); ctx.fillStyle = rgba(tok('--bin1'), 0.8); ctx.fillRect(mR, cy - H, 4, 2 * H);
+        ctx.fillStyle = rgba(tok('--elec'), 0.25 + 0.6 * Nv); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1; ctx.fillRect(med0, cy - H * 0.6, med1 - med0, H * 1.2); ctx.strokeRect(med0, cy - H * 0.6, med1 - med0, H * 1.2);
+        const lx = (med0 + med1) / 2, ly = cy - H - 14; ctx.fillStyle = P ? '#f5d000' : rgba(tok('--muted'), 0.3); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.roundRect(lx - 14, ly - 7, 28, 12, 4); ctx.fill(); ctx.stroke();
+        if (P) arrow(ctx, lx, ly + 6, lx, cy - H * 0.6 - 1, '#d4a000', 2, 6);
+        if (md.q) { ctx.fillStyle = qAct ? 'rgba(140,40,140,0.85)' : 'rgba(140,40,140,0.25)'; ctx.beginPath(); ctx.moveTo(qs0, cy + H * 0.7); ctx.lineTo(qs0 + 10, cy - H * 0.7); ctx.lineTo(qs1, cy - H * 0.7); ctx.lineTo(qs1 - 10, cy + H * 0.7); ctx.closePath(); ctx.fill();
+          if (qAct) { ctx.strokeStyle = rgba(tok('--hole'), 0.4); ctx.setLineDash([2, 3]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(qs0 + 6, cy); ctx.lineTo(qs0 - 14, cy + H + 4); ctx.stroke(); ctx.setLineDash([]); }
+          ctx.fillStyle = tok('--muted'); ctx.font = `10.5px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText(qAct ? 'Güteschalter aktiv' : 'Güteschalter aus', (qs0 + qs1) / 2, cy + H + 14); }
+        ctx.fillStyle = tok('--muted'); ctx.font = `10.5px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText(P ? 'Pumpe an' : 'Pumpe aus', lx + 38, ly + 3);
+        // Diagramm
+        const px = narrow ? 0 : w * 0.48, py = narrow ? sy + sh + 2 : y0 + 4, pw = narrow ? w : w - px, ph = narrow ? rh - (sy - y0) - sh - 4 : rh - 8;
+        const f = frame(ctx, px, py, pw, ph, { x0: 0, x1: T, y0: 0, y1: 1.15, xt: [], yt: [], l: 18, t: 4, b: r === 2 ? 20 : 6 });
+        clipBox(ctx, f);
+        const curve = (k, col, wd, dash, fill) => { ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); for (let i = 0; i <= 500; i++) { const tt = T * i / 500, v = md.f(tt)[k] * (k === 0 ? 0.62 : 1); i ? ctx.lineTo(f.X(tt), f.Y(v)) : ctx.moveTo(f.X(tt), f.Y(v)); } ctx.stroke(); ctx.setLineDash([]);
+          if (fill) { ctx.lineTo(f.X(T), f.Y(0)); ctx.lineTo(f.X(0), f.Y(0)); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); } };
+        curve(0, '#e0b400', 2, [], 'rgba(240,200,0,0.12)'); curve(1, tok('--bin1'), 1.6, [5, 4]); curve(2, tok('--hole'), 2.4, [], rgba(tok('--hole'), 0.12));
+        if (md.q) { ctx.setLineDash([3, 3]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(TQ), f.by); ctx.lineTo(f.X(TQ), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]); }
+        ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(f.X(t), f.by); ctx.lineTo(f.X(t), f.by + f.bh); ctx.stroke();
+        ctx.restore();
+        if (r === 0) { ctx.font = `11px ${DISP}`; ctx.textAlign = 'right'; let x = f.bx + f.bw;
+          for (const [lab, col] of [['Ausgangsleistung', tok('--hole')], ['Inversion', tok('--bin1')], ['Pumpen', '#c99a00']]) { ctx.fillStyle = col; ctx.fillText(lab, x, py + 12); x -= ctx.measureText(lab).width + 12; } }
+        if (r === 2) { ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Zeit →', f.bx + f.bw / 2, f.by + f.bh + 15); }
+      });
+    }
+  });
+  it.addEventListener('input', () => m.draw()); playBtn($('#ls6-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Modenkopplung ---------- */
+(() => {
+  const c = $('#cv-ls7'), inn = $('#ls7-n'), il = $('#ls7-l'); let ph = [];
+  const rnd = () => { ph = Array.from({ length: 25 }, () => Math.random() * 2 * Math.PI); }; rnd();
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), N = +inn.value, lock = il.checked; $('#ls7-n-o').textContent = N;
+      const T = 2.5, f0 = 12, df = 1, P = (k) => lock ? 0 : ph[k]; // Zeit in Umlaufzeiten
+      const top = h * 0.45, x0 = 46, x1 = w - 12, X = t => x0 + t / T * (x1 - x0);
+      const cols = ['--accent', '--hole', '--bin1', '--bin2', '--elec'];
+      for (let k = 0; k < Math.min(N, 7); k++) { const kk = N <= 7 ? k : Math.round(k * (N - 1) / 6), cy = 10 + (k + 0.5) * (top - 16) / Math.min(N, 7), A = (top - 16) / Math.min(N, 7) * 0.42;
+        ctx.strokeStyle = rgba(tok(cols[k % cols.length]), 0.8); ctx.lineWidth = 1.2; ctx.beginPath();
+        for (let i = 0; i <= 600; i++) { const t = T * i / 600, y = cy - A * Math.cos(2 * Math.PI * (f0 + (kk - (N - 1) / 2) * df) * t + P(kk)); i ? ctx.lineTo(X(t), y) : ctx.moveTo(X(t), y); } ctx.stroke(); }
+      if (N > 7) { ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText(`7 von ${N} Moden gezeigt`, x1, top + 2); }
+      const f = frame(ctx, 0, top + 6, w, h - top - 6, { x0: 0, x1: T, y0: 0, y1: 1.08, xt: [0, 0.5, 1, 1.5, 2, 2.5], xf: v => nf(v, 1), yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Zeit (in Resonatorumläufen)', yl: 'Intensität / N²', l: 46, t: 8 });
+      clipBox(ctx, f);
+      if (lock) { ctx.setLineDash([3, 3]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; for (let t = 0; t <= T + 1e-9; t += 1) { ctx.beginPath(); ctx.moveTo(f.X(t), f.by); ctx.lineTo(f.X(t), f.by + f.bh); ctx.stroke(); } ctx.setLineDash([]); }
+      ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i <= 1200; i++) { const t = T * i / 1200; let re = 0, im = 0; for (let k = 0; k < N; k++) { const a = 2 * Math.PI * (k - (N - 1) / 2) * df * t + P(k); re += Math.cos(a); im += Math.sin(a); } const q = [f.X(t), f.Y((re * re + im * im) / (N * N))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke(); ctx.restore();
+    }
+  });
+  inn.addEventListener('input', () => m.draw()); il.addEventListener('change', () => m.draw()); $('#ls7-r').addEventListener('click', () => { rnd(); m.draw(); }); m.draw();
+})();
+</script>
+<script>
+/* ---------- Frequenzverdopplung ---------- */
+(() => {
+  const c = $('#cv-ls8'), ie = $('#ls8-e'), CH = 0.6;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), E0 = +ie.value, narrow = w < 560; $('#ls8-e-o').textContent = nf(E0, 2);
+      const sw = narrow ? w : w * 0.55, sh = narrow ? h * 0.4 : h * 0.68;
+      const f = frame(ctx, 0, 0, sw, sh, { x0: 0, x1: 3, y0: -1.3, y1: 1.6, xt: [0, 1, 2, 3], yt: [-1, 0, 1], yf: v => nf(v, 0), xl: 'Zeit (Lichtperioden)', yl: 'normiert', l: 44, t: 24 });
+      clipBox(ctx, f);
+      const Pz = t => { const e = E0 * Math.cos(2 * Math.PI * t); return e + CH * e * e; };
+      ctx.strokeStyle = rgba(tok('--muted'), 0.9); ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.beginPath(); for (let i = 0; i <= 300; i++) { const t = 3 * i / 300, q = [f.X(t), f.Y(E0 * Math.cos(2 * Math.PI * t))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const t = 3 * i / 300, q = [f.X(t), f.Y(Pz(t))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke(); ctx.restore();
+      ctx.font = `11.5px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--muted'); ctx.fillText('Lichtfeld E (gestrichelt)', f.bx, 14); ctx.fillStyle = tok('--accent'); ctx.fillText('Dipolschwingung P', f.bx + 140, 14);
+      // Spektrum: P = χ₂E0²/2 + E0 cos ωt + χ₂E0²/2 cos 2ωt
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 2 : 0, pw = narrow ? w : w - px;
+      const g = frame(ctx, px, py, pw, sh, { x0: -0.5, x1: 2.5, y0: 0, y1: 1.1, xt: [0, 1, 2], xf: v => ['0', 'ω', '2ω'][v], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Frequenz', yl: 'Amplitude', l: 44, t: 24 });
+      const bars = [[0, CH * E0 * E0 / 2, tok('--muted')], [1, E0, wlcol(1064)], [2, CH * E0 * E0 / 2, wlcol(532)]];
+      for (const [x, v, col] of bars) { ctx.fillStyle = col; ctx.fillRect(g.X(x) - 12, g.Y(v), 24, g.Y(0) - g.Y(v)); }
+      ctx.font = `12px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`Amplitude 2ω/ω: ${nf(E0 > 0 ? 100 * (CH * E0 / 2) : 0, 0)} % von ω`, g.bx + g.bw, py + 14);
+      // Photonenkette
+      const ky = narrow ? sh + (h - sh) * 0.55 + 8 : sh + (h - sh) * 0.55, items = [[1064, '4 × 1064 nm', 4], [532, '2 × 532 nm', 2], [266, '1 × 266 nm', 1]];
+      const seg = w / 3;
+      items.forEach(([l, lab, k], i) => { const cx = seg * (i + 0.5); for (let j = 0; j < k; j++) { const x = cx - (k - 1) * 9 + j * 18; ctx.fillStyle = wlcol(l); ctx.beginPath(); ctx.arc(x, ky - 6, 6, 0, 2 * Math.PI); ctx.fill(); }
+        ctx.fillStyle = tok('--fg'); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab, cx, ky + 16);
+        if (i < 2) { arrow(ctx, cx + seg * 0.28, ky - 6, cx + seg * 0.72, ky - 6, tok('--muted'), 1.5, 7); ctx.fillStyle = tok('--muted'); ctx.font = `10.5px ${DISP}`; ctx.fillText('Verdoppler', cx + seg / 2, ky - 14); } });
+    }
+  });
+  ie.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>
