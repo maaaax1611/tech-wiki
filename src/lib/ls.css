@@ -1,7 +1,7 @@
 /* Zusatzstile der Seite physik/laser (nur, was page.css nicht schon enthält). */
 .c-ls1 { aspect-ratio: 2.6 / 1; } .c-ls2 { aspect-ratio: 2.1 / 1; } .c-ls3 { aspect-ratio: 2.2 / 1; } .c-ls4 { aspect-ratio: 2.2 / 1; }
-.c-ls5 { aspect-ratio: 2.2 / 1; } .c-ls6 { aspect-ratio: 2.2 / 1; } .c-ls7 { aspect-ratio: 2.4 / 1; } .c-ls8 { aspect-ratio: 2.2 / 1; }
+.c-ls5 { aspect-ratio: 2.2 / 1; } .c-ls6 { aspect-ratio: 1.45 / 1; } .c-ls7 { aspect-ratio: 2.4 / 1; } .c-ls8 { aspect-ratio: 2.2 / 1; }
 @media (max-width: 560px) {
   .c-ls1 { aspect-ratio: 0.75 / 1; } .c-ls2 { aspect-ratio: 0.8 / 1; } .c-ls3 { aspect-ratio: 0.9 / 1; } .c-ls4 { aspect-ratio: 0.75 / 1; }
-  .c-ls5 { aspect-ratio: 0.8 / 1; } .c-ls6 { aspect-ratio: 0.9 / 1; } .c-ls7 { aspect-ratio: 1.2 / 1; } .c-ls8 { aspect-ratio: 0.8 / 1; }
+  .c-ls5 { aspect-ratio: 0.8 / 1; } .c-ls6 { aspect-ratio: 0.55 / 1; } .c-ls7 { aspect-ratio: 1.2 / 1; } .c-ls8 { aspect-ratio: 0.8 / 1; }
 }

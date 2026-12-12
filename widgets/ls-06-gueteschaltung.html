@@ -23,48 +23,66 @@ window.MathJax = {
 <body>
 <main class="widget">
 <figure class="fig">
-<canvas aria-label="Zeitverläufe von Pumpleistung, Besetzungsinversion und Ausgangsleistung für einen Dauerstrichlaser, einen blitzlampengepumpten Pulslaser und einen gütegeschalteten Laser, der einen kurzen Riesenpuls aussendet." class="c-ls6" id="cv-ls6" role="img"></canvas>
+<canvas aria-label="Drei Zeilen für Dauerstrichlaser, gepulst gepumpten Laser und gütegeschalteten Laser. Links jeweils der Aufbau mit Spiegeln, aktivem Medium, Pumpquelle und gegebenenfalls Güteschalter, rechts die Verläufe von Pumpen, Inversion und Ausgangsleistung über der Zeit. Ein Zeitcursor läuft durch, Pumpquelle, Strahl und Güteschalter in der Skizze folgen ihm." class="c-ls6" id="cv-ls6" role="img"></canvas>
 <div class="ctrls">
-<div class="ctrl"><div class="lab"><label for="ls6-m">Betriebsart</label></div><select id="ls6-m"><option value="cw">Dauerstrich (cw)</option><option value="pulse">gepulst gepumpt</option><option value="q" selected>Güteschaltung (Q-Switch)</option></select></div>
+<div class="ctrl"><div class="lab"><label for="ls6-t">Zeit</label><output id="ls6-t-o"></output></div><input id="ls6-t" max="10" min="0" step="0.01" type="range" value="0"/></div>
+<button class="btn" id="ls6-play" type="button">Pause</button>
 </div>
-<figcaption><b>Abb. 6</b> Normierte Ratengleichungen. <b>Dauerstrich:</b> Pumpen und Emission laufen kontinuierlich. <b>Gepulst gepumpt</b> (Blitzlampe): Der Laser emittiert, solange gepumpt wird, typisch ms bis µs, mit anfänglichem Einschwingen. <b>Güteschaltung:</b> Ein Schalter im Resonator hält die Verluste zunächst hoch, sodass trotz Pumpen keine Laseremission einsetzt und sich eine große Inversion aufbaut. Schaltet man die Verluste ab, wird die gespeicherte Energie in einem kurzen Riesenpuls frei, typisch 1 bis 500 ns.</figcaption>
+<figcaption><b>Abb. 6</b> Schematische Verläufe wie in der Vorlesung, gelb das Pumpen (Anregung), grün gestrichelt die Inversion, rot die Ausgangsleistung. <b>Dauerstrich:</b> kontinuierlich gepumpt, kontinuierliche Emission. <b>Gepulst gepumpt:</b> Die Blitzlampe pumpt nur kurz; sobald die Inversion die Schwelle erreicht, lasert der Laser, bis der Blitz vorbei ist (ms bis µs). <b>Güteschaltung:</b> Der aktive Güteschalter lenkt das Licht aus dem Resonator, es kann keine Laserlawine entstehen und die Inversion steigt weit über die Schwelle. Wird er abgeschaltet, entlädt sich die gespeicherte Energie in einem kurzen Riesenpuls (1 bis 500 ns).</figcaption>
 </figure>
 </main>
 <script src="../assets/ui.js"></script>
 <script src="../assets/ls.js"></script>
 <script>
-/* ---------- Güteschaltung ---------- */
+/* ---------- Dauerstrich, Pulsbetrieb, Güteschaltung ---------- */
 (() => {
-  const c = $('#cv-ls6'), im = $('#ls6-m'), T = 40, DT = 0.0005;
-  function sim(mode) { // N: Inversion, F: Photonen; Pumpe P(t), Verluste g(t)
-    let N = 0, F = 1e-6; const out = [];
-    for (let t = 0; t <= T; t += DT) {
-      const P = mode === 'cw' ? (t > 2 ? 1.2 : 0) : (t > 4 && t < 24 ? 1.2 : 0);
-      const g = mode === 'q' ? (t < 20 ? 30 : 0.5) : 0.5;
-      const dN = P - 0.05 * N - 2 * N * F, dF = (2 * N - g) * F * 4 + 1e-6 * N;
-      N = Math.max(0, N + dN * DT); F = Math.max(0, F + dF * DT);
-      if (Math.round(t / DT) % 40 === 0) out.push([t, P, N, F * 0.5 * (mode === 'q' && t < 20 ? 0 : 1)]);
-    }
-    return out;
-  }
-  const cache = {};
-  const m = reg({ el: c, anim: false,
+  const c = $('#cv-ls6'), it = $('#ls6-t'), T = 10, TQ = 7.5;
+  const sm = (a, b, x) => { const q = Math.min(1, Math.max(0, (x - a) / (b - a))); return q * q * (3 - 2 * q); };
+  // schematische Verläufe [Pumpen, Inversion, Ausgang], Ausgang normiert auf den jeweiligen Höchstwert
+  const MODES = [
+    { name: 'Dauerstrich (cw)', q: false, f: t => { const p = t > 0.8 ? 1 : 0; return [p, 0.45 * sm(0.8, 1.6, t), 0.55 * sm(1.4, 2.2, t)]; } },
+    { name: 'gepulst gepumpt', q: false, f: t => { const on = t > 1.5 && t < 7; const inv = t < 7 ? 0.45 * sm(1.5, 2.3, t) : 0.45 * (1 - sm(7, 7.6, t)); return [on ? 1 : 0, inv, t < 7 ? 0.55 * sm(2.1, 3, t) : 0.55 * (1 - sm(7, 7.4, t))]; } },
+    { name: 'Güteschaltung (Q-Switch)', q: true, f: t => { const on = t > 1 && t < TQ + 0.4; const inv = t < TQ ? 0.95 * sm(1, TQ, t) * (t > 1 ? 1 : 0) : 0.95 * Math.exp(-(t - TQ) * 6); const pk = t >= TQ ? Math.exp(-(((t - TQ - 0.18) / 0.12) ** 2)) : 0; return [on ? 1 : 0, Math.max(0, inv), pk]; } }];
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { let t = +it.value + dt * 1.1; if (t > T) t = 0; it.value = t; },
     draw() {
-      const { ctx, w, h } = fit(c), mode = im.value, d = cache[mode] || (cache[mode] = sim(mode));
-      const mxF = Math.max(...d.map(p => p[3])), mxN = Math.max(...d.map(p => p[2]));
-      const rows = [['Pumpen', 1, tok('--bin2'), 1.5], ['Inversion', 2, tok('--bin1'), mxN * 1.1], ['Ausgangsleistung', 3, tok('--hole'), mxF * 1.1]];
-      const rh = (h - 30) / 3;
-      rows.forEach(([lab, j, col, ym], i) => {
-        const f = frame(ctx, 0, i * rh, w, rh + (i === 2 ? 30 : 0), { x0: 0, x1: T, y0: 0, y1: ym, xt: i === 2 ? [0, 10, 20, 30, 40] : [], yt: [], xl: i === 2 ? 'Zeit (willk. Einheiten)' : '', l: 110, t: 6, b: i === 2 ? 36 : 6 });
-        clipBox(ctx, f); ctx.fillStyle = rgba(col, 0.15); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.X(0), f.Y(0));
-        for (const p of d) ctx.lineTo(f.X(p[0]), f.Y(Math.min(ym, p[j]))); ctx.lineTo(f.X(T), f.Y(0)); ctx.closePath(); ctx.fill(); ctx.stroke();
-        if (mode === 'q') { ctx.setLineDash([4, 3]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(20), f.by); ctx.lineTo(f.X(20), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]); }
-        ctx.restore(); ctx.fillStyle = col; ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText(lab, f.bx - 8, f.by + f.bh / 2 + 4);
+      const { ctx, w, h } = fit(c), t = +it.value, narrow = w < 560; $('#ls6-t-o').textContent = nf(t, 1);
+      const rh = h / 3;
+      MODES.forEach((md, r) => {
+        const y0 = r * rh, [P, Nv, O] = md.f(t);
+        if (r) { ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(w, y0); ctx.stroke(); }
+        ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(md.name, 6, y0 + 17);
+        // Skizze
+        const sx0 = 10, sx1 = narrow ? w - 10 : w * 0.46, sy = narrow ? y0 + 26 : y0 + 24, sh = narrow ? rh * 0.42 : rh - 34, cy = sy + sh * 0.55, H = Math.min(sh * 0.36, 22);
+        const mL = sx0 + 6, mR = sx1 - 60, qs0 = mL + (mR - mL) * 0.1, qs1 = qs0 + (mR - mL) * 0.16, med0 = mL + (mR - mL) * (md.q ? 0.42 : 0.3), med1 = med0 + (mR - mL) * 0.36;
+        const qAct = md.q && t < TQ, inner = md.q ? (qAct ? 0 : O) : O;
+        ctx.strokeStyle = rgba(tok('--hole'), 0.12 + 0.8 * inner); ctx.lineWidth = 2 + 6 * inner; ctx.beginPath(); ctx.moveTo(mL, cy); ctx.lineTo(mR, cy); ctx.stroke();
+        if (O > 0.01) { ctx.strokeStyle = rgba(tok('--hole'), 0.25 + 0.75 * O); ctx.lineWidth = 2 + 10 * O; ctx.beginPath(); ctx.moveTo(mR + 4, cy); ctx.lineTo(sx1, cy); ctx.stroke(); }
+        ctx.fillStyle = tok('--fg'); ctx.fillRect(mL - 5, cy - H, 5, 2 * H); ctx.fillStyle = rgba(tok('--bin1'), 0.8); ctx.fillRect(mR, cy - H, 4, 2 * H);
+        ctx.fillStyle = rgba(tok('--elec'), 0.25 + 0.6 * Nv); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1; ctx.fillRect(med0, cy - H * 0.6, med1 - med0, H * 1.2); ctx.strokeRect(med0, cy - H * 0.6, med1 - med0, H * 1.2);
+        const lx = (med0 + med1) / 2, ly = cy - H - 14; ctx.fillStyle = P ? '#f5d000' : rgba(tok('--muted'), 0.3); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.roundRect(lx - 14, ly - 7, 28, 12, 4); ctx.fill(); ctx.stroke();
+        if (P) arrow(ctx, lx, ly + 6, lx, cy - H * 0.6 - 1, '#d4a000', 2, 6);
+        if (md.q) { ctx.fillStyle = qAct ? 'rgba(140,40,140,0.85)' : 'rgba(140,40,140,0.25)'; ctx.beginPath(); ctx.moveTo(qs0, cy + H * 0.7); ctx.lineTo(qs0 + 10, cy - H * 0.7); ctx.lineTo(qs1, cy - H * 0.7); ctx.lineTo(qs1 - 10, cy + H * 0.7); ctx.closePath(); ctx.fill();
+          if (qAct) { ctx.strokeStyle = rgba(tok('--hole'), 0.4); ctx.setLineDash([2, 3]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(qs0 + 6, cy); ctx.lineTo(qs0 - 14, cy + H + 4); ctx.stroke(); ctx.setLineDash([]); }
+          ctx.fillStyle = tok('--muted'); ctx.font = `10.5px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText(qAct ? 'Güteschalter aktiv' : 'Güteschalter aus', (qs0 + qs1) / 2, cy + H + 14); }
+        ctx.fillStyle = tok('--muted'); ctx.font = `10.5px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText(P ? 'Pumpe an' : 'Pumpe aus', lx + 38, ly + 3);
+        // Diagramm
+        const px = narrow ? 0 : w * 0.48, py = narrow ? sy + sh + 2 : y0 + 4, pw = narrow ? w : w - px, ph = narrow ? rh - (sy - y0) - sh - 4 : rh - 8;
+        const f = frame(ctx, px, py, pw, ph, { x0: 0, x1: T, y0: 0, y1: 1.15, xt: [], yt: [], l: 18, t: 4, b: r === 2 ? 20 : 6 });
+        clipBox(ctx, f);
+        const curve = (k, col, wd, dash, fill) => { ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); for (let i = 0; i <= 500; i++) { const tt = T * i / 500, v = md.f(tt)[k] * (k === 0 ? 0.62 : 1); i ? ctx.lineTo(f.X(tt), f.Y(v)) : ctx.moveTo(f.X(tt), f.Y(v)); } ctx.stroke(); ctx.setLineDash([]);
+          if (fill) { ctx.lineTo(f.X(T), f.Y(0)); ctx.lineTo(f.X(0), f.Y(0)); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); } };
+        curve(0, '#e0b400', 2, [], 'rgba(240,200,0,0.12)'); curve(1, tok('--bin1'), 1.6, [5, 4]); curve(2, tok('--hole'), 2.4, [], rgba(tok('--hole'), 0.12));
+        if (md.q) { ctx.setLineDash([3, 3]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(TQ), f.by); ctx.lineTo(f.X(TQ), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]); }
+        ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(f.X(t), f.by); ctx.lineTo(f.X(t), f.by + f.bh); ctx.stroke();
+        ctx.restore();
+        if (r === 0) { ctx.font = `11px ${DISP}`; ctx.textAlign = 'right'; let x = f.bx + f.bw;
+          for (const [lab, col] of [['Ausgangsleistung', tok('--hole')], ['Inversion', tok('--bin1')], ['Pumpen', '#c99a00']]) { ctx.fillStyle = col; ctx.fillText(lab, x, py + 12); x -= ctx.measureText(lab).width + 12; } }
+        if (r === 2) { ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Zeit →', f.bx + f.bw / 2, f.by + f.bh + 15); }
       });
-      if (mode === 'q') { ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Güteschalter öffnet', 110 + (w - 110 - 12) / 2, 14); }
     }
   });
-  im.addEventListener('change', () => m.draw()); m.draw();
+  it.addEventListener('input', () => m.draw()); playBtn($('#ls6-play'), m); m.draw();
 })();
 </script>
 </body>
