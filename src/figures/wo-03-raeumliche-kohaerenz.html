@@ -1,0 +1,62 @@
+<!-- title: Ausgedehnte Quelle und räumliche Kohärenz
+     lib: wo -->
+<figure class="fig">
+<canvas aria-label="Doppelspalt mit ausgedehnter Lichtquelle. Jeder Quellpunkt erzeugt ein eigenes, seitlich verschobenes Streifenmuster. Ihre Summe auf dem Schirm verliert umso mehr Kontrast, je größer die Quelle oder der Spaltabstand ist." class="c-wo3" id="cv-wo3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo3-D">Quellgröße D</label><output id="wo3-D-o"></output></div><input id="wo3-D" max="2" min="0" step="0.02" type="range" value="0.3"/></div>
+<div class="ctrl"><div class="lab"><label for="wo3-d">Spaltabstand d</label><output id="wo3-d-o"></output></div><input id="wo3-d" max="2" min="0.1" step="0.02" type="range" value="0.5"/></div>
+</div>
+<figcaption><b>Abb.</b> Räumliche Kohärenz am Doppelspalt (λ = 500 nm, Quelle–Spalt R = 1 m, Spalt–Schirm L = 1 m; Skizze nicht maßstäblich). Jeder Punkt der Quelle ist ein unabhängiger Strahler und erzeugt ein eigenes Streifenmuster (farbig), je nach Lage seitlich verschoben. Auf dem Schirm addieren sich ihre Intensitäten (dicke Linie). Klare Streifen gibt es nur, solange der Spaltabstand kleiner als die Querkohärenzlänge $d_c \approx \lambda R / D$ ist.</figcaption>
+</figure>
+<script>
+/* ---------- Räumliche Kohärenz ---------- */
+(() => {
+  const c = $('#cv-wo3'), iD = $('#wo3-D'), id = $('#wo3-d'), LAM = 5e-4, R = 1000, L = 1000, N = 61, YM = 3;
+  const PC = ['--bin0', '--bin1', '--bin2', '--bin3', '--accent'];
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), D = +iD.value, d = +id.value, narrow = w < 560;
+      $('#wo3-D-o').textContent = `${nf(D, 2)} mm`; $('#wo3-d-o').textContent = `${nf(d, 2)} mm`;
+      const pts = [-0.5, -0.25, 0, 0.25, 0.5].map(q => q * D);
+      // Skizze
+      const gx0 = 16, gx1 = narrow ? w - 16 : w * 0.42, gy0 = 22, gy1 = narrow ? h * 0.42 : h - 30, cy = (gy0 + gy1) / 2, gh = gy1 - gy0;
+      const sx = gx0 + 14, wx = gx0 + (gx1 - gx0) * 0.5, scx = gx1 - 6, srcH = D / 2 * gh * 0.42, slit = (0.08 + d / 2 * 0.36) * gh;
+      const ys = [cy - slit / 2, cy + slit / 2];
+      ctx.lineWidth = 1;
+      pts.forEach((p, i) => { const y = cy + (D ? p / D : 0) * 2 * srcH; ctx.strokeStyle = rgba(tok(PC[i]), 0.55);
+        for (const yy of ys) { ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(wx, yy); ctx.stroke(); } });
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 4; // Quelle
+      ctx.beginPath(); ctx.moveTo(sx, cy - srcH - 1); ctx.lineTo(sx, cy + srcH + 1); ctx.stroke();
+      pts.forEach((p, i) => { ctx.fillStyle = tok(PC[i]); ctx.beginPath(); ctx.arc(sx, cy + (D ? p / D : 0) * 2 * srcH, 3.5, 0, 2 * Math.PI); ctx.fill(); });
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 3; ctx.beginPath(); // Spaltblende
+      ctx.moveTo(wx, gy0); ctx.lineTo(wx, ys[0] - 4); ctx.moveTo(wx, ys[0] + 4); ctx.lineTo(wx, ys[1] - 4); ctx.moveTo(wx, ys[1] + 4); ctx.lineTo(wx, gy1); ctx.stroke();
+      ctx.lineWidth = 1; ctx.strokeStyle = rgba(tok('--muted'), 0.5);
+      for (const yy of ys) { ctx.beginPath(); ctx.moveTo(wx, yy); ctx.lineTo(scx, cy); ctx.stroke(); }
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(scx, gy0); ctx.lineTo(scx, gy1); ctx.stroke(); ctx.lineWidth = 1;
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center';
+      ctx.fillText('Quelle D', sx + 10, gy1 + 16); ctx.fillText('Spalt d', wx, gy1 + 16); ctx.fillText('Schirm', scx - 10, gy1 + 16);
+      ctx.fillText('R', (sx + wx) / 2, gy0 - 6); ctx.fillText('L', (wx + scx) / 2, gy0 - 6);
+      // Schirmbild
+      const px = narrow ? 0 : w * 0.45, py = narrow ? h * 0.48 : 0, f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h,
+        { x0: -YM, x1: YM, y0: 0, y1: 2.15, xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 1, 2], xl: 'Ort auf dem Schirm (mm)', yl: 'Intensität', l: 46, t: narrow ? 50 : 34 });
+      const I = (y, s) => 1 + Math.cos(2 * Math.PI * d * (y / L + s / R) / LAM);
+      clipBox(ctx, f);
+      pts.forEach((p, i) => { ctx.strokeStyle = rgba(tok(PC[i]), 0.6); ctx.lineWidth = 1.2; ctx.beginPath();
+        for (let x = f.bx; x <= f.bx + f.bw; x += 1) { const y = -YM + (x - f.bx) / f.bw * 2 * YM, v = f.Y(I(y, p)); x === f.bx ? ctx.moveTo(x, v) : ctx.lineTo(x, v); } ctx.stroke(); });
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let x = f.bx; x <= f.bx + f.bw; x += 1) {
+        const y = -YM + (x - f.bx) / f.bw * 2 * YM; let s = 0;
+        for (let j = 0; j < N; j++) s += I(y, D ? (j / (N - 1) - 0.5) * D : 0);
+        const v = f.Y(s / N); x === f.bx ? ctx.moveTo(x, v) : ctx.lineTo(x, v);
+      }
+      ctx.stroke(); ctx.restore();
+      const a = Math.PI * d * D / (LAM * R), V = a ? Math.abs(Math.sin(a) / a) : 1, dc = D ? LAM * R / D : Infinity;
+      ctx.font = `13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(`Kontrast V = ${nf(V, 2)}`, f.bx, f.by - (narrow ? 30 : 12));
+      ctx.textAlign = narrow ? 'left' : 'right'; ctx.fillStyle = d < dc ? tok('--accent') : tok('--hole');
+      ctx.fillText(`d_c ≈ λR/D = ${isFinite(dc) ? nf(dc, 2) + ' mm' : '∞'}  →  d ${d < dc ? '<' : '>'} d_c`, narrow ? f.bx : f.bx + f.bw, f.by - 12);
+    }
+  });
+  iD.addEventListener('input', () => m.draw()); id.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feste und zufällige Phasenbeziehung</title>
+<!-- Erzeugt von build.py aus src/figures/wo-01-feste-phase.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/wo.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Zwei Wellen und ihre Summe, daneben der zeitliche Verlauf der Intensität. Bei fester Phasendifferenz bleibt die Intensität konstant, bei zufälligen Phasensprüngen springt sie und mittelt sich auf die Summe der Einzelintensitäten." class="c-wo1" id="cv-wo1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo1-p">Phasendifferenz Δφ</label><output id="wo1-p-o"></output></div><input id="wo1-p" max="2" min="0" step="0.01" type="range" value="0.3"/></div>
+<label class="chk"><input id="wo1-r" type="checkbox"/> Phase springt zufällig</label>
+<button class="btn" id="wo1-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 1</b> Interferenz zweier Wellen gleicher Amplitude ($I_1 = I_2 = I_0$). Bei fester Phasendifferenz bleibt die Intensität $I = 2I_0(1+\cos\Delta\varphi)$ zeitlich konstant, je nach Δφ zwischen 0 und $4I_0$. Springt die Phase zufällig, springt auch die Intensität, und im Mittel bleibt nur $I_1 + I_2 = 2I_0$: Die Interferenz ist verschwunden.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/wo.js"></script>
+<script>
+/* ---------- Feste und zufällige Phase ---------- */
+(() => {
+  const c = $('#cv-wo1'), ip = $('#wo1-p'), ir = $('#wo1-r'), T = 8;
+  let t = 0, ph = 0, dphi = +ip.value * Math.PI, next = 0; const hist = [];
+  const cur = () => ir.checked ? dphi : +ip.value * Math.PI;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) {
+      t += dt; ph += dt * 3;
+      if (ir.checked) { if (t >= next) { dphi = Math.random() * 2 * Math.PI; next = t + 0.15 + Math.random() * 0.35; } }
+      hist.push([t, 2 + 2 * Math.cos(cur())]); while (hist.length && hist[0][0] < t - T) hist.shift();
+    },
+    draw() {
+      const { ctx, w, h } = fit(c), d = cur(), narrow = w < 560;
+      $('#wo1-p-o').textContent = ir.checked ? 'zufällig' : `${nf(+ip.value, 2)} π`;
+      // Wellen
+      const wx0 = 56, wx1 = narrow ? w - 12 : w * 0.6, wy0 = 8, wy1 = narrow ? h * 0.56 : h - 8;
+      const u = (wy1 - wy0) / 4.6, A = u * 0.42, k = 2 * Math.PI / Math.max(60, (wx1 - wx0) / 3.2);
+      const rows = [[wy0 + u * 0.55, 1, 0, tok('--elec'), 'ψ₁'], [wy0 + u * 1.65, 1, d, tok('--hole'), 'ψ₂'], [wy0 + u * 3.4, 0, 0, tok('--fg'), 'ψ₁ + ψ₂']];
+      ctx.font = `13px ${DISP}`; ctx.textAlign = 'right';
+      for (const [cy, single, off, col, lab] of rows) {
+        ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(wx0, cy); ctx.lineTo(wx1, cy); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = single ? 1.8 : 2.4; ctx.beginPath();
+        for (let x = wx0; x <= wx1; x += 1.5) {
+          const p = k * (x - wx0) - ph, v = single ? Math.cos(p - off) : Math.cos(p) + Math.cos(p - d);
+          const y = cy - A * v; x === wx0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.fillStyle = col; ctx.fillText(lab, wx0 - 8, cy + 4);
+      }
+      // Intensität über der Zeit
+      const px = narrow ? 0 : w * 0.6 + 12, py = narrow ? h * 0.58 : 0, pw = narrow ? w : w - px, ph2 = narrow ? h - py : h;
+      const f = frame(ctx, px, py, pw, ph2, { x0: -T, x1: 0, y0: 0, y1: 4.3, xt: [-8, -6, -4, -2, 0], yt: [0, 2, 4], yf: v => v ? `${v} I₀` : '0', xl: 'Zeit (s)', l: 46, t: 10 });
+      clipBox(ctx, f);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(f.bx, f.Y(2)); ctx.lineTo(f.bx + f.bw, f.Y(2)); ctx.stroke(); ctx.setLineDash([]);
+      if (hist.length > 1) {
+        ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 1.8; ctx.beginPath();
+        hist.forEach(([ht, I], i) => { const x = f.X(ht - t), y = f.Y(I); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+        const mean = hist.reduce((s, p) => s + p[1], 0) / hist.length;
+        ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.bx, f.Y(mean)); ctx.lineTo(f.bx + f.bw, f.Y(mean)); ctx.stroke();
+        ctx.fillStyle = tok('--bin2'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left';
+        ctx.fillText(`Mittel ${nf(mean, 2)} I₀`, f.bx + 6, mean > 3.4 ? f.Y(mean) + 15 : f.Y(mean) - 6);
+      }
+      ctx.restore();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText('I₁ + I₂', f.bx + f.bw - 4, f.Y(2) + 14);
+    }
+  });
+  ip.addEventListener('input', () => m.draw());
+  ir.addEventListener('change', () => { ip.disabled = ir.checked; hist.length = 0; next = 0; m.draw(); });
+  playBtn($('#wo1-play'), m); m.draw();
+})();
+</script>
+</body>
+</html>

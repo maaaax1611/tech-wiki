@@ -8,7 +8,7 @@
   {
    "id": "physik",
    "title": "Physik",
-   "desc": "Röntgenphysik, Detektoren, CT-Rekonstruktion und MRT."
+   "desc": "Optik, Röntgenphysik, Detektoren, CT-Rekonstruktion und MRT."
   },
   {
    "id": "bildverarbeitung",
@@ -772,6 +772,47 @@
      "n": "A",
      "t": "Zahlen auf einen Blick",
      "a": true
+    }
+   ]
+  },
+  {
+   "id": "wellenoptik",
+   "category": "physik",
+   "path": "physik/wellenoptik.html",
+   "title": "Wellenoptik",
+   "desc": "Interferenz sowie zeitliche und räumliche Kohärenz.",
+   "tags": [
+    "Optik",
+    "Photonik",
+    "Interferenz",
+    "Kohärenz",
+    "Kohärenzlänge",
+    "Laser"
+   ],
+   "sections": [
+    {
+     "id": "kohaerenz",
+     "n": "1",
+     "t": "Interferenz und Kohärenz",
+     "a": false
+    },
+    {
+     "id": "zeitlich",
+     "n": "2",
+     "t": "Zeitlich",
+     "a": false
+    },
+    {
+     "id": "oertlich",
+     "n": "3",
+     "t": "Räumlich",
+     "a": false
+    },
+    {
+     "id": "vier-faelle",
+     "n": "4",
+     "t": "Vier Fälle",
+     "a": false
     }
    ]
   },
@@ -2019,6 +2060,34 @@
    "title": "Projektion, Sinogramm, Rekonstruktion",
    "interactive": true,
    "height": 580
+  },
+  {
+   "slug": "wo-01-feste-phase",
+   "page": "wellenoptik",
+   "title": "Feste und zufällige Phasenbeziehung",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-02-zeitliche-kohaerenz",
+   "page": "wellenoptik",
+   "title": "Wellenzüge und zeitliche Kohärenz",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-03-raeumliche-kohaerenz",
+   "page": "wellenoptik",
+   "title": "Ausgedehnte Quelle und räumliche Kohärenz",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "wo-04-vier-faelle",
+   "page": "wellenoptik",
+   "title": "Zeitliche und räumliche Kohärenz: vier Fälle",
+   "interactive": true,
+   "height": 640
   }
  ]
 }

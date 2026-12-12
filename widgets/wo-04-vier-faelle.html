@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitliche und räumliche Kohärenz: vier Fälle</title>
+<!-- Erzeugt von build.py aus src/figures/wo-04-vier-faelle.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/wo.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Vier Felder mit nach rechts laufenden Wellenfronten: zeitlich und räumlich kohärent mit gleichmäßigen Fronten, zeitlich inkohärent mit Phasensprüngen entlang der Ausbreitung, räumlich inkohärent mit zerrissenen Fronten quer dazu, und beides kombiniert." class="c-wo4" id="cv-wo4" role="img"></canvas>
+<div class="ctrls">
+<button class="btn" id="wo4-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 4</b> Momentaufnahme des Feldes einer nach rechts laufenden Welle, Wellenberge farbig. <b>Zeitlich inkohärent</b>: Entlang der Ausbreitung reißen die Wellenzüge ab und setzen mit neuer Phase fort, die Fronten haben keinen festen Abstand mehr. <b>Räumlich inkohärent</b>: Quer zur Ausbreitung schwankt die Phase, die Fronten sind nicht mehr gerade, und das Muster ändert sich ständig. Nach Gmelch, <i>Durchblick in Optik</i> (2019).</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/wo.js"></script>
+<script>
+/* ---------- Vier Fälle ---------- */
+(() => {
+  const c = $('#cv-wo4'), GX = 150, GY = 84, XL = 9, YL = 5, LT = 1.6, LS = 3, V = 1.2;
+  const hs = n => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+  const bnd = j => LT * (j + 0.8 * (hs(j * 3.1 + 0.7) - 0.5));
+  function thT(u) { let j = Math.floor(u / LT); if (u < bnd(j)) j--; else if (u >= bnd(j + 1)) j++; return Math.PI * (0.75 * j + 0.5 * hs(j * 7.3 + 2.1)); } // Sprünge zwischen π/4 und 5π/4
+  const cache = new Map();
+  function S(j) { // Phasenprofil quer zur Ausbreitung für Abschnitt j
+    let a = cache.get(j); if (a) return a;
+    if (cache.size > 400) cache.clear();
+    a = new Float32Array(GY);
+    for (let m = 1; m <= 5; m++) { const amp = 3.2 / m, p = 2 * Math.PI * hs(j * 11.7 + m * 5.3); for (let y = 0; y < GY; y++) a[y] += amp * Math.sin(2 * Math.PI * m * y / GY * 1.3 + p); }
+    cache.set(j, a); return a;
+  }
+  const off = document.createElement('canvas'); off.width = GX; off.height = GY; const octx = off.getContext('2d'), img = octx.createImageData(GX, GY);
+  let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; if (t > 2000) t = 0; },
+    draw() {
+      const { ctx, w, h } = fit(c), narrow = w < 560, gap = 12, lab = 36;
+      const pw = (w - gap) / 2, ph = (h - gap - 2 * lab - 18) / 2;
+      const s0 = rgb(tok('--surface')), s1 = rgb(tok('--elec'));
+      const cases = [[0, 0], [1, 0], [0, 1], [1, 1]]; // [zeitlich inkohärent, räumlich inkohärent]
+      cases.forEach(([ti, si], n) => {
+        const px = (n % 2) * (pw + gap), py = Math.floor(n / 2) * (ph + gap + lab) + lab;
+        for (let gx = 0; gx < GX; gx++) {
+          const u = gx / GX * XL - V * t, tp = ti ? thT(u) : 0;
+          let sj, sf, a0, a1;
+          if (si) { const q = u / LS; sj = Math.floor(q); sf = q - sj; sf = sf * sf * (3 - 2 * sf); a0 = S(sj); a1 = S(sj + 1); }
+          for (let gy = 0; gy < GY; gy++) {
+            const sp = si ? (1 - sf) * a0[gy] + sf * a1[gy] : 0;
+            const v = (1 + Math.cos(2 * Math.PI * u + tp + sp)) / 2, q = Math.pow(v, 1.6), o = 4 * (gy * GX + gx);
+            img.data[o] = s0[0] + (s1[0] - s0[0]) * q; img.data[o + 1] = s0[1] + (s1[1] - s0[1]) * q; img.data[o + 2] = s0[2] + (s1[2] - s0[2]) * q; img.data[o + 3] = 255;
+          }
+        }
+        octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, px, py, pw, ph);
+        ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+        ctx.font = `600 ${narrow ? 12 : 13}px ${DISP}`; ctx.textAlign = 'left';
+        ctx.fillStyle = ti ? tok('--hole') : tok('--fg'); ctx.fillText(`zeitlich ${ti ? 'inkohärent' : 'kohärent'}`, px, py - 20);
+        ctx.fillStyle = si ? tok('--hole') : tok('--fg'); ctx.fillText(`räumlich ${si ? 'inkohärent' : 'kohärent'}`, px, py - 6);
+      });
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText('Ausbreitung →', w - 2, h - 4);
+    }
+  });
+  playBtn($('#wo4-play'), m); m.draw();
+})();
+</script>
+</body>
+</html>
