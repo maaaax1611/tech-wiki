@@ -111,7 +111,7 @@ R &gt; \frac{b^2}{\lambda}
 <div class="ctrls">
 <div class="ctrl"><div class="lab"><label for="bg3-z">Abstand z (in b²/λ)</label><output id="bg3-z-o"></output></div><input id="bg3-z" max="1" min="-2.3" step="0.01" type="range" value="-1.3"/></div>
 </div>
-<figcaption><b>Abb. 3</b> Beugung an einem Spalt der Breite b, beleuchtet mit einer ebenen Welle, berechnet mit Fresnel-Integralen. Grau: geometrischer Schatten. Bei kleinem Abstand ist der Spalt noch zu erkennen, überlagert von Streifen (<b>Fresnel-Beugung</b>, Nahfeld). Ab etwa $z &gt; b^2/\lambda$ ändert das Muster seine Form nicht mehr, es wird nur noch breiter (<b>Fraunhofer-Beugung</b>, Fernfeld). Die Achse skaliert mit, damit das Muster sichtbar bleibt.</figcaption>
+<figcaption><b>Abb. 3</b> Beugung an einem Spalt der Breite b, beleuchtet mit einer ebenen Welle, berechnet mit Fresnel-Integralen. Grau: geometrischer Schatten. Bei kleinem Abstand ist der Spalt noch zu erkennen, überlagert von Streifen (<b>Fresnel-Beugung</b>, Nahfeld). Ab etwa \(z &gt; b^2/\lambda\) ändert das Muster seine Form nicht mehr, es wird nur noch breiter (<b>Fraunhofer-Beugung</b>, Fernfeld). Die Achse skaliert mit, damit das Muster sichtbar bleibt.</figcaption>
 </figure>
 <h3>Airy-Scheibchen</h3>
 <p>Bei Fraunhofer-Beugung an einer runden Blende beschreibt eine Besselfunktion das Muster. Das zentrale Maximum heißt <strong>Airy-Scheibchen</strong>, sein Radius bis zum ersten Minimum ist:</p>
@@ -129,7 +129,7 @@ r_{Airy} = 1{,}22\,\frac{R\lambda}{D}
 <div class="ctrl"><div class="lab"><label for="bg4-l">Wellenlänge λ</label><output id="bg4-l-o"></output></div><input id="bg4-l" max="700" min="400" step="5" type="range" value="550"/></div>
 <div class="ctrl"><div class="lab"><label for="bg4-s">Blendenform</label></div><select id="bg4-s"><option value="r">rund</option><option value="q">quadratisch</option></select></div>
 </div>
-<figcaption><b>Abb. 4</b> Fraunhofer-Beugung an einer Blende im Abstand R = 1 m. Bei der runden Blende beschreibt eine Besselfunktion das Muster: ein helles zentrales <b>Airy-Scheibchen</b>, umgeben von schwachen Ringen. Sein Radius bis zum ersten Minimum ist $r_{Airy} = 1{,}22\,R\lambda/D$. Kleinere Blende oder größere Wellenlänge vergrößern das Scheibchen. Das Bild ist kontrastverstärkt, damit die Ringe sichtbar sind; die quadratische Blende zeigt ein Kreuzmuster.</figcaption>
+<figcaption><b>Abb. 4</b> Fraunhofer-Beugung an einer Blende im Abstand R = 1 m. Bei der runden Blende beschreibt eine Besselfunktion das Muster: ein helles zentrales <b>Airy-Scheibchen</b>, umgeben von schwachen Ringen. Sein Radius bis zum ersten Minimum ist \(r_{Airy} = 1{,}22\,R\lambda/D\). Kleinere Blende oder größere Wellenlänge vergrößern das Scheibchen. Das Bild ist kontrastverstärkt, damit die Ringe sichtbar sind; die quadratische Blende zeigt ein Kreuzmuster.</figcaption>
 </figure>
 <div class="note">
 <p>Auch das elliptische Strahlprofil einer Laserdiode ist Beugung: Die aktive Zone ist in einer Richtung sehr schmal, also beugt sie dort stärker. Zylinderlinsen kollimieren den Strahl wieder.</p>
@@ -159,7 +159,7 @@ r_{Airy} = 1{,}22\,\frac{R\lambda}{D}
 <div class="ctrls">
 <div class="ctrl"><div class="lab"><label for="bg5-s">Abstand der Bildpunkte</label><output id="bg5-s-o"></output></div><input id="bg5-s" max="2.2" min="0.3" step="0.01" type="range" value="1"/></div>
 </div>
-<figcaption><b>Abb. 6</b> Zwei Punkte werden als zwei Airy-Scheibchen abgebildet; ihre Intensitäten addieren sich, weil die Punkte unabhängig (inkohärent) leuchten. Nach <b>Rayleigh</b> gelten sie als getrennt, solange das Maximum des einen nicht näher am anderen liegt als dessen erstes Minimum, also bei einem Abstand von mindestens $r_{Airy}$. Dann sinkt die Intensität zwischen den Maxima auf etwa 74 %.</figcaption>
+<figcaption><b>Abb. 6</b> Zwei Punkte werden als zwei Airy-Scheibchen abgebildet; ihre Intensitäten addieren sich, weil die Punkte unabhängig (inkohärent) leuchten. Nach <b>Rayleigh</b> gelten sie als getrennt, solange das Maximum des einen nicht näher am anderen liegt als dessen erstes Minimum, also bei einem Abstand von mindestens \(r_{Airy}\). Dann sinkt die Intensität zwischen den Maxima auf etwa 74 %.</figcaption>
 </figure>
 <p>Übertragen auf das Objekt eines Mikroskops ergibt das den kleinsten auflösbaren Abstand:</p>
 <div class="eq">\[
@@ -178,7 +178,7 @@ r_{Airy} = 1{,}22\,\frac{R\lambda}{D}
 <div class="ctrl"><div class="lab"><label for="bg6-n">Numerische Apertur NA</label><output id="bg6-n-o"></output></div><input id="bg6-n" max="1.4" min="0.1" step="0.01" type="range" value="0.65"/></div>
 <div class="ctrl"><div class="lab"><label for="bg6-l">Wellenlänge λ</label><output id="bg6-l-o"></output></div><input id="bg6-l" max="700" min="400" step="5" type="range" value="550"/></div>
 </div>
-<figcaption><b>Abb. 7</b> Abbe: Ein Objekt mit feinen Strukturen beugt das Licht in Ordnungen m unter $\sin\theta_m = m\lambda/g$. Das Objektiv erfasst nur Ordnungen innerhalb seines Öffnungskegels ($n\sin\sigma = NA$), aus ihnen setzt sich das Bild zusammen. Nur mit der 0. Ordnung bleibt eine gleichmäßige Helligkeit, die Struktur ist nicht aufgelöst. Erst wenn zusätzlich die ±1. Ordnung durchkommt, entsteht ein Gitterbild, also für $g \ge \lambda/NA$. Höhere Ordnungen schärfen die Kanten. Für NA &gt; 1 ist Immersionsöl (n = 1,52) angenommen.</figcaption>
+<figcaption><b>Abb. 7</b> Abbe: Ein Objekt mit feinen Strukturen beugt das Licht in Ordnungen m unter \(\sin\theta_m = m\lambda/g\). Das Objektiv erfasst nur Ordnungen innerhalb seines Öffnungskegels (\(n\sin\sigma = NA\)), aus ihnen setzt sich das Bild zusammen. Nur mit der 0. Ordnung bleibt eine gleichmäßige Helligkeit, die Struktur ist nicht aufgelöst. Erst wenn zusätzlich die ±1. Ordnung durchkommt, entsteht ein Gitterbild, also für \(g \ge \lambda/NA\). Höhere Ordnungen schärfen die Kanten. Für NA &gt; 1 ist Immersionsöl (n = 1,52) angenommen.</figcaption>
 </figure>
 </section>
 <section id="mikroskop">
@@ -237,7 +237,7 @@ NA = n\sin\sigma
 <div class="ctrl"><div class="lab"><label for="bg8-s">halber Öffnungswinkel σ</label><output id="bg8-s-o"></output></div><input id="bg8-s" max="72" min="3" step="0.5" type="range" value="25"/></div>
 <div class="ctrl"><div class="lab"><label for="bg8-m">Medium</label></div><select id="bg8-m"><option value="1">Luft (n = 1)</option><option value="1.33">Wasser (n = 1,33)</option><option value="1.518">Immersionsöl (n = 1,52)</option></select></div>
 </div>
-<figcaption><b>Abb. 8</b> Die numerische Apertur $NA = n\sin\sigma$ legt Auflösung und Schärfentiefe fest (λ = 550 nm). Größere NA löst feiner auf, $\Delta x_{min} = \lambda/NA$ (Abbe, senkrechte Beleuchtung; nach Rayleigh $0{,}61\,\lambda/NA$), verkleinert aber die Schärfentiefe $\Delta z_{min} = \lambda/(2n\sin^2\sigma)$ noch schneller. Punkte: Objektive 2,5×/0,07 bis 50×/0,85 aus der Vorlesung. Mit Immersion sind NA &gt; 1 möglich.</figcaption>
+<figcaption><b>Abb. 8</b> Die numerische Apertur \(NA = n\sin\sigma\) legt Auflösung und Schärfentiefe fest (λ = 550 nm). Größere NA löst feiner auf, \(\Delta x_{min} = \lambda/NA\) (Abbe, senkrechte Beleuchtung; nach Rayleigh \(0{,}61\,\lambda/NA\)), verkleinert aber die Schärfentiefe \(\Delta z_{min} = \lambda/(2n\sin^2\sigma)\) noch schneller. Punkte: Objektive 2,5×/0,07 bis 50×/0,85 aus der Vorlesung. Mit Immersion sind NA &gt; 1 möglich.</figcaption>
 </figure>
 <div class="note">
 <p>Objektivbeschriftung am Beispiel „A-Plan 40×/0,65 ∞/0,17“: Baureihe A-Plan (Routineobjektiv mit Bildfeldebnung), 40-fache Vergrößerung, NA 0,65, unendliche Tubuslänge, für 0,17 mm dicke Deckgläser.</p>

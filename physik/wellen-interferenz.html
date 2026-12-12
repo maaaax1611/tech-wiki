@@ -62,8 +62,8 @@ window.MathJax = {
 \]</div>
 <dl class="sym">
 <dt>A</dt><dd>Amplitude</dd>
-<dt>k</dt><dd>Wellenzahl, $k = 2\pi/\lambda$ (λ: Wellenlänge, räumliche Periode)</dd>
-<dt>ω</dt><dd>Kreisfrequenz, $\omega = 2\pi\nu = 2\pi/\tau$ (ν: Frequenz, τ: Periode)</dd>
+<dt>k</dt><dd>Wellenzahl, \(k = 2\pi/\lambda\) (λ: Wellenlänge, räumliche Periode)</dd>
+<dt>ω</dt><dd>Kreisfrequenz, \(\omega = 2\pi\nu = 2\pi/\tau\) (ν: Frequenz, τ: Periode)</dd>
 <dt>ε</dt><dd>Anfangsphase</dd>
 </dl>
 <p>Das Argument <span class="arithmatex">\(\varphi = kx - \omega t + \varepsilon\)</span> ist die <strong>Phase</strong>. Ein Punkt fester Phase, etwa ein Wellenberg, bewegt sich mit der <strong>Phasengeschwindigkeit</strong>:</p>
@@ -78,7 +78,7 @@ v = \frac{\omega}{k} = \nu\lambda
 <div class="ctrl"><div class="lab"><label for="wo1-e">Anfangsphase ε</label><output id="wo1-e-o"></output></div><input id="wo1-e" max="2" min="0" step="0.05" type="range" value="0"/></div>
 <button class="btn" id="wo1-play" type="button">Pause</button>
 </div>
-<figcaption><b>Abb. 1</b> Harmonische Welle $\psi(x,t) = A\sin(kx - \omega t + \varepsilon)$. Oben: Momentaufnahme über dem Ort, die Wellenlänge λ ist die räumliche Periode. Der rote Wellenberg wandert mit der Phasengeschwindigkeit $v = \nu\lambda = \omega/k$. Unten: Schwingung am festen Ort $x_0$ (blau) über der Zeit, die Periode ist $\tau = 1/\nu$.</figcaption>
+<figcaption><b>Abb. 1</b> Harmonische Welle \(\psi(x,t) = A\sin(kx - \omega t + \varepsilon)\). Oben: Momentaufnahme über dem Ort, die Wellenlänge λ ist die räumliche Periode. Der rote Wellenberg wandert mit der Phasengeschwindigkeit \(v = \nu\lambda = \omega/k\). Unten: Schwingung am festen Ort \(x_0\) (blau) über der Zeit, die Periode ist \(\tau = 1/\nu\).</figcaption>
 </figure>
 <p>Oft rechnet man mit der komplexen Schreibweise <span class="arithmatex">\(\psi = A\,e^{i(\omega t - kx + \varepsilon)}\)</span>. Real- und Imaginärteil sind Kosinus bzw. Sinus, beide beschreiben eine harmonische Welle, und Exponentialfunktionen lassen sich leichter addieren und ableiten.</p>
 </section>
@@ -102,7 +102,7 @@ v = \frac{\omega}{k} = \nu\lambda
 <div class="ctrl"><div class="lab"><label for="wo2-a">Richtung von k</label><output id="wo2-a-o"></output></div><input id="wo2-a" max="180" min="-180" step="5" type="range" value="20"/></div>
 <button class="btn" id="wo2-play" type="button">Pause</button>
 </div>
-<figcaption><b>Abb. 2</b> Schnitt durch zwei Lösungen der 3D-Wellengleichung, Wellenberge blau, Täler rot. <b>Ebene Welle</b> $\psi = A\,e^{i(\vec k\cdot\vec r - \omega t)}$: Die Wellenfronten (Flächen gleicher Phase) sind Ebenen senkrecht zum Wellenvektor $\vec k$. <b>Kugelwelle</b> $\psi = \frac{A}{r}\,e^{i(kr - \omega t)}$: Die Fronten sind Kugeln um die Quelle, die Amplitude fällt mit $1/r$, weil sich die Energie auf eine wachsende Fläche verteilt.</figcaption>
+<figcaption><b>Abb. 2</b> Schnitt durch zwei Lösungen der 3D-Wellengleichung, Wellenberge blau, Täler rot. <b>Ebene Welle</b> \(\psi = A\,e^{i(\vec k\cdot\vec r - \omega t)}\): Die Wellenfronten (Flächen gleicher Phase) sind Ebenen senkrecht zum Wellenvektor \(\vec k\). <b>Kugelwelle</b> \(\psi = \frac{A}{r}\,e^{i(kr - \omega t)}\): Die Fronten sind Kugeln um die Quelle, die Amplitude fällt mit \(1/r\), weil sich die Energie auf eine wachsende Fläche verteilt.</figcaption>
 </figure>
 </section>
 <section id="em">
@@ -127,7 +127,7 @@ c_0 = \frac{1}{\sqrt{\mu_0\varepsilon_0}} = 299\,792\,458\ \mathrm{m/s}, \qquad 
 <div class="ctrl"><div class="lab"><label for="wo3-n">Brechungsindex n</label><output id="wo3-n-o"></output></div><input id="wo3-n" max="2.5" min="1" step="0.01" type="range" value="1.5"/></div>
 <button class="btn" id="wo3-play" type="button">Pause</button>
 </div>
-<figcaption><b>Abb. 3</b> Licht trifft senkrecht auf ein Medium (Reflexion vernachlässigt). Die Frequenz bleibt gleich, aber Geschwindigkeit und Wellenlänge sinken um den Faktor n: $c = c_0/n$, $\lambda = \lambda_0/n$. Beide Punkte markieren einen Wellenberg und laufen mit der jeweiligen Phasengeschwindigkeit. Werte: Wasser 1,33, Glas ca. 1,5, Diamant 2,42.</figcaption>
+<figcaption><b>Abb. 3</b> Licht trifft senkrecht auf ein Medium (Reflexion vernachlässigt). Die Frequenz bleibt gleich, aber Geschwindigkeit und Wellenlänge sinken um den Faktor n: \(c = c_0/n\), \(\lambda = \lambda_0/n\). Beide Punkte markieren einen Wellenberg und laufen mit der jeweiligen Phasengeschwindigkeit. Werte: Wasser 1,33, Glas ca. 1,5, Diamant 2,42.</figcaption>
 </figure>
 </section>
 <section id="superposition">
@@ -142,7 +142,7 @@ c_0 = \frac{1}{\sqrt{\mu_0\varepsilon_0}} = 299\,792\,458\ \mathrm{m/s}, \qquad 
 <div class="ctrl"><div class="lab"><label for="wo4-p">Phasendifferenz Δφ</label><output id="wo4-p-o"></output></div><input id="wo4-p" max="2" min="0" step="0.01" type="range" value="0"/></div>
 <button class="btn" id="wo4-play" type="button">Pause</button>
 </div>
-<figcaption><b>Abb. 4</b> Superposition: Die Summe zweier Lösungen der Wellengleichung ist wieder eine Lösung. Bei λ₁ = λ₂ hängt das Ergebnis nur von Δφ ab: Verstärkung bei Δφ = 0, Auslöschung bei Δφ = π, sonst eine phasenverschobene Welle. Bei λ₁ ≠ λ₂ entsteht eine <b>Schwebung</b>: Die Amplitude schwankt periodisch (gestrichelt die Einhüllende), mit der Schwebungswellenlänge $\lambda_S = \lambda_1\lambda_2/|\lambda_1 - \lambda_2|$.</figcaption>
+<figcaption><b>Abb. 4</b> Superposition: Die Summe zweier Lösungen der Wellengleichung ist wieder eine Lösung. Bei λ₁ = λ₂ hängt das Ergebnis nur von Δφ ab: Verstärkung bei Δφ = 0, Auslöschung bei Δφ = π, sonst eine phasenverschobene Welle. Bei λ₁ ≠ λ₂ entsteht eine <b>Schwebung</b>: Die Amplitude schwankt periodisch (gestrichelt die Einhüllende), mit der Schwebungswellenlänge \(\lambda_S = \lambda_1\lambda_2/|\lambda_1 - \lambda_2|\).</figcaption>
 </figure>
 <p>Gemessen wird nicht das Feld, sondern die Intensität. Für zwei Wellen gleicher Wellenlänge gilt:</p>
 <div class="eq">\[
@@ -168,7 +168,7 @@ I = I_1 + I_2 + 2\sqrt{I_1 I_2}\,\cos\Delta\varphi
 <label class="chk"><input id="wo5-r" type="checkbox"/> Phase springt zufällig</label>
 <button class="btn" id="wo5-play" type="button">Pause</button>
 </div>
-<figcaption><b>Abb. 5</b> Interferenz zweier Wellen gleicher Amplitude ($I_1 = I_2 = I_0$). Bei fester Phasendifferenz bleibt die Intensität $I = 2I_0(1+\cos\Delta\varphi)$ zeitlich konstant, je nach Δφ zwischen 0 und $4I_0$. Springt die Phase zufällig, springt auch die Intensität, und im Mittel bleibt nur $I_1 + I_2 = 2I_0$: Die Interferenz ist verschwunden.</figcaption>
+<figcaption><b>Abb. 5</b> Interferenz zweier Wellen gleicher Amplitude (\(I_1 = I_2 = I_0\)). Bei fester Phasendifferenz bleibt die Intensität \(I = 2I_0(1+\cos\Delta\varphi)\) zeitlich konstant, je nach Δφ zwischen 0 und \(4I_0\). Springt die Phase zufällig, springt auch die Intensität, und im Mittel bleibt nur \(I_1 + I_2 = 2I_0\): Die Interferenz ist verschwunden.</figcaption>
 </figure>
 <p>Die Phasenbeziehung kann auf zwei Arten verloren gehen: entlang der Ausbreitung (zeitlich) oder quer dazu (räumlich).</p>
 </section>
@@ -215,7 +215,7 @@ l_c = c\,\tau_c \approx \frac{\lambda^2}{\Delta\lambda}
 <div class="ctrl"><div class="lab"><label for="wo6-s">Gangunterschied Δs</label><output id="wo6-s-o"></output></div><input id="wo6-s" max="20" min="0" step="0.1" type="range" value="3"/></div>
 <button class="btn" id="wo6-play" type="button">Pause</button>
 </div>
-<figcaption><b>Abb. 6</b> Zeitliche Kohärenz wie im Michelson-Interferometer: Ein Strahl wird geteilt, ein Teil läuft den Umweg Δs. Licht besteht aus Wellenzügen (gestrichelt: Abriss mit neuer, zufälliger Phase), im Mittel $l_c \approx \lambda^2/\Delta\lambda$ lang. Nur wo beide Teilstrahlen aus demselben Wellenzug stammen, ist die Phasenbeziehung fest. Dieser Anteil bestimmt den Interferenzkontrast, der mit Δs abfällt. Bei Δλ = 0 (idealer Sinus) gibt es keine Abrisse und der Kontrast bleibt 1.</figcaption>
+<figcaption><b>Abb. 6</b> Zeitliche Kohärenz wie im Michelson-Interferometer: Ein Strahl wird geteilt, ein Teil läuft den Umweg Δs. Licht besteht aus Wellenzügen (gestrichelt: Abriss mit neuer, zufälliger Phase), im Mittel \(l_c \approx \lambda^2/\Delta\lambda\) lang. Nur wo beide Teilstrahlen aus demselben Wellenzug stammen, ist die Phasenbeziehung fest. Dieser Anteil bestimmt den Interferenzkontrast, der mit Δs abfällt. Bei Δλ = 0 (idealer Sinus) gibt es keine Abrisse und der Kontrast bleibt 1.</figcaption>
 </figure>
 <div class="note">
 <p>Auch ein periodisches, nicht sinusförmiges Signal ist zeitlich kohärent: Seine Frequenzanteile haben feste Phasen zueinander, die Übereinstimmung mit der verzögerten Kopie kehrt jede Periode wieder. Entscheidend ist nicht die Signalform, sondern ob die Phase zufällig springt.</p>
@@ -241,7 +241,7 @@ d_c \approx \frac{\lambda R}{D}
 <div class="ctrl"><div class="lab"><label for="wo7-D">Quellgröße D</label><output id="wo7-D-o"></output></div><input id="wo7-D" max="2" min="0" step="0.02" type="range" value="0.3"/></div>
 <div class="ctrl"><div class="lab"><label for="wo7-d">Spaltabstand d</label><output id="wo7-d-o"></output></div><input id="wo7-d" max="2" min="0.1" step="0.02" type="range" value="0.5"/></div>
 </div>
-<figcaption><b>Abb. 7</b> Räumliche Kohärenz am Doppelspalt (λ = 500 nm, Quelle–Spalt R = 1 m, Spalt–Schirm L = 1 m; Skizze nicht maßstäblich). Jeder Punkt der Quelle ist ein unabhängiger Strahler und erzeugt ein eigenes Streifenmuster (farbig), je nach Lage seitlich verschoben. Auf dem Schirm addieren sich ihre Intensitäten (dicke Linie). Klare Streifen gibt es nur, solange der Spaltabstand kleiner als die Querkohärenzlänge $d_c \approx \lambda R / D$ ist.</figcaption>
+<figcaption><b>Abb. 7</b> Räumliche Kohärenz am Doppelspalt (λ = 500 nm, Quelle–Spalt R = 1 m, Spalt–Schirm L = 1 m; Skizze nicht maßstäblich). Jeder Punkt der Quelle ist ein unabhängiger Strahler und erzeugt ein eigenes Streifenmuster (farbig), je nach Lage seitlich verschoben. Auf dem Schirm addieren sich ihre Intensitäten (dicke Linie). Klare Streifen gibt es nur, solange der Spaltabstand kleiner als die Querkohärenzlänge \(d_c \approx \lambda R / D\) ist.</figcaption>
 </figure>
 </section>
 <section id="vier-faelle">

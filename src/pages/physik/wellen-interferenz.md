@@ -27,8 +27,8 @@ $$
 
 <dl class="sym">
 <dt>A</dt><dd>Amplitude</dd>
-<dt>k</dt><dd>Wellenzahl, $k = 2\pi/\lambda$ (λ: Wellenlänge, räumliche Periode)</dd>
-<dt>ω</dt><dd>Kreisfrequenz, $\omega = 2\pi\nu = 2\pi/\tau$ (ν: Frequenz, τ: Periode)</dd>
+<dt>k</dt><dd>Wellenzahl, \(k = 2\pi/\lambda\) (λ: Wellenlänge, räumliche Periode)</dd>
+<dt>ω</dt><dd>Kreisfrequenz, \(\omega = 2\pi\nu = 2\pi/\tau\) (ν: Frequenz, τ: Periode)</dd>
 <dt>ε</dt><dd>Anfangsphase</dd>
 </dl>
 
