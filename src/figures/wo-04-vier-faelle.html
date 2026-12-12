@@ -22,7 +22,8 @@
     for (let m = 1; m <= 5; m++) { const amp = 3.2 / m, p = 2 * Math.PI * hs(j * 11.7 + m * 5.3); for (let y = 0; y < GY; y++) a[y] += amp * Math.sin(2 * Math.PI * m * y / GY * 1.3 + p); }
     cache.set(j, a); return a;
   }
-  const off = document.createElement('canvas'); off.width = GX; off.height = GY; const octx = off.getContext('2d'), img = octx.createImageData(GX, GY);
+  // je Feld eine eigene Hilfsfläche: Browser zeichnen drawImage teils verzögert, eine gemeinsame Fläche würde vom nächsten Feld überschrieben
+  const offs = [0, 1, 2, 3].map(() => { const o = document.createElement('canvas'); o.width = GX; o.height = GY; const x = o.getContext('2d'); return { o, x, img: x.createImageData(GX, GY) }; });
   let t = 0;
   const m = reg({ el: c, anim: true, playing: !reduceMotion,
     step(dt) { t += dt; if (t > 2000) t = 0; },
@@ -32,6 +33,7 @@
       const s0 = rgb(tok('--surface')), s1 = rgb(tok('--elec'));
       const cases = [[0, 0], [1, 0], [0, 1], [1, 1]]; // [zeitlich inkohärent, räumlich inkohärent]
       cases.forEach(([ti, si], n) => {
+        const { o: off, x: octx, img } = offs[n];
         const px = (n % 2) * (pw + gap), py = Math.floor(n / 2) * (ph + gap + lab) + lab;
         for (let gx = 0; gx < GX; gx++) {
           const u = gx / GX * XL - V * t, tp = ti ? thT(u) : 0;
