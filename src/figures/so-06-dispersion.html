@@ -1,0 +1,52 @@
+<!-- title: Dispersion am Prisma
+     lib: so -->
+<figure class="fig">
+<canvas aria-label="Weißes Licht fällt auf ein Prisma und wird beim Ein- und Austritt gebrochen. Weil der Brechungsindex von der Wellenlänge abhängt, fächert es sich auf, Blau wird stärker abgelenkt als Rot. Daneben der Brechungsindex über der Wellenlänge." class="c-so6" id="cv-so6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so6-g">Glas</label></div><select id="so6-g"><option value="bk7">Kronglas BK7</option><option selected value="sf10">Flintglas SF10</option></select></div>
+<div class="ctrl"><div class="lab"><label for="so6-a">Einfallswinkel</label><output id="so6-a-o"></output></div><input id="so6-a" max="80" min="30" step="0.5" type="range" value="62"/></div>
+</div>
+<figcaption><b>Abb.</b> Dispersion: Der Brechungsindex hängt von der Wellenlänge ab und nimmt mit wachsender Wellenlänge ab. Rotes Licht wird deshalb schwächer gebrochen als blaues, das Prisma fächert weißes Licht in seine Farben auf. Flintglas hat eine deutlich stärkere Dispersion als Kronglas. Strahlengang mit den echten Winkeln berechnet (60°-Prisma).</figcaption>
+</figure>
+<script>
+/* ---------- Dispersion ---------- */
+(() => {
+  const c = $('#cv-so6'), ig = $('#so6-g'), ia = $('#so6-a'), WL = [400, 450, 500, 550, 600, 650, 700];
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), nf_ = GLASS[ig.value], th = +ia.value * Math.PI / 180, narrow = w < 560; $('#so6-a-o').textContent = `${nf(+ia.value, 1)}°`;
+      const sw = narrow ? w : w * 0.62, sh = narrow ? h * 0.58 : h;
+      const s = Math.min(sw * 0.36, sh * 0.62), cx = sw * 0.36, base = sh * 0.72;
+      const A = [cx, base - s * Math.sqrt(3) / 2], B = [cx - s / 2, base], Cc = [cx + s / 2, base];
+      ctx.fillStyle = rgba(tok('--elec'), 0.15); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.lineTo(...Cc); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // linke Fläche A→B, Normale nach außen
+      const e1 = [B[0] - A[0], B[1] - A[1]], L1 = Math.hypot(...e1), n1o = [-e1[1] / L1, e1[0] / L1]; // nach links-oben außen
+      const hitP = [A[0] + e1[0] * 0.5, A[1] + e1[1] * 0.5];
+      const ang = Math.atan2(-n1o[1], -n1o[0]) - th, din = [Math.cos(ang), Math.sin(ang)]; // Einfallsrichtung: Winkel th zur Innennormalen
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hitP[0] - din[0] * sw, hitP[1] - din[1] * sw); ctx.lineTo(...hitP); ctx.stroke();
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hitP[0] + n1o[0] * 40, hitP[1] + n1o[1] * 40); ctx.lineTo(hitP[0] - n1o[0] * 40, hitP[1] - n1o[1] * 40); ctx.stroke(); ctx.setLineDash([]);
+      const e2 = [Cc[0] - A[0], Cc[1] - A[1]], L2 = Math.hypot(...e2), n2o = [e2[1] / L2, -e2[0] / L2]; // rechte Fläche, Normale nach rechts außen
+      const out = [];
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sw, sh); ctx.clip();
+      for (const l of WL) { const n = nf_(l), d1 = refract(din, n1o, 1, n); if (!d1) continue;
+        // Schnitt mit rechter Fläche
+        const den = d1[0] * n2o[0] + d1[1] * n2o[1], t = ((A[0] - hitP[0]) * n2o[0] + (A[1] - hitP[1]) * n2o[1]) / den, q = [hitP[0] + d1[0] * t, hitP[1] + d1[1] * t];
+        const d2 = refract(d1, [-n2o[0], -n2o[1]], n, 1);
+        ctx.strokeStyle = wlcol(l, 0.85); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(...hitP); ctx.lineTo(...q); ctx.stroke();
+        if (d2) { ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(...q); ctx.lineTo(q[0] + d2[0] * sw, q[1] + d2[1] * sw); ctx.stroke(); out.push([l, Math.atan2(d2[1], d2[0]) - ang]); } }
+      ctx.restore();
+      const dev = l => { const o = out.find(x => x[0] === l); return o ? o[1] * 180 / Math.PI : NaN; };
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(out.length === WL.length ? `Ablenkung: violett ${nf(dev(400), 1)}°, rot ${nf(dev(700), 1)}°` : out.length ? 'kurze Wellenlängen werden an der Austrittsfläche totalreflektiert' : 'Totalreflexion an der Austrittsfläche', 10, 18);
+      // n(λ)
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, ys = [GLASS.bk7(700) - 0.01, GLASS.sf10(400) + 0.01];
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 400, x1: 700, y0: ys[0], y1: ys[1], xt: [400, 500, 600, 700], yt: [1.5, 1.6, 1.7, 1.8], yf: v => nf(v, 1), xl: 'Wellenlänge (nm)', yl: 'Brechungsindex n', l: 46, t: 26 });
+      clipBox(ctx, f);
+      for (let l = 400; l < 700; l += 5) { ctx.fillStyle = wlcol(l, 0.15); ctx.fillRect(f.X(l), f.by, f.X(l + 5) - f.X(l) + 0.5, f.bh); }
+      for (const [k, lab] of [['bk7', 'BK7'], ['sf10', 'SF10']]) { ctx.strokeStyle = k === ig.value ? tok('--fg') : rgba(tok('--muted'), 0.6); ctx.lineWidth = k === ig.value ? 2.4 : 1.4; ctx.beginPath(); for (let l = 400; l <= 700; l += 2) { const p = [f.X(l), f.Y(GLASS[k](l))]; l > 400 ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.fillStyle = ctx.strokeStyle; ctx.font = `11px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText(lab, f.X(690), f.Y(GLASS[k](690)) - 6); }
+      ctx.restore();
+    }
+  });
+  ig.addEventListener('change', () => m.draw()); ia.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>

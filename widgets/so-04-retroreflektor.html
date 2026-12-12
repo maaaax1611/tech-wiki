@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retroreflektor (Tripelspiegel)</title>
+<!-- Erzeugt von build.py aus src/figures/so-04-retroreflektor.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/so.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Zwei senkrecht zueinander stehende Spiegel. Ein Lichtstrahl wird an beiden reflektiert und läuft unabhängig vom Einfallswinkel genau parallel zurück." class="c-so4" id="cv-so4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so4-a">Einfallsrichtung</label><output id="so4-a-o"></output></div><input id="so4-a" max="40" min="-40" step="0.5" type="range" value="12"/></div>
+<div class="ctrl"><div class="lab"><label for="so4-y">Versatz des Strahls</label><output id="so4-y-o"></output></div><input id="so4-y" max="0.8" min="-0.8" step="0.01" type="range" value="0.3"/></div>
+</div>
+<figcaption><b>Abb. 4</b> Schnitt durch einen Retroreflektor: zwei Spiegel unter 90°. Jede Reflexion kehrt eine Richtungskomponente um, zusammen also beide; der Strahl läuft genau entgegengesetzt zurück, egal unter welchem Winkel er einfällt. Ein räumlicher Tripelspiegel aus drei senkrechten Spiegeln macht das in allen drei Richtungen. Anwendungen: Katzenaugen, Laserentfernungsmessung zum Mond, Messspiegel im Interferometer.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/so.js"></script>
+<script>
+/* ---------- Retroreflektor ---------- */
+(() => {
+  const c = $('#cv-so4'), ia = $('#so4-a'), iy = $('#so4-y');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), a = +ia.value * Math.PI / 180, off = +iy.value; $('#so4-a-o').textContent = `${nf(+ia.value, 1)}°`; $('#so4-y-o').textContent = nf(off, 2);
+      const vx = w * 0.72, vy = h * 0.5, S = Math.min(h * 0.42, w * 0.3); // Ecke, Spiegel unter ±45°
+      const M = [[vx, vy, [-Math.SQRT1_2, -Math.SQRT1_2]], [vx, vy, [-Math.SQRT1_2, Math.SQRT1_2]]]; // Spiegelgeraden durch die Ecke, Richtungen
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 4; for (const [x, y, d] of M) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + d[0] * S * 1.4, y + d[1] * S * 1.4); ctx.stroke(); }
+      ctx.strokeStyle = rgba(tok('--muted'), 0.6); ctx.lineWidth = 1; for (const [x, y, d] of M) { const ux = Math.SQRT1_2, uy = d[1] > 0 ? Math.SQRT1_2 : -Math.SQRT1_2; for (let k = 0.08; k < 1.4; k += 0.08) { const px = x + d[0] * S * k, py = y + d[1] * S * k; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + ux * 7, py + uy * 7); ctx.stroke(); } }
+      let p = [12, vy + off * S - Math.tan(a) * (vx - 12)], d = [Math.cos(a), Math.sin(a)], pts = [p];
+      for (let k = 0; k < 4; k++) { let best = Infinity, nrm = null;
+        for (const [x, y, md] of M) { const nx = -md[1], ny = md[0], den = d[0] * nx + d[1] * ny; if (Math.abs(den) < 1e-9) continue; const t = ((x - p[0]) * nx + (y - p[1]) * ny) / den; if (t < 1e-3) continue; const q = [p[0] + d[0] * t, p[1] + d[1] * t], s = (q[0] - x) * md[0] + (q[1] - y) * md[1]; if (s < 0 || s > S * 1.4) continue; if (t < best) { best = t; nrm = [nx, ny]; } }
+        if (!nrm) break; p = [p[0] + d[0] * best, p[1] + d[1] * best]; pts.push(p); d = reflect(d, nrm); }
+      pts.push([p[0] + d[0] * w * 1.5, p[1] + d[1] * w * 1.5]);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip(); ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2.4; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke(); ctx.restore();
+      arrow(ctx, pts[0][0], pts[0][1], pts[0][0] + Math.cos(a) * 60, pts[0][1] + Math.sin(a) * 60, tok('--hole'), 2.4, 9);
+      const back = Math.atan2(d[1], d[0]) * 180 / Math.PI;
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(`hin: ${nf(+ia.value, 1)}°   zurück: ${nf(back > 0 ? back - 180 : back + 180, 1)}° (+180°)`, 10, 18);
+    }
+  });
+  [ia, iy].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+</body>
+</html>

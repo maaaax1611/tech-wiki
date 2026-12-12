@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regenbogen im Wassertropfen</title>
+<!-- Erzeugt von build.py aus src/figures/so-07-regenbogen.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/so.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Links ein Wassertropfen, in den Sonnenlicht fällt. Der Strahl wird beim Eintritt gebrochen, innen ein- oder zweimal reflektiert und beim Austritt erneut gebrochen, aufgefächert nach Farben. Rechts der Winkel zwischen austretendem Licht und Sonnenrichtung über der Einfallshöhe: Er hat ein Extremum, dort häuft sich das Licht." class="c-so7" id="cv-so7" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so7-b">Einfallshöhe b / Tropfenradius</label><output id="so7-b-o"></output></div><input id="so7-b" max="0.99" min="0" step="0.005" type="range" value="0.86"/></div>
+<div class="ctrl"><div class="lab"><label for="so7-k">Bogen</label></div><select id="so7-k"><option value="1">Hauptbogen (1 Reflexion)</option><option value="2">Nebenbogen (2 Reflexionen)</option></select></div>
+</div>
+<figcaption><b>Abb. 7</b> Sonnenlicht wird beim Eintritt in einen Tropfen gebrochen, innen reflektiert und beim Austritt wieder gebrochen. Wegen der Dispersion geschieht das für jede Farbe etwas anders. Der Winkel zum Sonnenlicht hängt von der Einfallshöhe ab und hat ein Extremum (rechts): Dort treten viele Strahlen fast gleich aus, das Licht häuft sich. Für den Hauptbogen (eine Reflexion) liegt es bei etwa 42°, für den Nebenbogen (zwei Reflexionen) bei etwa 51°, mit umgekehrter Farbfolge.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/so.js"></script>
+<script>
+/* ---------- Regenbogen ---------- */
+(() => {
+  const c = $('#cv-so7'), ib = $('#so7-b'), ik = $('#so7-k'), WL = [[410, 'violett'], [470, ''], [530, ''], [580, ''], [650, 'rot']];
+  // Winkel zwischen Austrittsstrahl und Rückrichtung zur Sonne (Regenbogenwinkel) für k Reflexionen
+  const bow = (b, n, k) => { const i = Math.asin(b), r = Math.asin(b / n), D = 2 * (i - r) + k * (Math.PI - 2 * r); return k === 1 ? Math.PI - D : D - Math.PI; };
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), b = +ib.value, k = +ik.value, narrow = w < 560; $('#so7-b-o').textContent = nf(b, 3);
+      const sw = narrow ? w : w * 0.5, sh = narrow ? h * 0.52 : h, R = Math.min(sw, sh) * 0.3, O = [sw * 0.55, sh * 0.5];
+      ctx.fillStyle = rgba(tok('--elec'), 0.15); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(...O, R, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      const y0 = O[1] - b * R, x0 = O[0] - Math.sqrt(Math.max(0, R * R - (y0 - O[1]) ** 2));
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(4, y0); ctx.lineTo(x0, y0); ctx.stroke(); ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('Sonnenlicht', 6, y0 - 6);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sw, sh); ctx.clip();
+      for (const [l] of WL) { const n = GLASS.wasser(l); let p = [x0, y0], d = refract([1, 0], [(p[0] - O[0]) / R, (p[1] - O[1]) / R], 1, n); const pts = [p];
+        for (let j = 0; j <= k; j++) { const t = hitCircle(p, d, O, R, 1e-6); p = [p[0] + d[0] * t, p[1] + d[1] * t]; pts.push(p); const nrm = [(p[0] - O[0]) / R, (p[1] - O[1]) / R];
+          if (j < k) d = reflect(d, nrm); else { d = refract(d, [-nrm[0], -nrm[1]], n, 1); } }
+        ctx.strokeStyle = wlcol(l, 0.75); ctx.lineWidth = 1.5; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke();
+        if (d) { ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(p[0] + d[0] * sw, p[1] + d[1] * sw); ctx.stroke(); } }
+      ctx.restore();
+      // Winkel über Einfallshöhe
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, y1 = k === 1 ? 45 : 70, y0_ = k === 1 ? 0 : 45;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0, x1: 1, y0: y0_, y1, xt: [0, 0.25, 0.5, 0.75, 1], xf: v => nf(v, 2), yt: k === 1 ? [0, 10, 20, 30, 40] : [45, 50, 55, 60, 65, 70], xl: 'Einfallshöhe b / R', yl: 'Winkel zur Sonnenrichtung (°)', l: 50, t: 26 });
+      clipBox(ctx, f);
+      for (const [l] of WL) { ctx.strokeStyle = wlcol(l, 0.9); ctx.lineWidth = 1.8; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const bb = i / 300 * 0.999, v = bow(bb, GLASS.wasser(l), k) * 180 / Math.PI, p = [f.X(bb), f.Y(v)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.strokeStyle = tok('--fg'); ctx.setLineDash([4, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(b), f.by); ctx.lineTo(f.X(b), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      const ex = l => { let best = k === 1 ? -1 : 9; for (let i = 0; i <= 2000; i++) { const v = bow(i / 2000 * 0.9999, GLASS.wasser(l), k); best = k === 1 ? Math.max(best, v) : Math.min(best, v); } return best * 180 / Math.PI; };
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(`Bogen: rot ${nf(ex(650), 1)}°, violett ${nf(ex(410), 1)}°`, f.bx, py + 14);
+    }
+  });
+  ib.addEventListener('input', () => m.draw()); ik.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

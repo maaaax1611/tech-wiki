@@ -1,0 +1,7 @@
+/* Zusatzstile der Seite physik/strahlenoptik (nur, was page.css nicht schon enthält). */
+.c-so1 { aspect-ratio: 2.2 / 1; } .c-so2 { aspect-ratio: 2 / 1; } .c-so3 { aspect-ratio: 2 / 1; } .c-so4 { aspect-ratio: 2.2 / 1; }
+.c-so5 { aspect-ratio: 2.1 / 1; } .c-so6 { aspect-ratio: 2.1 / 1; } .c-so7 { aspect-ratio: 2 / 1; }
+@media (max-width: 560px) {
+  .c-so1 { aspect-ratio: 1 / 1; } .c-so2 { aspect-ratio: 0.9 / 1; } .c-so3 { aspect-ratio: 0.9 / 1; } .c-so4 { aspect-ratio: 0.9 / 1; }
+  .c-so5 { aspect-ratio: 0.9 / 1; } .c-so6 { aspect-ratio: 0.8 / 1; } .c-so7 { aspect-ratio: 0.7 / 1; }
+}

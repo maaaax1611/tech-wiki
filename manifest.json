@@ -790,6 +790,105 @@
    "group": "bildgebung"
   },
   {
+   "id": "strahlenoptik",
+   "category": "physik",
+   "group": "optik",
+   "path": "physik/strahlenoptik.html",
+   "title": "Strahlenoptik",
+   "desc": "Lichtstrahlen, Reflexion und Brechung (Snellius), Totalreflexion und Lichtleiter, Dispersion, Regenbogen.",
+   "tags": [
+    "Optik",
+    "Photonik",
+    "Strahlenoptik",
+    "geometrische Optik",
+    "Snellius",
+    "Totalreflexion",
+    "Lichtleiter",
+    "Dispersion",
+    "LIDAR"
+   ],
+   "sections": [
+    {
+     "id": "ausbreitung",
+     "n": "1",
+     "t": "Ausbreitung des Lichts",
+     "a": false
+    },
+    {
+     "id": "brechung",
+     "n": "2",
+     "t": "Reflexion und Brechung",
+     "a": false
+    },
+    {
+     "id": "totalreflexion",
+     "n": "3",
+     "t": "Totalreflexion",
+     "a": false
+    },
+    {
+     "id": "dispersion",
+     "n": "4",
+     "t": "Dispersion",
+     "a": false
+    },
+    {
+     "id": "formeln",
+     "n": "5",
+     "t": "Formeln",
+     "a": false
+    }
+   ]
+  },
+  {
+   "id": "linsen",
+   "category": "physik",
+   "group": "optik",
+   "path": "physik/linsen-abbildung.html",
+   "title": "Linsen und Abbildung",
+   "desc": "Linsen und Spiegel, Abbildungsgleichung, Linsensysteme, Abbildungsfehler.",
+   "tags": [
+    "Optik",
+    "Linse",
+    "Abbildung",
+    "Brennweite",
+    "Aberration"
+   ],
+   "status": "geplant"
+  },
+  {
+   "id": "instrumente",
+   "category": "physik",
+   "group": "optik",
+   "path": "physik/optische-instrumente.html",
+   "title": "Optische Instrumente",
+   "desc": "Kamera, Bildsensor, Zoom, Projektoren, Lupe, Fernrohr, Mikroskop.",
+   "tags": [
+    "Optik",
+    "Kamera",
+    "Blendenzahl",
+    "Fernrohr",
+    "Mikroskop",
+    "Lupe"
+   ],
+   "status": "geplant"
+  },
+  {
+   "id": "matrixoptik",
+   "category": "physik",
+   "group": "optik",
+   "path": "physik/matrixoptik.html",
+   "title": "Matrixoptik",
+   "desc": "Strahlvektor, ABCD-Transfermatrizen, Verkettung optischer Elemente.",
+   "tags": [
+    "Optik",
+    "Matrixoptik",
+    "ABCD",
+    "Transfermatrix"
+   ],
+   "status": "geplant"
+  },
+  {
    "id": "wellen",
    "category": "physik",
    "group": "optik",
@@ -2531,6 +2630,55 @@
    "title": "Projektion, Sinogramm, Rekonstruktion",
    "interactive": true,
    "height": 580
+  },
+  {
+   "slug": "so-01-schatten",
+   "page": "strahlenoptik",
+   "title": "Schatten zweier Lichtquellen",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "so-02-brechung",
+   "page": "strahlenoptik",
+   "title": "Reflexion, Brechung und Totalreflexion",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "so-03-fisch",
+   "page": "strahlenoptik",
+   "title": "Wo ist der Fisch?",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "so-04-retroreflektor",
+   "page": "strahlenoptik",
+   "title": "Retroreflektor (Tripelspiegel)",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "so-05-lichtleiter",
+   "page": "strahlenoptik",
+   "title": "Lichtleiter und Akzeptanzwinkel",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "so-06-dispersion",
+   "page": "strahlenoptik",
+   "title": "Dispersion am Prisma",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "so-07-regenbogen",
+   "page": "strahlenoptik",
+   "title": "Regenbogen im Wassertropfen",
+   "interactive": true,
+   "height": 640
   },
   {
    "slug": "wo-01-harmonische-welle",
