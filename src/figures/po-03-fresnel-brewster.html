@@ -1,0 +1,54 @@
+<!-- title: Reflexion, Fresnel-Gleichungen und Brewster-Winkel
+     lib: po -->
+<figure class="fig">
+<canvas aria-label="Links ein Lichtstrahl, der an einer Grenzfläche reflektiert und gebrochen wird, mit Polarisationsanteilen senkrecht (Punkte) und parallel (Pfeile) zur Einfallsebene. Rechts der Reflexionsgrad beider Anteile über dem Einfallswinkel mit markiertem Brewster-Winkel." class="c-po3" id="cv-po3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po3-t">Einfallswinkel θ_E</label><output id="po3-t-o"></output></div><input id="po3-t" max="89" min="0" step="0.5" type="range" value="40"/></div>
+<div class="ctrl"><div class="lab"><label for="po3-n">Brechungsindex n₂</label><output id="po3-n-o"></output></div><input id="po3-n" max="2.5" min="1.1" step="0.01" type="range" value="1.5"/></div>
+</div>
+<figcaption><b>Abb.</b> Fresnel-Gleichungen für den Übergang von Luft in ein Medium mit n₂. Der Reflexionsgrad hängt von der Polarisation ab: \(R_\perp\) (senkrecht zur Einfallsebene) wächst stetig, \(R_\parallel\) (in der Einfallsebene) fällt beim <b>Brewster-Winkel</b> \(\tan\theta_B = n_2/n_1\) auf null. Dort ist das reflektierte Licht vollständig senkrecht polarisiert. Im Bild links sind die Anteile senkrecht (Punkte) und parallel (Pfeile) nach ihrer Amplitude skaliert.</figcaption>
+</figure>
+<script>
+/* ---------- Fresnel und Brewster ---------- */
+(() => {
+  const c = $('#cv-po3'), it = $('#po3-t'), inn = $('#po3-n');
+  const fres = (ti, n) => { if (ti < 1e-4) { const r = (n - 1) / (n + 1); return [r * r, r * r, 0]; } const tt = Math.asin(Math.sin(ti) / n);
+    const rs = Math.sin(ti - tt) / Math.sin(ti + tt), rp = Math.tan(ti - tt) / Math.tan(ti + tt); return [rs * rs, rp * rp, tt]; };
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), th = +it.value * Math.PI / 180, n = +inn.value, narrow = w < 560;
+      $('#po3-t-o').textContent = `${nf(+it.value, 1)}°`; $('#po3-n-o').textContent = nf(n, 2);
+      const [Rs, Rp, tt] = fres(th, n), tB = Math.atan(n);
+      // Skizze
+      const sw = narrow ? w : w * 0.44, sh = narrow ? h * 0.48 : h, ox = sw / 2, oy = sh * 0.52, L = Math.min(sw * 0.45, sh * 0.45);
+      ctx.fillStyle = rgba(tok('--elec'), 0.12); ctx.fillRect(8, oy, sw - 16, sh - oy - 8);
+      ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(8, oy); ctx.lineTo(sw - 8, oy); ctx.stroke();
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(ox, oy - L); ctx.lineTo(ox, oy + L * 0.8); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('Luft, n₁ = 1', 12, oy - 8); ctx.fillText(`n₂ = ${nf(n, 2)}`, 12, oy + 18);
+      const ray = (x0, y0, x1, y1, as, ap, lab) => { ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
+        for (const q of [0.3, 0.6]) { const px = x0 + dx * q, py = y0 + dy * q;
+          ctx.fillStyle = tok('--accent'); if (as > 0.02) { ctx.beginPath(); ctx.arc(px + ux * 10, py + uy * 10, 2 + 3.5 * as, 0, 2 * Math.PI); ctx.fill(); }
+          const s = 14 * ap; if (s > 1) { ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px - uy * s, py + ux * s); ctx.lineTo(px + uy * s, py - ux * s); ctx.stroke(); } } };
+      const sx = Math.sin(th), cx_ = Math.cos(th);
+      ray(ox - sx * L, oy - cx_ * L, ox, oy, 1, 1);
+      ray(ox, oy, ox + sx * L, oy - cx_ * L, Math.sqrt(Rs), Math.sqrt(Rp));
+      ray(ox, oy, ox + Math.sin(tt) * L * 0.8, oy + Math.cos(tt) * L * 0.8, Math.sqrt(1 - Rs), Math.sqrt(1 - Rp));
+      ctx.fillStyle = tok('--accent'); ctx.textAlign = 'left'; ctx.fillText('● senkrecht', 12, 16); ctx.fillStyle = tok('--bin2'); ctx.fillText('| parallel', 90, 16);
+      // Diagramm
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0, x1: 90, y0: 0, y1: 1, xt: [0, 15, 30, 45, 60, 75, 90], yt: [0, 0.25, 0.5, 0.75, 1], yf: v => `${nf(100 * v, 0)} %`, xl: 'Einfallswinkel θ_E (°)', yl: 'Reflexionsgrad', l: 50, t: 26 });
+      clipBox(ctx, f);
+      const cur = (k, col, wd) => { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const d = 89.99 * i / 300, r = fres(d * Math.PI / 180, n), v = k === 2 ? (r[0] + r[1]) / 2 : r[k], p = [f.X(d), f.Y(v)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); };
+      cur(0, tok('--accent'), 2.2); cur(1, tok('--bin2'), 2.2); ctx.setLineDash([5, 4]); cur(2, tok('--muted'), 1.5); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(+it.value), f.by); ctx.lineTo(f.X(+it.value), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(f.X(tB * 180 / Math.PI), f.Y(0), 4, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--accent'); ctx.fillText(`R⊥ = ${nf(100 * Rs, 1)} %`, f.bx, py + 14);
+      ctx.fillStyle = tok('--bin2'); ctx.fillText(`R∥ = ${nf(100 * Rp, 1)} %`, f.bx + 120, py + 14);
+      ctx.fillStyle = tok('--fg'); ctx.textAlign = 'right'; ctx.fillText(`θ_B = ${nf(tB * 180 / Math.PI, 1)}°`, f.bx + f.bw, py + 14);
+    }
+  });
+  [it, inn].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>

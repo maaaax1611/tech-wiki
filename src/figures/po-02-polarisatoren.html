@@ -1,0 +1,45 @@
+<!-- title: Polarisatoren hintereinander
+     lib: po -->
+<figure class="fig">
+<canvas aria-label="Unpolarisiertes Licht durchläuft zwei, wahlweise drei Polarisationsfilter mit einstellbarer Durchlassrichtung. Zwischen den Filtern sind die Polarisationsrichtung und die verbleibende Intensität eingezeichnet." class="c-po2" id="cv-po2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="po2-a">Polarisator 1</label><output id="po2-a-o"></output></div><input id="po2-a" max="180" min="0" step="1" type="range" value="0"/></div>
+<div class="ctrl"><div class="lab"><label for="po2-b">Polarisator 2</label><output id="po2-b-o"></output></div><input id="po2-b" max="180" min="0" step="1" type="range" value="90"/></div>
+<div class="ctrl"><div class="lab"><label for="po2-m">mittlerer Filter</label><output id="po2-m-o"></output></div><input id="po2-m" max="180" min="0" step="1" type="range" value="45"/></div>
+<label class="chk"><input id="po2-c" type="checkbox"/> mittleren Filter einsetzen</label>
+</div>
+<figcaption><b>Abb.</b> Ein Polarisator lässt nur die Feldkomponente entlang seiner Durchlassrichtung (Linie) durch. Ein Drahtgitter tut das, weil die Komponente parallel zu den Drähten (feine Striche) dort Ströme antreibt und reflektiert oder absorbiert wird. Aus unpolarisiertem Licht bleibt die Hälfte der Intensität, danach gilt das Gesetz von Malus \(I = I_0\cos^2\theta\). Zwei gekreuzte Filter sperren alles; setzt man einen dritten schräg dazwischen, kommt wieder Licht durch.</figcaption>
+</figure>
+<script>
+/* ---------- Polarisatoren ---------- */
+(() => {
+  const c = $('#cv-po2'), ia = $('#po2-a'), ib = $('#po2-b'), im = $('#po2-m'), ic = $('#po2-c');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), mid = ic.checked, A = +ia.value, B = +ib.value, M = +im.value, narrow = w < 560;
+      im.disabled = !mid; $('#po2-a-o').textContent = `${A}°`; $('#po2-b-o').textContent = `${B}°`; $('#po2-m-o').textContent = mid ? `${M}°` : '–';
+      const filters = mid ? [A, M, B] : [A, B], els = [];
+      let I = 1, prev = null; const states = [{ I: 1, ang: null }];
+      for (const f of filters) { I = prev === null ? I / 2 : I * Math.cos((f - prev) * Math.PI / 180) ** 2; prev = f; states.push({ I, ang: f }); }
+      // Layout: Quelle, dann je Filter + Zustand danach
+      const n = filters.length, cols = 2 * n + 1, cw = w / cols, cy = narrow ? h * 0.42 : h * 0.48, R = Math.min(cw * 0.42, h * 0.3);
+      ctx.strokeStyle = rgba(tok('--hole'), 0.25); for (let i = 0; i < cols - 1; i++) { const I_ = states[Math.floor((i + 1) / 2)].I; ctx.lineWidth = 2 + 14 * I_; ctx.beginPath(); ctx.moveTo((i + 0.5) * cw, cy); ctx.lineTo((i + 1.5) * cw, cy); ctx.stroke(); }
+      const stateIcon = (x, s) => { const r = R * 0.7 * Math.sqrt(s.I);
+        if (s.ang === null) { for (let k = 0; k < 4; k++) { const a = k * Math.PI / 4; arrow(ctx, x, cy, x + r * Math.cos(a), cy - r * Math.sin(a), tok('--hole'), 2, 7); arrow(ctx, x, cy, x - r * Math.cos(a), cy + r * Math.sin(a), tok('--hole'), 2, 7); } }
+        else if (s.I > 0.002) { const a = s.ang * Math.PI / 180; arrow(ctx, x, cy, x + r * Math.cos(a), cy - r * Math.sin(a), tok('--hole'), 2.4, 8); arrow(ctx, x, cy, x - r * Math.cos(a), cy + r * Math.sin(a), tok('--hole'), 2.4, 8); }
+        else { ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('dunkel', x, cy + 4); }
+        ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(`${nf(100 * s.I, 0)} %`, x, cy + R + 22); };
+      stateIcon(0.5 * cw, states[0]); ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('unpolarisiert', 0.5 * cw, cy - R - 10);
+      filters.forEach((f, i) => { const x = (2 * i + 1.5) * cw, a = f * Math.PI / 180;
+        ctx.fillStyle = rgba(tok('--muted'), 0.15); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, cy, R, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+        ctx.save(); ctx.beginPath(); ctx.arc(x, cy, R - 1, 0, 2 * Math.PI); ctx.clip(); ctx.strokeStyle = rgba(tok('--muted'), 0.7); ctx.lineWidth = 0.8; // Drähte senkrecht zur Durchlassrichtung
+        for (let k = -R; k <= R; k += 5) { const px = x + k * Math.cos(a), py = cy - k * Math.sin(a); ctx.beginPath(); ctx.moveTo(px - R * Math.sin(a), py - R * Math.cos(a)); ctx.lineTo(px + R * Math.sin(a), py + R * Math.cos(a)); ctx.stroke(); }
+        ctx.restore();
+        ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - R * Math.cos(a), cy + R * Math.sin(a)); ctx.lineTo(x + R * Math.cos(a), cy - R * Math.sin(a)); ctx.stroke();
+        ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText(mid && i === 1 ? 'Mitte' : `P${mid && i === 2 ? 2 : i + 1}`, x, cy - R - 10);
+        stateIcon((2 * i + 2.5) * cw, states[i + 1]); });
+    }
+  });
+  [ia, ib, im].forEach(i => i.addEventListener('input', () => m.draw())); ic.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>

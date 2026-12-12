@@ -1,0 +1,7 @@
+/* Zusatzstile der Seite physik/polarisation (nur, was page.css nicht schon enthält). */
+.c-po1 { aspect-ratio: 2.2 / 1; } .c-po2 { aspect-ratio: 2.6 / 1; } .c-po3 { aspect-ratio: 2.2 / 1; }
+.c-po4 { aspect-ratio: 2.3 / 1; } .c-po5 { aspect-ratio: 2.2 / 1; } .c-po6 { aspect-ratio: 2.2 / 1; }
+@media (max-width: 560px) {
+  .c-po1 { aspect-ratio: 0.8 / 1; } .c-po2 { aspect-ratio: 0.9 / 1; } .c-po3 { aspect-ratio: 0.75 / 1; }
+  .c-po4 { aspect-ratio: 1.1 / 1; } .c-po5 { aspect-ratio: 0.8 / 1; } .c-po6 { aspect-ratio: 0.75 / 1; }
+}

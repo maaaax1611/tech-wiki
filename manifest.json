@@ -992,7 +992,32 @@
     "LCD",
     "Wellenplatte"
    ],
-   "status": "geplant"
+   "sections": [
+    {
+     "id": "zustaende",
+     "n": "1",
+     "t": "Polarisationszustände",
+     "a": false
+    },
+    {
+     "id": "erzeugung",
+     "n": "2",
+     "t": "Erzeugung",
+     "a": false
+    },
+    {
+     "id": "lcd",
+     "n": "3",
+     "t": "LCD",
+     "a": false
+    },
+    {
+     "id": "wellenplatte",
+     "n": "4",
+     "t": "λ/4-Platte",
+     "a": false
+    }
+   ]
   },
   {
    "id": "mrt",
@@ -2204,6 +2229,48 @@
    "title": "Spektrum und Energie-Bins und Schwächungskoeffizienten",
    "interactive": true,
    "height": 1440
+  },
+  {
+   "slug": "po-01-zustaende",
+   "page": "polarisation",
+   "title": "Polarisationszustände",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "po-02-polarisatoren",
+   "page": "polarisation",
+   "title": "Polarisatoren hintereinander",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "po-06-streuung",
+   "page": "polarisation",
+   "title": "Polarisation durch Streuung",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "po-03-fresnel-brewster",
+   "page": "polarisation",
+   "title": "Reflexion, Fresnel-Gleichungen und Brewster-Winkel",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "po-04-lcd",
+   "page": "polarisation",
+   "title": "Flüssigkristallzelle (Twisted Nematic)",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "po-05-wellenplatte",
+   "page": "polarisation",
+   "title": "Verzögerungsplatte (λ/4 und λ/2)",
+   "interactive": true,
+   "height": 640
   },
   {
    "slug": "rk-00-ablauf",
