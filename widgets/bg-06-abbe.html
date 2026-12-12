@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abbesche Abbildungstheorie</title>
+<!-- Erzeugt von build.py aus src/figures/bg-06-abbe.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/bg.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Links ein beleuchtetes Gitter, von dem Beugungsordnungen unter verschiedenen Winkeln ausgehen; ein Objektiv nimmt nur die Ordnungen innerhalb seines Öffnungskegels auf. Rechts das Gitter und das daraus entstehende Bild: Je mehr Ordnungen das Objektiv erfasst, desto schärfer das Bild." class="c-bg6" id="cv-bg6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg6-g">Gitterperiode g</label><output id="bg6-g-o"></output></div><input id="bg6-g" max="4" min="0.3" step="0.01" type="range" value="1.5"/></div>
+<div class="ctrl"><div class="lab"><label for="bg6-n">Numerische Apertur NA</label><output id="bg6-n-o"></output></div><input id="bg6-n" max="1.4" min="0.1" step="0.01" type="range" value="0.65"/></div>
+<div class="ctrl"><div class="lab"><label for="bg6-l">Wellenlänge λ</label><output id="bg6-l-o"></output></div><input id="bg6-l" max="700" min="400" step="5" type="range" value="550"/></div>
+</div>
+<figcaption><b>Abb. 7</b> Abbe: Ein Objekt mit feinen Strukturen beugt das Licht in Ordnungen m unter $\sin\theta_m = m\lambda/g$. Das Objektiv erfasst nur Ordnungen innerhalb seines Öffnungskegels ($n\sin\sigma = NA$), aus ihnen setzt sich das Bild zusammen. Nur mit der 0. Ordnung bleibt eine gleichmäßige Helligkeit, die Struktur ist nicht aufgelöst. Erst wenn zusätzlich die ±1. Ordnung durchkommt, entsteht ein Gitterbild, also für $g \ge \lambda/NA$. Höhere Ordnungen schärfen die Kanten. Für NA &gt; 1 ist Immersionsöl (n = 1,52) angenommen.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/bg.js"></script>
+<script>
+/* ---------- Abbe ---------- */
+(() => {
+  const c = $('#cv-bg6'), ig = $('#bg6-g'), ina = $('#bg6-n'), il = $('#bg6-l');
+  const cm = mm => mm === 0 ? 0.5 : Math.sin(Math.PI * mm / 2) / (Math.PI * mm); // Rechteckgitter, Tastverhältnis 1/2
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), g = +ig.value, NA = +ina.value, lam = +il.value / 1000, n = NA > 1 ? 1.52 : 1, narrow = w < 560;
+      $('#bg6-g-o').textContent = `${nf(g, 2)} µm`; $('#bg6-n-o').textContent = nf(NA, 2); $('#bg6-l-o').textContent = `${il.value} nm`;
+      const sig = Math.asin(Math.min(1, NA / n)), orders = [];
+      for (let mm = -12; mm <= 12; mm++) { const s = mm * lam / g; if (Math.abs(s) < n) orders.push({ m: mm, th: Math.asin(s / n), ok: Math.abs(s) <= NA + 1e-9 }); }
+      const M = Math.max(...orders.filter(o => o.ok).map(o => Math.abs(o.m)));
+      // Skizze: Gitter unten, Ordnungen nach oben
+      const sw = narrow ? w : w * 0.46, sh = narrow ? h * 0.48 : h, gx = sw / 2, gy = sh - 30, L = sh - 70;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sw, sh); ctx.clip();
+      ctx.fillStyle = rgba(tok('--muted'), 0.12); ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - Math.tan(sig) * L, gy - L); ctx.lineTo(gx + Math.tan(sig) * L, gy - L); ctx.closePath(); ctx.fill();
+      for (const o of orders) { const len = L / Math.max(0.25, Math.cos(o.th)) * 1.05; ctx.strokeStyle = o.ok ? tok('--accent') : rgba(tok('--muted'), 0.6); ctx.lineWidth = o.ok ? 2 : 1; ctx.setLineDash(o.ok ? [] : [4, 4]);
+        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.sin(o.th) * len, gy - Math.cos(o.th) * len); ctx.stroke(); ctx.setLineDash([]);
+        if (Math.abs(o.m) <= 3) { ctx.fillStyle = o.ok ? tok('--accent') : tok('--muted'); ctx.font = `11px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(String(o.m), gx + Math.sin(o.th) * (len * 0.55) + 9 * Math.sign(o.m || 1) * (o.m ? 1 : 0), gy - Math.cos(o.th) * len * 0.55); } }
+      const lw = Math.tan(sig) * L * 2 + 20; ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(gx, gy - L, Math.min(lw / 2, sw / 2 - 8), 9, 0, 0, 2 * Math.PI); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Objektiv', gx, gy - L - 16);
+      ctx.fillStyle = tok('--fg'); for (let i = -6; i <= 6; i++) ctx.fillRect(gx + i * 8 - 2, gy + 4, 4, 6);
+      ctx.fillStyle = tok('--muted'); ctx.fillText('Gitter, Beleuchtung von unten', gx, gy + 24);
+      ctx.restore();
+      // Bild
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, X = 3 * g;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0, x1: X, y0: -0.05, y1: 1.35, xt: [0, g, 2 * g, 3 * g], xf: v => nf(v, 1), yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Ort im Objekt (µm)', yl: 'Intensität', l: 46, t: 26 });
+      clipBox(ctx, f);
+      ctx.strokeStyle = tok('--muted'); ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2; ctx.beginPath();
+      for (let i = 0; i <= 600; i++) { const x = X * i / 600, v = ((x / g) % 1) < 0.5 ? 1 : 0, p = [f.X(x), f.Y(v)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 600; i++) { const x = X * i / 600; let a = 0; for (let mm = -M; mm <= M; mm++) a += cm(mm) * Math.cos(2 * Math.PI * mm * (x / g - 0.25)); const p = [f.X(x), f.Y(a * a)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.restore();
+      const ok = M >= 1;
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = ok ? tok('--accent') : tok('--hole'); ctx.fillText(ok ? `aufgelöst, Ordnungen bis ±${M}` : 'nicht aufgelöst, nur 0. Ordnung', f.bx, py + 15);
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`λ/NA = ${nf(lam / NA, 2)} µm`, f.bx + f.bw, py + 15);
+    }
+  });
+  [ig, ina, il].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!-- title: Rayleigh-Kriterium
+     lib: bg -->
+<figure class="fig">
+<canvas aria-label="Zwei benachbarte Bildpunkte als Airy-Scheibchen, links als Bild, rechts als Schnitt. Je nach Abstand sind sie getrennt, gerade noch nach Rayleigh auflösbar oder verschmelzen zu einem Fleck." class="c-bg5" id="cv-bg5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg5-s">Abstand der Bildpunkte</label><output id="bg5-s-o"></output></div><input id="bg5-s" max="2.2" min="0.3" step="0.01" type="range" value="1"/></div>
+</div>
+<figcaption><b>Abb.</b> Zwei Punkte werden als zwei Airy-Scheibchen abgebildet; ihre Intensitäten addieren sich, weil die Punkte unabhängig (inkohärent) leuchten. Nach <b>Rayleigh</b> gelten sie als getrennt, solange das Maximum des einen nicht näher am anderen liegt als dessen erstes Minimum, also bei einem Abstand von mindestens $r_{Airy}$. Dann sinkt die Intensität zwischen den Maxima auf etwa 74 %.</figcaption>
+</figure>
+<script>
+/* ---------- Rayleigh-Kriterium ---------- */
+(() => {
+  const c = $('#cv-bg5'), is = $('#bg5-s'), V1 = 3.8317, XM = 2.6, G = 150; // Abstände in r_Airy
+  const LUT = new Float32Array(3001); for (let i = 0; i <= 3000; i++) LUT[i] = airy(i / 3000 * 30);
+  const air = r => { const q = Math.abs(r * V1) / 30 * 3000; return q >= 3000 ? 0 : LUT[Math.round(q)]; };
+  const off = document.createElement('canvas'); off.width = G; off.height = Math.round(G * 0.6); const octx = off.getContext('2d'), img = octx.createImageData(G, off.height);
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), d = +is.value, narrow = w < 560; $('#bg5-s-o').textContent = `${nf(d, 2)} r_Airy`;
+      const I = (x, y) => air(Math.hypot(x + d / 2, y)) + air(Math.hypot(x - d / 2, y));
+      const s0 = rgb(tok('--surface')), s1 = rgb(tok('--accent')), GH = off.height;
+      for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < G; gx++) { const x = (gx + 0.5) / G * 2 * XM - XM, y = ((gy + 0.5) / GH - 0.5) * 2 * XM * 0.6; heat(img, 4 * (gy * G + gx), Math.min(1, Math.pow(I(x, y) / 1.2, 0.6)), s0, s1); }
+      octx.putImageData(img, 0, 0);
+      const iw = narrow ? w - 12 : w * 0.45, ih = iw * 0.6, ix = 6, iy = 26;
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(off, ix, iy, iw, ih); ctx.strokeStyle = tok('--rule'); ctx.strokeRect(ix + 0.5, iy + 0.5, iw - 1, ih - 1);
+      const px = narrow ? 0 : ix + iw + 14, py = narrow ? iy + ih + 8 : 0;
+      let mx = 0; for (let i = 0; i <= 200; i++) mx = Math.max(mx, I(-XM + 2 * XM * i / 200, 0));
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: -XM, x1: XM, y0: 0, y1: Math.max(1.15, mx * 1.08), xt: [-2, -1, 0, 1, 2], yt: [0, 0.5, 1, 1.5, 2].filter(v => v <= Math.max(1.15, mx * 1.08)), yf: v => nf(v, 1), xl: 'Ort (in r_Airy)', yl: 'Intensität', l: 46, t: 24 });
+      clipBox(ctx, f);
+      for (const [sg, col] of [[-1, tok('--elec')], [1, tok('--hole')]]) { ctx.strokeStyle = rgba(col, 0.7); ctx.lineWidth = 1.3; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const x = -XM + 2 * XM * i / 300, p = [f.X(x), f.Y(air(x - sg * d / 2))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.4; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const x = -XM + 2 * XM * i / 300, p = [f.X(x), f.Y(I(x, 0))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.restore();
+      const peak = Math.max(...[...Array(101)].map((_, i) => I(d / 2 * i / 100, 0))), dip = I(0, 0) / peak;
+      const [txt, col] = d > 1.04 ? ['aufgelöst', tok('--accent')] : d >= 0.96 ? ['Rayleigh-Grenze', tok('--bin2')] : ['nicht aufgelöst', tok('--hole')];
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = col; ctx.fillText(txt, f.bx, py + 14);
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(dip < 0.995 ? `Einbruch auf ${nf(100 * dip, 0)} %` : 'kein Einbruch', f.bx + f.bw, py + 14);
+    }
+  });
+  is.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>

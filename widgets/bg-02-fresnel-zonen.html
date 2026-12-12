@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresnel-Zonen und Zonenplatte</title>
+<!-- Erzeugt von build.py aus src/figures/bg-02-fresnel-zonen.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/bg.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Links eine Kreisblende mit Fresnel-Zonen, abwechselnd positiv und negativ eingefärbt. Rechts das Zeigerdiagramm: Die Beiträge der Zonen addieren sich zu einer Spirale, der Pfeil ist die Amplitude im Beobachtungspunkt." class="c-bg2" id="cv-bg2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg2-a">Offene Fläche (in Zonen)</label><output id="bg2-a-o"></output></div><input id="bg2-a" max="12" min="0" step="0.05" type="range" value="1"/></div>
+<label class="chk"><input id="bg2-z" type="checkbox"/> Zonenplatte (gerade Zonen abgedeckt)</label>
+</div>
+<figcaption><b>Abb. 2</b> Fresnel-Zonen für einen Punkt P auf der Achse hinter einer Kreisblende. Die Zonengrenzen liegen dort, wo der Weg nach P um je λ/2 länger wird; alle Zonen haben dieselbe Fläche, benachbarte Zonen liefern Beiträge mit entgegengesetztem Vorzeichen. Im Zeigerdiagramm läuft die Summe deshalb im Kreis: Eine offene Zone gibt die vierfache Intensität der freien Welle, zwei Zonen fast null. Die <b>Zonenplatte</b> deckt jede zweite Zone ab, die übrigen addieren sich und bündeln das Licht in P wie eine Linse.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/bg.js"></script>
+<script>
+/* ---------- Fresnel-Zonen ---------- */
+(() => {
+  const c = $('#cv-bg2'), ia = $('#bg2-a'), iz = $('#bg2-z'), EPS = 0.03;
+  const open = (u, zp) => !zp || Math.floor(u) % 2 === 0;
+  function path(a, zp) { // Zeiger ∫ e^{(iπ−ε)u} du über offene Bereiche
+    const pts = [[0, 0]]; let re = 0, im = 0; const du = 0.01;
+    for (let u = 0; u < a; u += du) { if (open(u + du / 2, zp)) { const amp = Math.exp(-EPS * u) * du, p = Math.PI * (u + du / 2); re += amp * Math.cos(p); im += amp * Math.sin(p); } pts.push([re, im]); }
+    return pts;
+  }
+  const freeA = 1 / Math.hypot(EPS, Math.PI);
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), a = +ia.value, zp = iz.checked, narrow = w < 560;
+      $('#bg2-a-o').textContent = nf(a, 2);
+      // Blende mit Zonen
+      const pw = narrow ? w : w * 0.42, ph = narrow ? h * 0.48 : h, cx = pw / 2, cy = ph / 2 + 6, R = Math.min(pw, ph) * 0.42, NZ = 12;
+      const rr = u => R * Math.sqrt(u / NZ);
+      ctx.fillStyle = rgba(tok('--muted'), 0.35); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill();
+      for (let z = NZ - 1; z >= 0; z--) {
+        const u1 = Math.min(z + 1, a); if (u1 <= z) continue;
+        ctx.beginPath(); ctx.arc(cx, cy, rr(u1), 0, 2 * Math.PI); if (z > 0) ctx.arc(cx, cy, rr(z), 0, 2 * Math.PI, true);
+        ctx.fillStyle = open(z + 0.5, zp) ? rgba(tok(z % 2 ? '--hole' : '--elec'), 0.75) : tok('--fg'); ctx.fill('evenodd');
+      }
+      ctx.strokeStyle = rgba(tok('--fg'), 0.3); ctx.lineWidth = 0.8;
+      for (let z = 1; z <= NZ; z++) { ctx.beginPath(); ctx.arc(cx, cy, rr(z), 0, 2 * Math.PI); ctx.stroke(); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center';
+      ctx.fillText('Blende von P aus gesehen', cx, 14);
+      // Zeigerdiagramm
+      const pts = path(a, zp), full = path(12, zp);
+      let x0 = 0, x1 = 0.3, y0 = 0, y1 = 0.3; for (const [x, y] of full) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      const qx = narrow ? 0 : w * 0.45, qy = narrow ? h * 0.5 : 0, qw = narrow ? w : w - qx, qh = narrow ? h * 0.5 : h;
+      const sc = 0.85 * Math.min(qw / (x1 - x0), (qh - 40) / (y1 - y0)), ox = qx + qw / 2 - (x0 + x1) / 2 * sc, oy = qy + (qh + 24) / 2 + (y0 + y1) / 2 * sc;
+      const P = ([x, y]) => [ox + x * sc, oy - y * sc];
+      ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(qx + 10, oy); ctx.lineTo(qx + qw - 10, oy); ctx.moveTo(ox, qy + 22); ctx.lineTo(ox, qy + qh - 8); ctx.stroke();
+      ctx.strokeStyle = rgba(tok('--muted'), 0.5); ctx.setLineDash([3, 3]); ctx.beginPath(); full.forEach((p, i) => { const q = P(p); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath(); pts.forEach((p, i) => { const q = P(p); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke();
+      const e = P(pts[pts.length - 1]), A = Math.hypot(...pts[pts.length - 1]);
+      if (A * sc > 6) { const ang = Math.atan2(e[1] - oy, e[0] - ox); ctx.strokeStyle = tok('--hole'); ctx.fillStyle = tok('--hole'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(e[0], e[1]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(e[0] - 10 * Math.cos(ang - 0.4), e[1] - 10 * Math.sin(ang - 0.4)); ctx.lineTo(e[0] - 10 * Math.cos(ang + 0.4), e[1] - 10 * Math.sin(ang + 0.4)); ctx.fill(); }
+      ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'left';
+      ctx.fillText(`Intensität in P: ${nf((A / freeA) ** 2, (A / freeA) ** 2 < 10 ? 2 : 0)} × freie Welle`, qx + 12, qy + 16);
+    }
+  });
+  ia.addEventListener('input', () => m.draw()); iz.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

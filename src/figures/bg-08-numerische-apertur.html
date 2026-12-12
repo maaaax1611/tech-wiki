@@ -1,0 +1,50 @@
+<!-- title: Numerische Apertur, Auflösung und Schärfentiefe
+     lib: bg -->
+<figure class="fig">
+<canvas aria-label="Links ein Objektiv mit Öffnungskegel über dem Objekt, rechts Auflösung und Schärfentiefe über der numerischen Apertur in doppelt logarithmischer Darstellung, mit den Werten typischer Objektive." class="c-bg8" id="cv-bg8" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg8-s">halber Öffnungswinkel σ</label><output id="bg8-s-o"></output></div><input id="bg8-s" max="72" min="3" step="0.5" type="range" value="25"/></div>
+<div class="ctrl"><div class="lab"><label for="bg8-m">Medium</label></div><select id="bg8-m"><option value="1">Luft (n = 1)</option><option value="1.33">Wasser (n = 1,33)</option><option value="1.518">Immersionsöl (n = 1,52)</option></select></div>
+</div>
+<figcaption><b>Abb.</b> Die numerische Apertur $NA = n\sin\sigma$ legt Auflösung und Schärfentiefe fest (λ = 550 nm). Größere NA löst feiner auf, $\Delta x_{min} = \lambda/NA$ (Abbe, senkrechte Beleuchtung; nach Rayleigh $0{,}61\,\lambda/NA$), verkleinert aber die Schärfentiefe $\Delta z_{min} = \lambda/(2n\sin^2\sigma)$ noch schneller. Punkte: Objektive 2,5×/0,07 bis 50×/0,85 aus der Vorlesung. Mit Immersion sind NA &gt; 1 möglich.</figcaption>
+</figure>
+<script>
+/* ---------- NA, Auflösung, Schärfentiefe ---------- */
+(() => {
+  const c = $('#cv-bg8'), is = $('#bg8-s'), im = $('#bg8-m'), LAM = 0.55;
+  const OBJ = [['2,5×', 0.07], ['5×', 0.12], ['10×', 0.25], ['20×', 0.4], ['40×', 0.65], ['50×', 0.85]];
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), sg = +is.value * Math.PI / 180, n = +im.value, NA = n * Math.sin(sg), narrow = w < 560;
+      $('#bg8-s-o').textContent = `${nf(+is.value, 1)}°`;
+      const dx = LAM / NA, dz = LAM / (2 * n * Math.sin(sg) ** 2);
+      // Skizze
+      const sw = narrow ? w : w * 0.38, sh = narrow ? h * 0.42 : h, ox = sw / 2, oy = sh - 26, L = Math.min(sh - 70, sw * 0.8);
+      ctx.fillStyle = n > 1.4 ? rgba(tok('--bin2'), 0.18) : n > 1.2 ? rgba(tok('--elec'), 0.12) : 'transparent'; ctx.fillRect(10, oy - L, sw - 20, L);
+      const r = Math.min(sw / 2 - 12, Math.tan(sg) * L);
+      ctx.fillStyle = rgba(tok('--accent'), 0.18); ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox - r, oy - L); ctx.lineTo(ox + r, oy - L); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ox - r, oy - L); ctx.lineTo(ox, oy); ctx.lineTo(ox + r, oy - L); ctx.stroke();
+      ctx.strokeStyle = tok('--muted'); ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - L); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(ox, oy, 34, -Math.PI / 2, -Math.PI / 2 + sg); ctx.stroke();
+      ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('σ', ox + 10 + 30 * Math.sin(sg / 2), oy - 38 * Math.cos(sg / 2));
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(ox - Math.max(r, 30) - 8, oy - L - 12, 2 * Math.max(r, 30) + 16, 10);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Frontlinse', ox, oy - L - 18);
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(16, oy, sw - 32, 3); ctx.fillStyle = tok('--muted'); ctx.fillText('Objekt / Deckglas', ox, oy + 18);
+      // Diagramm
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0.05, x1: 1.5, xlog: true, y0: -1, y1: 2.3, xt: [0.05, 0.1, 0.2, 0.5, 1], xf: v => nf(v, v < 0.1 ? 2 : 1), yt: [-1, 0, 1, 2], yf: v => ['0,1', '1', '10', '100'][v + 1], xl: 'numerische Apertur NA (log)', yl: 'µm (log)', l: 46, t: 46 });
+      const Ly = v => f.Y(Math.log10(v)); clipBox(ctx, f);
+      const cur = (fn, col) => { ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath(); for (let i = 0; i <= 200; i++) { const a = 0.05 * Math.pow(30, i / 200), p = [f.X(a), Ly(fn(a))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); };
+      cur(a => LAM / a, tok('--accent')); cur(a => n * LAM / (2 * a * a), tok('--bin2'));
+      for (const [lab, a] of OBJ) { ctx.fillStyle = tok('--accent'); ctx.beginPath(); ctx.arc(f.X(a), Ly(LAM / a), 3, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = tok('--bin2'); ctx.beginPath(); ctx.arc(f.X(a), Ly(LAM / (2 * a * a)), 3, 0, 2 * Math.PI); ctx.fill(); }
+      ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(f.X(NA), f.by); ctx.lineTo(f.X(NA), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left';
+      ctx.fillStyle = tok('--hole'); ctx.fillText(`NA = ${nf(NA, 2)}`, f.bx, py + 14);
+      ctx.fillStyle = tok('--accent'); ctx.fillText(`Δx = ${nf(dx, 2)} µm`, f.bx, py + 32);
+      ctx.fillStyle = tok('--bin2'); ctx.textAlign = 'right'; ctx.fillText(`Δz = ${nf(dz, dz < 10 ? 2 : 1)} µm`, f.bx + f.bw, py + 32);
+    }
+  });
+  is.addEventListener('input', () => m.draw()); im.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>

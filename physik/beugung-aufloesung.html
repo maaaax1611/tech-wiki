@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beugung und Auflösung</title>
+<!-- Erzeugt von build.py aus src/pages/physik/beugung-aufloesung.md. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/bg.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" aria-label="Inhalt">
+    <div class="eyebrow">Inhalt</div>
+    <ol>
+      <li><a href="#ueberblick"><span class="n">0</span><span>Überblick</span></a></li>
+      <li class="lv">Beugung</li>
+      <li><a href="#huygens"><span class="n">1</span><span>Huygens-Fresnel-Prinzip</span></a></li>
+      <li><a href="#blende"><span class="n">2</span><span>Beugung an Blenden</span></a></li>
+      <li><a href="#zonen"><span class="n">3</span><span>Fresnel-Zonen</span></a></li>
+      <li><a href="#fresnel-fraunhofer"><span class="n">4</span><span>Nah- und Fernfeld</span></a></li>
+      <li><a href="#wellenfront"><span class="n">5</span><span>Wellenfrontfehler</span></a></li>
+      <li class="lv">Auflösung</li>
+      <li><a href="#aufloesung"><span class="n">6</span><span>Auflösungsgrenze</span></a></li>
+      <li><a href="#mikroskop"><span class="n">7</span><span>Das Mikroskop</span></a></li>
+    </ol>
+  </nav>
+  <main>
+    <header id="ueberblick">
+      <p class="backlink"><a href="../index.html">← Wiki</a> · <a href="../index.html#physik">Physik</a></p>
+      <div class="topbar"><div class="eyebrow">Physik · Optik</div>
+        <div class="theme" role="group" aria-label="Darstellung"><button type="button" data-t="light">Hell</button><button type="button" data-t="dark">Dunkel</button><button type="button" data-t="system">System</button></div></div>
+      <h1>Beugung und Auflösung</h1>
+      <p class="lede">Trifft Licht auf eine Blende oder Kante, läuft es nicht einfach geradeaus weiter, sondern auch in den Schattenraum hinein: <strong>Beugung</strong>. Sie folgt direkt aus der Interferenz vieler Teilwellen (siehe <a href="wellen-interferenz.html">Wellen und Interferenz</a>) und setzt jeder optischen Abbildung eine Grenze. Diese Seite geht vom Huygens-Prinzip über Beugungsmuster bis zur Auflösung des Mikroskops.</p>
+    </header>
+    <details class="toc-mobile"><summary><span class="lab">Inhalt</span><span class="cur"></span></summary><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#huygens"><span class="n">1</span><span>Huygens-Fresnel-Prinzip</span></a></li><li><a href="#blende"><span class="n">2</span><span>Beugung an Blenden</span></a></li><li><a href="#zonen"><span class="n">3</span><span>Fresnel-Zonen</span></a></li><li><a href="#fresnel-fraunhofer"><span class="n">4</span><span>Nah- und Fernfeld</span></a></li><li><a href="#wellenfront"><span class="n">5</span><span>Wellenfrontfehler</span></a></li><li><a href="#aufloesung"><span class="n">6</span><span>Auflösungsgrenze</span></a></li><li><a href="#mikroskop"><span class="n">7</span><span>Das Mikroskop</span></a></li></ol></details>
+<section id="huygens">
+<div class="step"><b>1</b><span class="eyebrow">Beugung</span></div>
+<h2>Huygens-Fresnel-Prinzip</h2>
+<div class="merke">
+<div class="eyebrow">Huygens-Fresnel</div>
+<p>Jeder ungestörte Punkt einer Wellenfront ist Quelle einer Elementarwelle mit derselben Frequenz. Das Feld an einem späteren Ort ist die Überlagerung aller Elementarwellen, mit ihren Amplituden und Phasen.</p>
+</div>
+<p>Damit lassen sich Ausbreitung, Brechung, Reflexion und Beugung mit einem einzigen Bild erklären.</p>
+<figure class="fig">
+<canvas aria-label="Eine ebene Welle trifft von links auf eine Wand mit Spalt. Hinter dem Spalt ist das Feld als Summe vieler Elementarwellen berechnet: Bei schmalem Spalt entsteht eine fast kreisförmige Welle, bei breitem Spalt ein gerader Strahl mit Beugung an den Rändern." class="c-bg1" id="cv-bg1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg1-b">Spaltbreite</label><output id="bg1-b-o"></output></div><input id="bg1-b" max="8" min="0.4" step="0.1" type="range" value="3"/></div>
+<label class="chk"><input checked="" id="bg1-w" type="checkbox"/> Elementarwellen zeigen</label>
+<button class="btn" id="bg1-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 1</b> Huygens-Fresnel-Prinzip: Jeder Punkt im Spalt ist Quelle einer Elementarwelle (Kreise). Das Feld dahinter ist ihre Überlagerung, hier tatsächlich so berechnet. Ist der Spalt schmal gegen λ, interferieren alle Elementarwellen überall konstruktiv und es entsteht fast eine Kugelwelle. Ist er breit, verstärken sie sich nur in einem engen Winkelbereich, daneben entstehen Beugungsstreifen.</figcaption>
+</figure>
+<h3>Brechung und Reflexion</h3>
+<p>Trifft eine ebene Welle schräg auf eine Grenzfläche, starten die Elementarwellen nacheinander. Im zweiten Medium sind sie langsamer und haben die kürzere Wellenlänge <span class="arithmatex">\(\lambda = \lambda_0/n\)</span>. Ihre Einhüllende, die neue Wellenfront, ist deshalb abgeknickt. Legt man m Wellenfronten auf dieselbe Strecke <span class="arithmatex">\(\overline{AB}\)</span> der Grenzfläche, gilt <span class="arithmatex">\(m\lambda_1 = \overline{AB}\sin\alpha_1\)</span> und <span class="arithmatex">\(m\lambda_2 = \overline{AB}\sin\alpha_2\)</span>, also das <strong>Snelliussche Brechungsgesetz</strong>:</p>
+<div class="eq">\[
+\frac{\sin\alpha_1}{\sin\alpha_2} = \frac{\lambda_1}{\lambda_2} = \frac{n_2}{n_1}
+\]</div>
+<p>Bei der Reflexion laufen die Elementarwellen im selben Medium zurück, gleiche Wellenlänge bedeutet Einfallswinkel gleich Ausfallswinkel.</p>
+</section>
+<section id="blende">
+<div class="step"><b>2</b><span class="eyebrow">Beugung</span></div>
+<h2>Beugung an Blenden</h2>
+<p>Wie stark eine Blende beugt, hängt vom Verhältnis Öffnung zu Wellenlänge ab:</p>
+<ul class="tight">
+<li><strong>Öffnung ≲ λ:</strong> Der Gangunterschied zwischen den Rändern ist kleiner als λ, alle Elementarwellen interferieren überall konstruktiv. Das Licht breitet sich in einen großen Winkelbereich aus, fast wie eine Kugelwelle.</li>
+<li><strong>Öffnung ≫ λ:</strong> Konstruktive Interferenz nur in einem engen Winkelbereich geradeaus, daneben teils destruktiv. Es entsteht ein <strong>Beugungsmuster</strong> aus hellen und dunklen Bereichen.</li>
+</ul>
+<p>Die Form des Musters hängt von der Geometrie der Blende ab: Eine runde Blende gibt Ringe, eine quadratische ein Kreuzmuster.</p>
+</section>
+<section id="zonen">
+<div class="step"><b>3</b><span class="eyebrow">Beugung</span></div>
+<h2>Fresnel-Zonen</h2>
+<p>Wie trägt die Blendenfläche zum Feld in einem Punkt P im Abstand R hinter ihr bei? Man teilt sie in Ringe, an deren Grenzen der Weg nach P jeweils um λ/2 länger wird: Bereiche mit <span class="arithmatex">\(r &lt; R + \lambda/4\)</span> addieren sich zum Feld, zwischen <span class="arithmatex">\(R + \lambda/4\)</span> und <span class="arithmatex">\(R + 3\lambda/4\)</span> ziehen sie ab, dann wieder dazu, und so fort. Nach außen werden die Zonen schmaler und heben sich paarweise auf, das Feld in P bestimmen vor allem die inneren Zonen.</p>
+<p>Eine <strong>Fresnel-Zonenplatte</strong> lässt nur Zonen mit gleichem Vorzeichen durch und blockiert die anderen. Die Beiträge addieren sich, die Platte fokussiert wie eine Linse. Ihre Brennweite gilt nur für eine Wellenlänge (starke chromatische Aberration). Man nutzt sie zum Beispiel für Röntgenstrahlung, weil es dafür keine Materialien mit passendem Brechungsindex gibt.</p>
+<figure class="fig">
+<canvas aria-label="Links eine Kreisblende mit Fresnel-Zonen, abwechselnd positiv und negativ eingefärbt. Rechts das Zeigerdiagramm: Die Beiträge der Zonen addieren sich zu einer Spirale, der Pfeil ist die Amplitude im Beobachtungspunkt." class="c-bg2" id="cv-bg2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg2-a">Offene Fläche (in Zonen)</label><output id="bg2-a-o"></output></div><input id="bg2-a" max="12" min="0" step="0.05" type="range" value="1"/></div>
+<label class="chk"><input id="bg2-z" type="checkbox"/> Zonenplatte (gerade Zonen abgedeckt)</label>
+</div>
+<figcaption><b>Abb. 2</b> Fresnel-Zonen für einen Punkt P auf der Achse hinter einer Kreisblende. Die Zonengrenzen liegen dort, wo der Weg nach P um je λ/2 länger wird; alle Zonen haben dieselbe Fläche, benachbarte Zonen liefern Beiträge mit entgegengesetztem Vorzeichen. Im Zeigerdiagramm läuft die Summe deshalb im Kreis: Eine offene Zone gibt die vierfache Intensität der freien Welle, zwei Zonen fast null. Die <b>Zonenplatte</b> deckt jede zweite Zone ab, die übrigen addieren sich und bündeln das Licht in P wie eine Linse.</figcaption>
+</figure>
+</section>
+<section id="fresnel-fraunhofer">
+<div class="step"><b>4</b><span class="eyebrow">Beugung</span></div>
+<h2>Fresnel- und Fraunhofer-Beugung</h2>
+<p>Zwei Grenzfälle, die sich aus Näherungen des Beugungsintegrals ergeben:</p>
+<ul class="tight">
+<li><strong>Fresnel-Beugung (Nahfeld):</strong> Schirm nah an der Blende oder Blende sehr klein. Die Krümmung der Wellenfronten ist nicht vernachlässigbar. Das Bild der Öffnung ist noch erkennbar, überlagert von Streifen.</li>
+<li><strong>Fraunhofer-Beugung (Fernfeld):</strong> Quelle und Schirm weit weg. Das Muster ähnelt der Öffnung nicht mehr und wird mit wachsendem Abstand nur noch größer, ohne seine Form zu ändern.</li>
+</ul>
+<p>Faustregel für Fraunhofer-Beugung, mit b dem Durchmesser der Öffnung und R dem kleineren der beiden Abstände Quelle–Blende und Blende–Schirm:</p>
+<div class="eq">\[
+R &gt; \frac{b^2}{\lambda}
+\]</div>
+<figure class="fig">
+<canvas aria-label="Intensitätsverlauf hinter einem Spalt in wählbarem Abstand. Nah am Spalt ähnelt das Bild dem Spalt mit Streifen an den Rändern (Fresnel-Beugung), weit weg entsteht ein breites Muster mit Hauptmaximum und Nebenmaxima (Fraunhofer-Beugung)." class="c-bg3" id="cv-bg3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg3-z">Abstand z (in b²/λ)</label><output id="bg3-z-o"></output></div><input id="bg3-z" max="1" min="-2.3" step="0.01" type="range" value="-1.3"/></div>
+</div>
+<figcaption><b>Abb. 3</b> Beugung an einem Spalt der Breite b, beleuchtet mit einer ebenen Welle, berechnet mit Fresnel-Integralen. Grau: geometrischer Schatten. Bei kleinem Abstand ist der Spalt noch zu erkennen, überlagert von Streifen (<b>Fresnel-Beugung</b>, Nahfeld). Ab etwa $z &gt; b^2/\lambda$ ändert das Muster seine Form nicht mehr, es wird nur noch breiter (<b>Fraunhofer-Beugung</b>, Fernfeld). Die Achse skaliert mit, damit das Muster sichtbar bleibt.</figcaption>
+</figure>
+<h3>Airy-Scheibchen</h3>
+<p>Bei Fraunhofer-Beugung an einer runden Blende beschreibt eine Besselfunktion das Muster. Das zentrale Maximum heißt <strong>Airy-Scheibchen</strong>, sein Radius bis zum ersten Minimum ist:</p>
+<div class="eq">\[
+r_{Airy} = 1{,}22\,\frac{R\lambda}{D}
+\]</div>
+<dl class="sym">
+<dt>R</dt><dd>Abstand Blende–Beobachtungsebene</dd>
+<dt>D</dt><dd>Durchmesser der Öffnung</dd>
+</dl>
+<figure class="fig">
+<canvas aria-label="Links das zweidimensionale Fraunhofer-Beugungsbild einer runden oder quadratischen Blende, rechts der Intensitätsverlauf durch die Mitte mit markiertem Radius des Airy-Scheibchens." class="c-bg4" id="cv-bg4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg4-d">Blendendurchmesser D</label><output id="bg4-d-o"></output></div><input id="bg4-d" max="2" min="0.2" step="0.01" type="range" value="0.6"/></div>
+<div class="ctrl"><div class="lab"><label for="bg4-l">Wellenlänge λ</label><output id="bg4-l-o"></output></div><input id="bg4-l" max="700" min="400" step="5" type="range" value="550"/></div>
+<div class="ctrl"><div class="lab"><label for="bg4-s">Blendenform</label></div><select id="bg4-s"><option value="r">rund</option><option value="q">quadratisch</option></select></div>
+</div>
+<figcaption><b>Abb. 4</b> Fraunhofer-Beugung an einer Blende im Abstand R = 1 m. Bei der runden Blende beschreibt eine Besselfunktion das Muster: ein helles zentrales <b>Airy-Scheibchen</b>, umgeben von schwachen Ringen. Sein Radius bis zum ersten Minimum ist $r_{Airy} = 1{,}22\,R\lambda/D$. Kleinere Blende oder größere Wellenlänge vergrößern das Scheibchen. Das Bild ist kontrastverstärkt, damit die Ringe sichtbar sind; die quadratische Blende zeigt ein Kreuzmuster.</figcaption>
+</figure>
+<div class="note">
+<p>Auch das elliptische Strahlprofil einer Laserdiode ist Beugung: Die aktive Zone ist in einer Richtung sehr schmal, also beugt sie dort stärker. Zylinderlinsen kollimieren den Strahl wieder.</p>
+</div>
+</section>
+<section id="wellenfront">
+<div class="step"><b>5</b><span class="eyebrow">Beugung</span></div>
+<h2>Wellenfrontfehler</h2>
+<p>Optische Elemente sollen eine Wellenfront gezielt formen, etwa eine ebene Welle in einen Punkt fokussieren. Formfehler der Oberfläche oder Brechzahlschwankungen (zum Beispiel in der Atmosphäre oder im Auge) verzerren die Wellenfront, und der Fokus wird unscharf.</p>
+<p>Das verbreitetste Messverfahren ist der <strong>Shack-Hartmann-Sensor</strong>. Ein Mikrolinsen-Array teilt die Wellenfront in Teilaperturen, jede Linse setzt die lokale Neigung in eine seitliche Verschiebung ihres Brennflecks um. Daraus berechnet man die Wellenfront. Eingesetzt wird das etwa zur Prüfung von Smartphone-Objektiven: Wellenfrontfehler, Brennweite und Bildfeldwölbung messen und optische Systeme justieren.</p>
+<figure class="fig">
+<canvas aria-label="Links die Seitenansicht: Eine Wellenfront trifft auf ein Mikrolinsen-Array, jede Linse fokussiert ihren Ausschnitt auf die Kamera, der Fleck verschiebt sich mit der lokalen Neigung. Rechts die Draufsicht auf die Kamera mit Sollpositionen und verschobenen Flecken." class="c-bg7" id="cv-bg7" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg7-t">Wellenfrontfehler</label></div><select id="bg7-t"><option value="tilt">Verkippung</option><option selected="" value="def">Defokus</option><option value="ast">Astigmatismus</option><option value="sph">sphärische Aberration</option></select></div>
+<div class="ctrl"><div class="lab"><label for="bg7-a">Stärke</label><output id="bg7-a-o"></output></div><input id="bg7-a" max="1" min="-1" step="0.01" type="range" value="0.5"/></div>
+</div>
+<figcaption><b>Abb. 5</b> Shack-Hartmann-Sensor: Ein Mikrolinsen-Array teilt die Wellenfront in Teilaperturen. Jede Linse fokussiert ihren Ausschnitt auf die Kamera. Ist die Wellenfront dort geneigt, wandert der Fleck seitlich, um Brennweite mal lokale Neigung. Aus allen Verschiebungen (Pfeile) rekonstruiert man die Wellenfront. Kreuze: Sollpositionen bei ebener Welle.</figcaption>
+</figure>
+</section>
+<section id="aufloesung">
+<div class="step"><b>6</b><span class="eyebrow">Auflösung</span></div>
+<h2>Auflösungsgrenze</h2>
+<p>Auch eine perfekte Linse bildet einen Punkt nicht als Punkt ab. Die Linsenfassung wirkt wie eine Blende, im Bild entsteht ein Beugungsscheibchen mit dem Durchmesser <span class="arithmatex">\(d_{Airy} = 2{,}44\,R\lambda/D\)</span>.</p>
+<p><strong>Rayleigh-Kriterium:</strong> Zwei Punkte gelten als getrennt, wenn der Abstand ihrer Hauptmaxima mindestens so groß ist wie der Abstand vom Maximum des einen Musters zu seinem ersten Minimum.</p>
+<figure class="fig">
+<canvas aria-label="Zwei benachbarte Bildpunkte als Airy-Scheibchen, links als Bild, rechts als Schnitt. Je nach Abstand sind sie getrennt, gerade noch nach Rayleigh auflösbar oder verschmelzen zu einem Fleck." class="c-bg5" id="cv-bg5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg5-s">Abstand der Bildpunkte</label><output id="bg5-s-o"></output></div><input id="bg5-s" max="2.2" min="0.3" step="0.01" type="range" value="1"/></div>
+</div>
+<figcaption><b>Abb. 6</b> Zwei Punkte werden als zwei Airy-Scheibchen abgebildet; ihre Intensitäten addieren sich, weil die Punkte unabhängig (inkohärent) leuchten. Nach <b>Rayleigh</b> gelten sie als getrennt, solange das Maximum des einen nicht näher am anderen liegt als dessen erstes Minimum, also bei einem Abstand von mindestens $r_{Airy}$. Dann sinkt die Intensität zwischen den Maxima auf etwa 74 %.</figcaption>
+</figure>
+<p>Übertragen auf das Objekt eines Mikroskops ergibt das den kleinsten auflösbaren Abstand:</p>
+<div class="eq">\[
+\Delta x_{min} = 0{,}61\,\frac{\lambda}{NA}, \qquad NA = n\sin\sigma
+\]</div>
+<h3>Abbesche Theorie</h3>
+<p>Abbe betrachtet das Objekt als Gitter. Es beugt das Licht in Ordnungen, die im Objektiv wie ein Spektrum nebeneinanderliegen, analog zu Frequenzen eines Tons (siehe <a href="../grundlagen/fourier.html">Fourier</a>). Die feinen Details stecken in den äußeren Ordnungen. Das Objektiv setzt das Bild nur aus den Ordnungen zusammen, die es einfängt.</p>
+<div class="merke">
+<div class="eyebrow">Merke</div>
+<p>Um zwei Strukturen zu unterscheiden, muss das Objektiv mindestens die 0. und die 1. Beugungsordnung erfassen. Auflösung verbessert man durch <strong>größere NA</strong> oder <strong>kürzere Wellenlänge</strong>.</p>
+</div>
+<figure class="fig">
+<canvas aria-label="Links ein beleuchtetes Gitter, von dem Beugungsordnungen unter verschiedenen Winkeln ausgehen; ein Objektiv nimmt nur die Ordnungen innerhalb seines Öffnungskegels auf. Rechts das Gitter und das daraus entstehende Bild: Je mehr Ordnungen das Objektiv erfasst, desto schärfer das Bild." class="c-bg6" id="cv-bg6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg6-g">Gitterperiode g</label><output id="bg6-g-o"></output></div><input id="bg6-g" max="4" min="0.3" step="0.01" type="range" value="1.5"/></div>
+<div class="ctrl"><div class="lab"><label for="bg6-n">Numerische Apertur NA</label><output id="bg6-n-o"></output></div><input id="bg6-n" max="1.4" min="0.1" step="0.01" type="range" value="0.65"/></div>
+<div class="ctrl"><div class="lab"><label for="bg6-l">Wellenlänge λ</label><output id="bg6-l-o"></output></div><input id="bg6-l" max="700" min="400" step="5" type="range" value="550"/></div>
+</div>
+<figcaption><b>Abb. 7</b> Abbe: Ein Objekt mit feinen Strukturen beugt das Licht in Ordnungen m unter $\sin\theta_m = m\lambda/g$. Das Objektiv erfasst nur Ordnungen innerhalb seines Öffnungskegels ($n\sin\sigma = NA$), aus ihnen setzt sich das Bild zusammen. Nur mit der 0. Ordnung bleibt eine gleichmäßige Helligkeit, die Struktur ist nicht aufgelöst. Erst wenn zusätzlich die ±1. Ordnung durchkommt, entsteht ein Gitterbild, also für $g \ge \lambda/NA$. Höhere Ordnungen schärfen die Kanten. Für NA &gt; 1 ist Immersionsöl (n = 1,52) angenommen.</figcaption>
+</figure>
+</section>
+<section id="mikroskop">
+<div class="step"><b>7</b><span class="eyebrow">Auflösung</span></div>
+<h2>Das Mikroskop</h2>
+<p>Die <strong>numerische Apertur</strong> beschreibt, wie viel Licht ein Objektiv vom Objekt einfangen kann:</p>
+<div class="eq">\[
+NA = n\sin\sigma
+\]</div>
+<dl class="sym">
+<dt>n</dt><dd>Brechungsindex des Mediums zwischen Deckglas und Frontlinse</dd>
+<dt>σ</dt><dd>halber Öffnungswinkel des Objektivs</dd>
+</dl>
+<p>Bei einem Trockenobjektiv werden steile Strahlen am Übergang Deckglas–Luft weggebrochen oder totalreflektiert. <strong>Immersionsöl</strong> hat fast denselben Brechungsindex wie Deckglas und Frontlinse, die Strahlen gelangen ungebrochen ins Objektiv, und NA &gt; 1 wird möglich.</p>
+<p>Was ein Mikroskop unterscheiden kann, bestimmt neben dem Kontrast nicht die Vergrößerung, sondern die Auflösung, also die NA. Mit wachsender NA steigt die Auflösung, Arbeitsabstand und Schärfentiefe sinken:</p>
+<div class="eq">\[
+\Delta x_{min} = \frac{\lambda}{NA} \ \text{(Abbe)}, \qquad \Delta z_{min} = \frac{\lambda}{2n\sin^2\sigma}
+\]</div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Objektiv</th>
+<th>2,5×/0,07</th>
+<th>5×/0,12</th>
+<th>10×/0,25</th>
+<th>20×/0,40</th>
+<th>40×/0,65</th>
+<th>50×/0,85</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auflösung Δx</td>
+<td>7,9 µm</td>
+<td>4,6 µm</td>
+<td>2,2 µm</td>
+<td>1,4 µm</td>
+<td>850 nm</td>
+<td>650 nm</td>
+</tr>
+<tr>
+<td>Schärfentiefe Δz</td>
+<td>56 µm</td>
+<td>19 µm</td>
+<td>4,4 µm</td>
+<td>1,7 µm</td>
+<td>650 nm</td>
+<td>380 nm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Werte für λ = 550 nm.</p>
+<figure class="fig">
+<canvas aria-label="Links ein Objektiv mit Öffnungskegel über dem Objekt, rechts Auflösung und Schärfentiefe über der numerischen Apertur in doppelt logarithmischer Darstellung, mit den Werten typischer Objektive." class="c-bg8" id="cv-bg8" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="bg8-s">halber Öffnungswinkel σ</label><output id="bg8-s-o"></output></div><input id="bg8-s" max="72" min="3" step="0.5" type="range" value="25"/></div>
+<div class="ctrl"><div class="lab"><label for="bg8-m">Medium</label></div><select id="bg8-m"><option value="1">Luft (n = 1)</option><option value="1.33">Wasser (n = 1,33)</option><option value="1.518">Immersionsöl (n = 1,52)</option></select></div>
+</div>
+<figcaption><b>Abb. 8</b> Die numerische Apertur $NA = n\sin\sigma$ legt Auflösung und Schärfentiefe fest (λ = 550 nm). Größere NA löst feiner auf, $\Delta x_{min} = \lambda/NA$ (Abbe, senkrechte Beleuchtung; nach Rayleigh $0{,}61\,\lambda/NA$), verkleinert aber die Schärfentiefe $\Delta z_{min} = \lambda/(2n\sin^2\sigma)$ noch schneller. Punkte: Objektive 2,5×/0,07 bis 50×/0,85 aus der Vorlesung. Mit Immersion sind NA &gt; 1 möglich.</figcaption>
+</figure>
+<div class="note">
+<p>Objektivbeschriftung am Beispiel „A-Plan 40×/0,65 ∞/0,17“: Baureihe A-Plan (Routineobjektiv mit Bildfeldebnung), 40-fache Vergrößerung, NA 0,65, unendliche Tubuslänge, für 0,17 mm dicke Deckgläser.</p>
+</div>
+</section>
+    <footer>Alle Abbildungen sind didaktische Modelle. Inhalt nach der Vorlesung Photonik (FAU, Lehrstuhl für Photonische Technologien), Kapitel Wellenoptik.</footer>
+  </main>
+</div>
+<script src="../assets/ui.js"></script>
+<script src="../assets/bg.js"></script>
+<script>
+/* ---------- Huygens am Spalt ---------- */
+(() => {
+  const c = $('#cv-bg1'), ib = $('#bg1-b'), iw = $('#bg1-w'), WL = 22, XS = 5;
+  const off = document.createElement('canvas'), octx = off.getContext('2d');
+  let img = null, RE = null, IM = null, key = '', t = 0, GX = 0, GY = 0, HL = 0, srcs = [];
+  function compute(w, h) {
+    GX = Math.min(260, Math.round(w / 2.5)); GY = Math.max(40, Math.round(GX * h / w)); HL = WL * GY / GX;
+    const b = +ib.value, N = Math.max(3, Math.round(b / 0.12)), k = 2 * Math.PI;
+    srcs = []; for (let j = 0; j < N; j++) srcs.push(-b / 2 + b * (j + 0.5) / N);
+    RE = new Float32Array(GX * GY); IM = new Float32Array(GX * GY);
+    let mx = 0;
+    for (let gy = 0; gy < GY; gy++) for (let gx = 0; gx < GX; gx++) {
+      const x = (gx + 0.5) / GX * WL, y = (gy + 0.5) / GY * HL - HL / 2, o = gy * GX + gx;
+      if (x < XS) { RE[o] = Math.cos(k * x); IM[o] = Math.sin(k * x); continue; }
+      let re = 0, im = 0;
+      for (const s of srcs) { const r = Math.hypot(x - XS, y - s) + 1e-3, a = 1 / Math.sqrt(r), p = k * (XS + r); re += a * Math.cos(p); im += a * Math.sin(p); }
+      RE[o] = re; IM[o] = im; if (x > XS + 1.5) mx = Math.max(mx, Math.hypot(re, im));
+    }
+    for (let o = 0; o < GX * GY; o++) if ((o % GX + 0.5) / GX * WL >= XS) { RE[o] /= mx; IM[o] /= mx; }
+    off.width = GX; off.height = GY; img = octx.createImageData(GX, GY);
+  }
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), b = +ib.value; $('#bg1-b-o').textContent = `${nf(b, 1)} λ`;
+      const kk = `${w}x${h}|${b}`; if (kk !== key) { key = kk; compute(w, h); }
+      const s0 = rgb(tok('--surface')), sp = rgb(tok('--elec')), sn = rgb(tok('--hole')), ph = 2 * Math.PI * 0.7 * t, cs = Math.cos(ph), sn_ = Math.sin(ph);
+      for (let o = 0; o < GX * GY; o++) { const v = RE[o] * cs + IM[o] * sn_, q = Math.min(1, Math.abs(v)); heat(img, 4 * o, q, s0, v > 0 ? sp : sn); }
+      octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, w, h);
+      const sx = x => x / WL * w, sy = y => (y + HL / 2) / HL * h;
+      ctx.fillStyle = tok('--fg'); const wx = sx(XS) - 3;
+      ctx.fillRect(wx, 0, 6, sy(-b / 2)); ctx.fillRect(wx, sy(b / 2), 6, h - sy(b / 2));
+      if (iw.checked) {
+        ctx.strokeStyle = rgba(tok('--fg'), 0.55); ctx.lineWidth = 1;
+        const show = srcs.length <= 5 ? srcs : [0, 0.25, 0.5, 0.75, 1].map(q => srcs[Math.round(q * (srcs.length - 1))]);
+        const fr = (0.7 * t) % 1;
+        for (const s of show) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(sx(XS), sy(s), 2.5, 0, 2 * Math.PI); ctx.fill();
+          for (let n = 0; n < 3; n++) { const r = (n + fr) * w / WL; ctx.beginPath(); ctx.arc(sx(XS), sy(s), r, -Math.PI / 2, Math.PI / 2); ctx.stroke(); } }
+      }
+      ctx.strokeStyle = tok('--rule'); ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+    }
+  });
+  ib.addEventListener('input', () => m.draw()); iw.addEventListener('change', () => m.draw()); playBtn($('#bg1-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Fresnel-Zonen ---------- */
+(() => {
+  const c = $('#cv-bg2'), ia = $('#bg2-a'), iz = $('#bg2-z'), EPS = 0.03;
+  const open = (u, zp) => !zp || Math.floor(u) % 2 === 0;
+  function path(a, zp) { // Zeiger ∫ e^{(iπ−ε)u} du über offene Bereiche
+    const pts = [[0, 0]]; let re = 0, im = 0; const du = 0.01;
+    for (let u = 0; u < a; u += du) { if (open(u + du / 2, zp)) { const amp = Math.exp(-EPS * u) * du, p = Math.PI * (u + du / 2); re += amp * Math.cos(p); im += amp * Math.sin(p); } pts.push([re, im]); }
+    return pts;
+  }
+  const freeA = 1 / Math.hypot(EPS, Math.PI);
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), a = +ia.value, zp = iz.checked, narrow = w < 560;
+      $('#bg2-a-o').textContent = nf(a, 2);
+      // Blende mit Zonen
+      const pw = narrow ? w : w * 0.42, ph = narrow ? h * 0.48 : h, cx = pw / 2, cy = ph / 2 + 6, R = Math.min(pw, ph) * 0.42, NZ = 12;
+      const rr = u => R * Math.sqrt(u / NZ);
+      ctx.fillStyle = rgba(tok('--muted'), 0.35); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill();
+      for (let z = NZ - 1; z >= 0; z--) {
+        const u1 = Math.min(z + 1, a); if (u1 <= z) continue;
+        ctx.beginPath(); ctx.arc(cx, cy, rr(u1), 0, 2 * Math.PI); if (z > 0) ctx.arc(cx, cy, rr(z), 0, 2 * Math.PI, true);
+        ctx.fillStyle = open(z + 0.5, zp) ? rgba(tok(z % 2 ? '--hole' : '--elec'), 0.75) : tok('--fg'); ctx.fill('evenodd');
+      }
+      ctx.strokeStyle = rgba(tok('--fg'), 0.3); ctx.lineWidth = 0.8;
+      for (let z = 1; z <= NZ; z++) { ctx.beginPath(); ctx.arc(cx, cy, rr(z), 0, 2 * Math.PI); ctx.stroke(); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center';
+      ctx.fillText('Blende von P aus gesehen', cx, 14);
+      // Zeigerdiagramm
+      const pts = path(a, zp), full = path(12, zp);
+      let x0 = 0, x1 = 0.3, y0 = 0, y1 = 0.3; for (const [x, y] of full) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      const qx = narrow ? 0 : w * 0.45, qy = narrow ? h * 0.5 : 0, qw = narrow ? w : w - qx, qh = narrow ? h * 0.5 : h;
+      const sc = 0.85 * Math.min(qw / (x1 - x0), (qh - 40) / (y1 - y0)), ox = qx + qw / 2 - (x0 + x1) / 2 * sc, oy = qy + (qh + 24) / 2 + (y0 + y1) / 2 * sc;
+      const P = ([x, y]) => [ox + x * sc, oy - y * sc];
+      ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(qx + 10, oy); ctx.lineTo(qx + qw - 10, oy); ctx.moveTo(ox, qy + 22); ctx.lineTo(ox, qy + qh - 8); ctx.stroke();
+      ctx.strokeStyle = rgba(tok('--muted'), 0.5); ctx.setLineDash([3, 3]); ctx.beginPath(); full.forEach((p, i) => { const q = P(p); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath(); pts.forEach((p, i) => { const q = P(p); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke();
+      const e = P(pts[pts.length - 1]), A = Math.hypot(...pts[pts.length - 1]);
+      if (A * sc > 6) { const ang = Math.atan2(e[1] - oy, e[0] - ox); ctx.strokeStyle = tok('--hole'); ctx.fillStyle = tok('--hole'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(e[0], e[1]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(e[0] - 10 * Math.cos(ang - 0.4), e[1] - 10 * Math.sin(ang - 0.4)); ctx.lineTo(e[0] - 10 * Math.cos(ang + 0.4), e[1] - 10 * Math.sin(ang + 0.4)); ctx.fill(); }
+      ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'left';
+      ctx.fillText(`Intensität in P: ${nf((A / freeA) ** 2, (A / freeA) ** 2 < 10 ? 2 : 0)} × freie Welle`, qx + 12, qy + 16);
+    }
+  });
+  ia.addEventListener('input', () => m.draw()); iz.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Nah- und Fernfeld ---------- */
+(() => {
+  const c = $('#cv-bg3'), iz = $('#bg3-z');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), z = Math.pow(10, +iz.value), NF = 1 / z; // z in b²/λ, b = 1
+      $('#bg3-z-o').textContent = nf(z, z < 0.1 ? 3 : z < 1 ? 2 : 1);
+      const X = Math.max(1, 3.2 * z), k = Math.sqrt(2 * NF); // w = √(2/(λz))·(s − x), mit λz = z·b²
+      const I = x => { const [C1, S1] = fresnelCS(k * (-0.5 - x)), [C2, S2] = fresnelCS(k * (0.5 - x)); return ((C2 - C1) ** 2 + (S2 - S1) ** 2) / 2; };
+      const N = Math.round(w), xs = [], ys = []; let mx = 0;
+      for (let i = 0; i <= N; i++) { const x = -X + 2 * X * i / N, v = I(x); xs.push(x); ys.push(v); mx = Math.max(mx, v); }
+      const y1 = Math.max(1.5, mx * 1.12), tk = ticks(-X, X), ty = ticks(0, y1);
+      const f = frame(ctx, 0, 0, w, h, { x0: -X, x1: X, y0: 0, y1, xt: tk.a, yt: ty.a, xf: v => nf(v, tk.d), yf: v => nf(v, ty.d), xl: 'Ort auf dem Schirm (in b)', yl: 'Intensität / I₀', l: 50, t: 30 });
+      clipBox(ctx, f);
+      ctx.fillStyle = rgba(tok('--muted'), 0.18); ctx.fillRect(f.bx, f.by, f.X(-0.5) - f.bx, f.bh); ctx.fillRect(f.X(0.5), f.by, f.bx + f.bw - f.X(0.5), f.bh);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(f.bx, f.Y(1)); ctx.lineTo(f.bx + f.bw, f.Y(1)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath(); xs.forEach((x, i) => { const p = [f.X(x), f.Y(ys[i])]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.stroke();
+      ctx.restore();
+      const reg_ = NF > 3 ? ['Fresnel-Beugung (Nahfeld)', tok('--elec')] : NF < 0.5 ? ['Fraunhofer-Beugung (Fernfeld)', tok('--hole')] : ['Übergangsbereich', tok('--bin2')];
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = reg_[1]; ctx.fillText(reg_[0], f.bx, 18);
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`Fresnel-Zahl b²/(λz) = ${nf(NF, NF < 1 ? 2 : 1)}`, f.bx + f.bw, 18);
+    }
+  });
+  iz.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Airy-Scheibchen ---------- */
+(() => {
+  const c = $('#cv-bg4'), id = $('#bg4-d'), il = $('#bg4-l'), is = $('#bg4-s'), XM = 3, G = 160, LUT = new Float32Array(2001), VMAX = 40;
+  for (let i = 0; i <= 2000; i++) LUT[i] = airy(i / 2000 * VMAX);
+  const air = v => { const q = Math.abs(v) / VMAX * 2000; return q >= 2000 ? 0 : LUT[Math.round(q)]; };
+  const off = document.createElement('canvas'); off.width = G; off.height = G; const octx = off.getContext('2d'), img = octx.createImageData(G, G);
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), D = +id.value, lam = +il.value * 1e-6, sq = is.value === 'q', narrow = w < 560; // mm
+      $('#bg4-d-o').textContent = `${nf(D, 2)} mm`; $('#bg4-l-o').textContent = `${il.value} nm`;
+      const a = Math.PI * D / (lam * 1000); // v = a·r, r in mm, R = 1000 mm
+      const I = (x, y) => sq ? (sinc(a * x) * sinc(a * y)) ** 2 : air(a * Math.hypot(x, y));
+      const s0 = rgb(tok('--surface')), s1 = rgb(tok('--accent'));
+      for (let gy = 0; gy < G; gy++) for (let gx = 0; gx < G; gx++) { const x = (gx + 0.5) / G * 2 * XM - XM, y = (gy + 0.5) / G * 2 * XM - XM; heat(img, 4 * (gy * G + gx), Math.pow(I(x, y), 0.3), s0, s1); }
+      octx.putImageData(img, 0, 0);
+      const S = narrow ? Math.min(w, h * 0.5) - 20 : Math.min(h - 40, w * 0.45), ix = narrow ? (w - S) / 2 : 6, iy = 22;
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(off, ix, iy, S, S); ctx.strokeStyle = tok('--rule'); ctx.strokeRect(ix + 0.5, iy + 0.5, S - 1, S - 1);
+      const rA = 1.22 * lam * 1000 / D;
+      if (!sq && rA < XM) { ctx.setLineDash([4, 3]); ctx.strokeStyle = tok('--hole'); ctx.beginPath(); ctx.arc(ix + S / 2, iy + S / 2, rA / (2 * XM) * S, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText(`Schirm, ±${XM} mm`, ix, 14);
+      const px = narrow ? 0 : ix + S + 14, py = narrow ? iy + S + 10 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: -XM, x1: XM, y0: 0, y1: 1.08, xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Ort r (mm)', yl: 'Intensität', l: 46, t: 24 });
+      clipBox(ctx, f);
+      const curve = (sc, col, wd, dash) => { ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); for (let i = 0; i <= 400; i++) { const x = -XM + 2 * XM * i / 400, p = [f.X(x), f.Y(Math.min(1.2, sc * I(x, 0)))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.setLineDash([]); };
+      curve(20, rgba(tok('--muted'), 0.8), 1.2, [4, 3]); curve(1, tok('--accent'), 2.2, []);
+      if (!sq) for (const sg of [-1, 1]) { ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(f.X(sg * rA), f.by); ctx.lineTo(f.X(sg * rA), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--hole');
+      if (!sq) ctx.fillText(`r_Airy = ${nf(rA, 2)} mm`, f.bx + f.bw, py + 14);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('gestrichelt: 20-fach', f.bx, py + 14);
+    }
+  });
+  [id, il].forEach(i => i.addEventListener('input', () => m.draw())); is.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Shack-Hartmann ---------- */
+(() => {
+  const c = $('#cv-bg7'), it = $('#bg7-t'), ia = $('#bg7-a'), N = 7;
+  const W = { // Wellenfront W(x, y) auf [−1, 1]², Ableitungen analytisch
+    tilt: [(x, y) => x, (x, y) => [1, 0]], def: [(x, y) => x * x + y * y, (x, y) => [2 * x, 2 * y]],
+    ast: [(x, y) => x * x - y * y, (x, y) => [2 * x, -2 * y]], sph: [(x, y) => (x * x + y * y) ** 2, (x, y) => { const r2 = x * x + y * y; return [4 * x * r2, 4 * y * r2]; }] };
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), [Wf, dW] = W[it.value], A = +ia.value, narrow = w < 560; $('#bg7-a-o').textContent = nf(A, 2);
+      // Seitenansicht (Schnitt y = 0)
+      const sw = narrow ? w : w * 0.55, sh = narrow ? h * 0.5 : h, top = 22, bot = sh - 14, H = bot - top, cy = (top + bot) / 2, pitch = H / N;
+      const xw = sw * 0.2, xl = sw * 0.5, xc = sw * 0.88, f = xc - xl, amp = sw * 0.08, sl = 0.35 * pitch / f; // Fleckverschiebung skaliert
+      const ys = i => top + (i + 0.5) * pitch, yn = y => (y - cy) / (H / 2);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let y = top; y <= bot; y += 2) { const p = [xw - amp * A * Wf(yn(y), 0), y]; y === top ? ctx.moveTo(...p) : ctx.lineTo(...p); } ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Wellenfront', xw, 14); ctx.fillText('Mikrolinsen', xl, 14); ctx.fillText('Kamera', xc, 12);
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xc, top); ctx.lineTo(xc, bot); ctx.stroke();
+      for (let i = 0; i < N; i++) {
+        const y0 = ys(i), s = A * dW(yn(y0), 0)[0], off = s * sl * f * 2.2, yspot = Math.max(top + 4, Math.min(bot - 4, y0 + Math.max(-pitch * 0.9, Math.min(pitch * 0.9, off))));
+        ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(xl, y0, 5, pitch * 0.46, 0, 0, 2 * Math.PI); ctx.stroke();
+        ctx.strokeStyle = rgba(tok('--accent'), 0.6); ctx.lineWidth = 1;
+        for (const e of [-0.38, 0.38]) { const yy = y0 + e * pitch; ctx.beginPath(); ctx.moveTo(xw - amp * A * Wf(yn(yy), 0), yy); ctx.lineTo(xl, yy); ctx.lineTo(xc, yspot); ctx.stroke(); }
+        ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(xc - 5, y0); ctx.lineTo(xc + 5, y0); ctx.stroke();
+        ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(xc, yspot, 3.5, 0, 2 * Math.PI); ctx.fill();
+      }
+      // Draufsicht Kamera
+      const px = narrow ? 0 : sw + 12, py = narrow ? sh + 6 : 22, S = Math.min((narrow ? w : w - px) - 8, (narrow ? h - py : h - py) - 8), ox = px + ((narrow ? w : w - px) - S) / 2, p2 = S / N;
+      ctx.strokeStyle = tok('--rule'); ctx.strokeRect(ox + 0.5, py + 0.5, S - 1, S - 1);
+      if (!narrow) { ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Kamera, Draufsicht', ox + S / 2, 14); }
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const x0 = ox + (i + 0.5) * p2, y0 = py + (j + 0.5) * p2, [gx, gy] = dW((i + 0.5) / N * 2 - 1, -((j + 0.5) / N * 2 - 1)), k = A * 0.22 * p2;
+        const dx = Math.max(-p2 * 0.48, Math.min(p2 * 0.48, gx * k)), dy = Math.max(-p2 * 0.48, Math.min(p2 * 0.48, -gy * k));
+        ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 - 4, y0); ctx.lineTo(x0 + 4, y0); ctx.moveTo(x0, y0 - 4); ctx.lineTo(x0, y0 + 4); ctx.stroke();
+        ctx.strokeStyle = rgba(tok('--hole'), 0.6); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + dx, y0 + dy); ctx.stroke();
+        ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(x0 + dx, y0 + dy, 3, 0, 2 * Math.PI); ctx.fill();
+      }
+    }
+  });
+  it.addEventListener('change', () => m.draw()); ia.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Rayleigh-Kriterium ---------- */
+(() => {
+  const c = $('#cv-bg5'), is = $('#bg5-s'), V1 = 3.8317, XM = 2.6, G = 150; // Abstände in r_Airy
+  const LUT = new Float32Array(3001); for (let i = 0; i <= 3000; i++) LUT[i] = airy(i / 3000 * 30);
+  const air = r => { const q = Math.abs(r * V1) / 30 * 3000; return q >= 3000 ? 0 : LUT[Math.round(q)]; };
+  const off = document.createElement('canvas'); off.width = G; off.height = Math.round(G * 0.6); const octx = off.getContext('2d'), img = octx.createImageData(G, off.height);
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), d = +is.value, narrow = w < 560; $('#bg5-s-o').textContent = `${nf(d, 2)} r_Airy`;
+      const I = (x, y) => air(Math.hypot(x + d / 2, y)) + air(Math.hypot(x - d / 2, y));
+      const s0 = rgb(tok('--surface')), s1 = rgb(tok('--accent')), GH = off.height;
+      for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < G; gx++) { const x = (gx + 0.5) / G * 2 * XM - XM, y = ((gy + 0.5) / GH - 0.5) * 2 * XM * 0.6; heat(img, 4 * (gy * G + gx), Math.min(1, Math.pow(I(x, y) / 1.2, 0.6)), s0, s1); }
+      octx.putImageData(img, 0, 0);
+      const iw = narrow ? w - 12 : w * 0.45, ih = iw * 0.6, ix = 6, iy = 26;
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(off, ix, iy, iw, ih); ctx.strokeStyle = tok('--rule'); ctx.strokeRect(ix + 0.5, iy + 0.5, iw - 1, ih - 1);
+      const px = narrow ? 0 : ix + iw + 14, py = narrow ? iy + ih + 8 : 0;
+      let mx = 0; for (let i = 0; i <= 200; i++) mx = Math.max(mx, I(-XM + 2 * XM * i / 200, 0));
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: -XM, x1: XM, y0: 0, y1: Math.max(1.15, mx * 1.08), xt: [-2, -1, 0, 1, 2], yt: [0, 0.5, 1, 1.5, 2].filter(v => v <= Math.max(1.15, mx * 1.08)), yf: v => nf(v, 1), xl: 'Ort (in r_Airy)', yl: 'Intensität', l: 46, t: 24 });
+      clipBox(ctx, f);
+      for (const [sg, col] of [[-1, tok('--elec')], [1, tok('--hole')]]) { ctx.strokeStyle = rgba(col, 0.7); ctx.lineWidth = 1.3; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const x = -XM + 2 * XM * i / 300, p = [f.X(x), f.Y(air(x - sg * d / 2))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.4; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const x = -XM + 2 * XM * i / 300, p = [f.X(x), f.Y(I(x, 0))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.restore();
+      const peak = Math.max(...[...Array(101)].map((_, i) => I(d / 2 * i / 100, 0))), dip = I(0, 0) / peak;
+      const [txt, col] = d > 1.04 ? ['aufgelöst', tok('--accent')] : d >= 0.96 ? ['Rayleigh-Grenze', tok('--bin2')] : ['nicht aufgelöst', tok('--hole')];
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = col; ctx.fillText(txt, f.bx, py + 14);
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(dip < 0.995 ? `Einbruch auf ${nf(100 * dip, 0)} %` : 'kein Einbruch', f.bx + f.bw, py + 14);
+    }
+  });
+  is.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Abbe ---------- */
+(() => {
+  const c = $('#cv-bg6'), ig = $('#bg6-g'), ina = $('#bg6-n'), il = $('#bg6-l');
+  const cm = mm => mm === 0 ? 0.5 : Math.sin(Math.PI * mm / 2) / (Math.PI * mm); // Rechteckgitter, Tastverhältnis 1/2
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), g = +ig.value, NA = +ina.value, lam = +il.value / 1000, n = NA > 1 ? 1.52 : 1, narrow = w < 560;
+      $('#bg6-g-o').textContent = `${nf(g, 2)} µm`; $('#bg6-n-o').textContent = nf(NA, 2); $('#bg6-l-o').textContent = `${il.value} nm`;
+      const sig = Math.asin(Math.min(1, NA / n)), orders = [];
+      for (let mm = -12; mm <= 12; mm++) { const s = mm * lam / g; if (Math.abs(s) < n) orders.push({ m: mm, th: Math.asin(s / n), ok: Math.abs(s) <= NA + 1e-9 }); }
+      const M = Math.max(...orders.filter(o => o.ok).map(o => Math.abs(o.m)));
+      // Skizze: Gitter unten, Ordnungen nach oben
+      const sw = narrow ? w : w * 0.46, sh = narrow ? h * 0.48 : h, gx = sw / 2, gy = sh - 30, L = sh - 70;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sw, sh); ctx.clip();
+      ctx.fillStyle = rgba(tok('--muted'), 0.12); ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - Math.tan(sig) * L, gy - L); ctx.lineTo(gx + Math.tan(sig) * L, gy - L); ctx.closePath(); ctx.fill();
+      for (const o of orders) { const len = L / Math.max(0.25, Math.cos(o.th)) * 1.05; ctx.strokeStyle = o.ok ? tok('--accent') : rgba(tok('--muted'), 0.6); ctx.lineWidth = o.ok ? 2 : 1; ctx.setLineDash(o.ok ? [] : [4, 4]);
+        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.sin(o.th) * len, gy - Math.cos(o.th) * len); ctx.stroke(); ctx.setLineDash([]);
+        if (Math.abs(o.m) <= 3) { ctx.fillStyle = o.ok ? tok('--accent') : tok('--muted'); ctx.font = `11px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(String(o.m), gx + Math.sin(o.th) * (len * 0.55) + 9 * Math.sign(o.m || 1) * (o.m ? 1 : 0), gy - Math.cos(o.th) * len * 0.55); } }
+      const lw = Math.tan(sig) * L * 2 + 20; ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(gx, gy - L, Math.min(lw / 2, sw / 2 - 8), 9, 0, 0, 2 * Math.PI); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Objektiv', gx, gy - L - 16);
+      ctx.fillStyle = tok('--fg'); for (let i = -6; i <= 6; i++) ctx.fillRect(gx + i * 8 - 2, gy + 4, 4, 6);
+      ctx.fillStyle = tok('--muted'); ctx.fillText('Gitter, Beleuchtung von unten', gx, gy + 24);
+      ctx.restore();
+      // Bild
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, X = 3 * g;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0, x1: X, y0: -0.05, y1: 1.35, xt: [0, g, 2 * g, 3 * g], xf: v => nf(v, 1), yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Ort im Objekt (µm)', yl: 'Intensität', l: 46, t: 26 });
+      clipBox(ctx, f);
+      ctx.strokeStyle = tok('--muted'); ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2; ctx.beginPath();
+      for (let i = 0; i <= 600; i++) { const x = X * i / 600, v = ((x / g) % 1) < 0.5 ? 1 : 0, p = [f.X(x), f.Y(v)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 600; i++) { const x = X * i / 600; let a = 0; for (let mm = -M; mm <= M; mm++) a += cm(mm) * Math.cos(2 * Math.PI * mm * (x / g - 0.25)); const p = [f.X(x), f.Y(a * a)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.restore();
+      const ok = M >= 1;
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = ok ? tok('--accent') : tok('--hole'); ctx.fillText(ok ? `aufgelöst, Ordnungen bis ±${M}` : 'nicht aufgelöst, nur 0. Ordnung', f.bx, py + 15);
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`λ/NA = ${nf(lam / NA, 2)} µm`, f.bx + f.bw, py + 15);
+    }
+  });
+  [ig, ina, il].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- NA, Auflösung, Schärfentiefe ---------- */
+(() => {
+  const c = $('#cv-bg8'), is = $('#bg8-s'), im = $('#bg8-m'), LAM = 0.55;
+  const OBJ = [['2,5×', 0.07], ['5×', 0.12], ['10×', 0.25], ['20×', 0.4], ['40×', 0.65], ['50×', 0.85]];
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), sg = +is.value * Math.PI / 180, n = +im.value, NA = n * Math.sin(sg), narrow = w < 560;
+      $('#bg8-s-o').textContent = `${nf(+is.value, 1)}°`;
+      const dx = LAM / NA, dz = LAM / (2 * n * Math.sin(sg) ** 2);
+      // Skizze
+      const sw = narrow ? w : w * 0.38, sh = narrow ? h * 0.42 : h, ox = sw / 2, oy = sh - 26, L = Math.min(sh - 70, sw * 0.8);
+      ctx.fillStyle = n > 1.4 ? rgba(tok('--bin2'), 0.18) : n > 1.2 ? rgba(tok('--elec'), 0.12) : 'transparent'; ctx.fillRect(10, oy - L, sw - 20, L);
+      const r = Math.min(sw / 2 - 12, Math.tan(sg) * L);
+      ctx.fillStyle = rgba(tok('--accent'), 0.18); ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox - r, oy - L); ctx.lineTo(ox + r, oy - L); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ox - r, oy - L); ctx.lineTo(ox, oy); ctx.lineTo(ox + r, oy - L); ctx.stroke();
+      ctx.strokeStyle = tok('--muted'); ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - L); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(ox, oy, 34, -Math.PI / 2, -Math.PI / 2 + sg); ctx.stroke();
+      ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('σ', ox + 10 + 30 * Math.sin(sg / 2), oy - 38 * Math.cos(sg / 2));
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(ox - Math.max(r, 30) - 8, oy - L - 12, 2 * Math.max(r, 30) + 16, 10);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Frontlinse', ox, oy - L - 18);
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(16, oy, sw - 32, 3); ctx.fillStyle = tok('--muted'); ctx.fillText('Objekt / Deckglas', ox, oy + 18);
+      // Diagramm
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0.05, x1: 1.5, xlog: true, y0: -1, y1: 2.3, xt: [0.05, 0.1, 0.2, 0.5, 1], xf: v => nf(v, v < 0.1 ? 2 : 1), yt: [-1, 0, 1, 2], yf: v => ['0,1', '1', '10', '100'][v + 1], xl: 'numerische Apertur NA (log)', yl: 'µm (log)', l: 46, t: 46 });
+      const Ly = v => f.Y(Math.log10(v)); clipBox(ctx, f);
+      const cur = (fn, col) => { ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath(); for (let i = 0; i <= 200; i++) { const a = 0.05 * Math.pow(30, i / 200), p = [f.X(a), Ly(fn(a))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); };
+      cur(a => LAM / a, tok('--accent')); cur(a => n * LAM / (2 * a * a), tok('--bin2'));
+      for (const [lab, a] of OBJ) { ctx.fillStyle = tok('--accent'); ctx.beginPath(); ctx.arc(f.X(a), Ly(LAM / a), 3, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = tok('--bin2'); ctx.beginPath(); ctx.arc(f.X(a), Ly(LAM / (2 * a * a)), 3, 0, 2 * Math.PI); ctx.fill(); }
+      ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(f.X(NA), f.by); ctx.lineTo(f.X(NA), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left';
+      ctx.fillStyle = tok('--hole'); ctx.fillText(`NA = ${nf(NA, 2)}`, f.bx, py + 14);
+      ctx.fillStyle = tok('--accent'); ctx.fillText(`Δx = ${nf(dx, 2)} µm`, f.bx, py + 32);
+      ctx.fillStyle = tok('--bin2'); ctx.textAlign = 'right'; ctx.fillText(`Δz = ${nf(dz, dz < 10 ? 2 : 1)} µm`, f.bx + f.bw, py + 32);
+    }
+  });
+  is.addEventListener('input', () => m.draw()); im.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>
