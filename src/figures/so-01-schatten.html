@@ -1,0 +1,31 @@
+<!-- title: Schatten zweier Lichtquellen
+     lib: so -->
+<figure class="fig">
+<canvas aria-label="Eine rote und eine grüne punktförmige Lampe beleuchten einen Gegenstand vor einer Wand. Die Randstrahlen begrenzen die Schatten. Auf der Wand entsteht Gelb, wo beide Lampen hinscheinen, Rot oder Grün, wo nur eine hinscheint, und Schwarz im Kernschatten." class="c-so1" id="cv-so1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so1-x">Position des Gegenstands</label><output id="so1-x-o"></output></div><input id="so1-x" max="0.85" min="0.3" step="0.01" type="range" value="0.55"/></div>
+<div class="ctrl"><div class="lab"><label for="so1-d">Abstand der Lampen</label><output id="so1-d-o"></output></div><input id="so1-d" max="0.7" min="0" step="0.01" type="range" value="0.35"/></div>
+</div>
+<figcaption><b>Abb.</b> Licht breitet sich geradlinig aus, deshalb lassen sich Schatten mit Strahlen konstruieren: Die Randstrahlen von jeder Lampe über die Kanten des Gegenstands begrenzen dessen Schatten. Wo keine Lampe hinscheint, liegt der Kernschatten (schwarz). Wo nur eine hinscheint, sieht man deren Farbe, und wo beide hinscheinen, mischen sich Rot und Grün additiv zu Gelb.</figcaption>
+</figure>
+<script>
+/* ---------- Schatten ---------- */
+(() => {
+  const c = $('#cv-so1'), ix = $('#so1-x'), id = $('#so1-d');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), xo = +ix.value, dl = +id.value; $('#so1-x-o').textContent = nf(xo, 2); $('#so1-d-o').textContent = nf(dl, 2);
+      const lx = w * 0.08, cy = h / 2, L = [[lx, cy - dl * h / 2, [255, 60, 60]], [lx, cy + dl * h / 2, [60, 220, 60]]], wx = w - 40, ox = lx + xo * (wx - lx), oh = h * 0.12;
+      const blocked = (lp, y) => { const t = (ox - lp[0]) / (wx - lp[0]), yy = lp[1] + t * (y - lp[1]); return Math.abs(yy - cy) < oh; };
+      ctx.fillStyle = '#111'; ctx.fillRect(wx, 0, 26, h);
+      for (let y = 0; y < h; y++) { const col = [0, 0, 0]; for (const lp of L) if (!blocked(lp, y)) for (let k = 0; k < 3; k++) col[k] += lp[2][k]; ctx.fillStyle = `rgb(${col.map(v => Math.min(255, v)).join(',')})`; ctx.fillRect(wx, y, 26, 1.2); }
+      for (const lp of L) { ctx.strokeStyle = `rgba(${lp[2].join(',')},0.7)`; ctx.lineWidth = 1.3;
+        for (const e of [-oh, oh]) { const t = (wx - lp[0]) / (ox - lp[0]), y = lp[1] + t * (cy + e - lp[1]); ctx.beginPath(); ctx.moveTo(lp[0], lp[1]); ctx.lineTo(wx, y); ctx.stroke(); } }
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(ox - 4, cy - oh, 8, 2 * oh);
+      for (const lp of L) { ctx.fillStyle = `rgb(${lp[2].join(',')})`; ctx.beginPath(); ctx.arc(lp[0], lp[1], 7, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Lampen', lx, 16); ctx.fillText('Gegenstand', ox, cy - oh - 8); ctx.fillText('Wand', wx + 13, 16);
+    }
+  });
+  [ix, id].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>

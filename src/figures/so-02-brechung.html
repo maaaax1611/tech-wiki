@@ -1,0 +1,39 @@
+<!-- title: Reflexion, Brechung und Totalreflexion
+     lib: so -->
+<figure class="fig">
+<canvas aria-label="Ein Lichtstrahl trifft auf die Grenzfläche zweier Medien und wird reflektiert und gebrochen. Die Winkel zum Lot sind eingezeichnet. Kommt der Strahl aus dem dichteren Medium und ist der Einfallswinkel größer als der Grenzwinkel, wird er total reflektiert." class="c-so2" id="cv-so2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so2-a">Einfallswinkel α₁</label><output id="so2-a-o"></output></div><input id="so2-a" max="89" min="0" step="0.5" type="range" value="35"/></div>
+<div class="ctrl"><div class="lab"><label for="so2-n1">Medium 1 (Einfall)</label></div><select id="so2-n1"><option value="1">Luft, n = 1</option><option value="1.33">Wasser, n = 1,33</option><option value="1.5">Glas, n = 1,5</option><option value="2.42">Diamant, n = 2,42</option></select></div>
+<div class="ctrl"><div class="lab"><label for="so2-n2">Medium 2</label></div><select id="so2-n2"><option value="1">Luft, n = 1</option><option value="1.33">Wasser, n = 1,33</option><option selected value="1.5">Glas, n = 1,5</option><option value="2.42">Diamant, n = 2,42</option></select></div>
+</div>
+<figcaption><b>Abb.</b> Reflexionsgesetz: Einfallswinkel gleich Reflexionswinkel, \(\alpha_1 = \alpha_3\). Brechungsgesetz nach Snellius: \(n_1\sin\alpha_1 = n_2\sin\alpha_2\), alle Winkel zum Lot gemessen. Beim Übergang ins optisch dichtere Medium wird der Strahl zum Lot hin gebrochen, ins dünnere vom Lot weg. Kommt das Licht aus dem dichteren Medium, gibt es ab dem Grenzwinkel \(\sin\alpha_T = n_{dünn}/n_{dicht}\) keinen gebrochenen Strahl mehr: <b>Totalreflexion</b>. Wie viel Licht reflektiert wird, regeln die Fresnel-Gleichungen (siehe Polarisation); hier sind nur die Richtungen gezeigt.</figcaption>
+</figure>
+<script>
+/* ---------- Brechung ---------- */
+(() => {
+  const c = $('#cv-so2'), ia = $('#so2-a'), i1 = $('#so2-n1'), i2 = $('#so2-n2');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), a = +ia.value * Math.PI / 180, n1 = +i1.value, n2 = +i2.value; $('#so2-a-o').textContent = `${nf(+ia.value, 1)}°`;
+      const ox = w * 0.5, oy = h * 0.5, L = Math.min(w * 0.42, h * 0.46), s2 = n1 * Math.sin(a) / n2, tir = s2 > 1, a2 = tir ? null : Math.asin(s2), aT = n1 > n2 ? Math.asin(n2 / n1) : null;
+      ctx.fillStyle = rgba(tok('--elec'), 0.06 + 0.07 * (n1 - 1)); ctx.fillRect(0, 0, w, oy); ctx.fillStyle = rgba(tok('--elec'), 0.06 + 0.07 * (n2 - 1)); ctx.fillRect(0, oy, w, h - oy);
+      ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ox, oy - L); ctx.lineTo(ox, oy + L); ctx.stroke(); ctx.setLineDash([]);
+      const ray = (x1, y1, alpha) => { ctx.strokeStyle = rgba(tok('--hole'), alpha); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(x1, y1); ctx.stroke(); };
+      const sx = Math.sin(a), cx_ = Math.cos(a);
+      arrow(ctx, ox - sx * L, oy - cx_ * L, ox - sx * L * 0.45, oy - cx_ * L * 0.45, tok('--hole'), 2.5, 9); ctx.strokeStyle = tok('--hole'); ctx.beginPath(); ctx.moveTo(ox - sx * L * 0.45, oy - cx_ * L * 0.45); ctx.lineTo(ox, oy); ctx.stroke();
+      ray(ox + sx * L, oy - cx_ * L, tir ? 1 : 0.45);
+      if (!tir) ray(ox + Math.sin(a2) * L, oy + Math.cos(a2) * L, 1);
+      const arc = (r, from, to, col, lab) => { ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(ox, oy, r, Math.min(from, to), Math.max(from, to)); ctx.stroke(); const mid = (from + to) / 2; ctx.fillStyle = col; ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab, ox + (r + 16) * Math.cos(mid), oy + (r + 16) * Math.sin(mid) + 4); };
+      if (a > 0.01) { arc(40, -Math.PI / 2, -Math.PI / 2 - a, tok('--fg'), 'α₁'); arc(52, -Math.PI / 2, -Math.PI / 2 + a, rgba(tok('--fg'), 0.6), 'α₃'); if (!tir) arc(40, Math.PI / 2, Math.PI / 2 - a2, tok('--fg'), 'α₂'); }
+      ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--muted'); ctx.fillText(`Medium 1, n₁ = ${nf(n1, 2)}`, 10, 18); ctx.fillText(`Medium 2, n₂ = ${nf(n2, 2)}`, 10, oy + 20);
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(tir ? 'Totalreflexion' : `α₂ = ${nf(a2 * 180 / Math.PI, 1)}°`, w - 10, 18);
+      ctx.fillText(aT !== null ? `Grenzwinkel α_T = ${nf(aT * 180 / Math.PI, 1)}°` : 'kein Grenzwinkel (n₁ ≤ n₂)', w - 10, h - 10);
+      if (tir) { ctx.font = `600 13px ${DISP}`; ctx.fillStyle = tok('--hole'); ctx.textAlign = 'center'; ctx.fillText('kein gebrochener Strahl', ox, oy + 30); }
+    }
+  });
+  ia.addEventListener('input', () => m.draw()); [i1, i2].forEach(i => i.addEventListener('change', () => m.draw())); m.draw();
+})();
+</script>

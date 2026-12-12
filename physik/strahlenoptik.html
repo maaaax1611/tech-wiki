@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strahlenoptik</title>
+<!-- Erzeugt von build.py aus src/pages/physik/strahlenoptik.md. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/so.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" aria-label="Inhalt">
+    <div class="eyebrow">Inhalt</div>
+    <ol>
+      <li><a href="#ueberblick"><span class="n">0</span><span>Überblick</span></a></li>
+      <li class="lv">Grundlagen</li>
+      <li><a href="#ausbreitung"><span class="n">1</span><span>Ausbreitung des Lichts</span></a></li>
+      <li><a href="#brechung"><span class="n">2</span><span>Reflexion und Brechung</span></a></li>
+      <li><a href="#totalreflexion"><span class="n">3</span><span>Totalreflexion</span></a></li>
+      <li><a href="#dispersion"><span class="n">4</span><span>Dispersion</span></a></li>
+      <li class="lv">Übersicht</li>
+      <li><a href="#formeln"><span class="n">5</span><span>Formeln</span></a></li>
+    </ol>
+  </nav>
+  <main>
+    <header id="ueberblick">
+      <p class="backlink"><a href="../index.html">← Wiki</a> · <a href="../index.html#physik">Physik</a></p>
+      <div class="topbar"><div class="eyebrow">Physik · Optik</div>
+        <div class="theme" role="group" aria-label="Darstellung"><button type="button" data-t="light">Hell</button><button type="button" data-t="dark">Dunkel</button><button type="button" data-t="system">System</button></div></div>
+      <h1>Strahlenoptik</h1>
+      <p class="lede">In der Strahlenoptik (geometrischen Optik) beschreibt man die Ausbreitung von Licht näherungsweise durch Lichtstrahlen. Das funktioniert, solange alle Strukturen groß gegen die Wellenlänge sind; sonst braucht man das Wellenmodell (siehe <a href="wellen-interferenz.html">Wellen und Interferenz</a>). Diese Seite behandelt die Grundphänomene: Ausbreitung, Reflexion, Brechung, Totalreflexion und Dispersion. Linsen und Abbildung folgen auf der nächsten Seite.</p>
+    </header>
+    <details class="toc-mobile"><summary><span class="lab">Inhalt</span><span class="cur"></span></summary><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#ausbreitung"><span class="n">1</span><span>Ausbreitung des Lichts</span></a></li><li><a href="#brechung"><span class="n">2</span><span>Reflexion und Brechung</span></a></li><li><a href="#totalreflexion"><span class="n">3</span><span>Totalreflexion</span></a></li><li><a href="#dispersion"><span class="n">4</span><span>Dispersion</span></a></li><li><a href="#formeln"><span class="n">5</span><span>Formeln</span></a></li></ol></details>
+<section id="ausbreitung">
+<div class="step"><b>1</b><span class="eyebrow">Grundlagen</span></div>
+<h2>Ausbreitung des Lichts</h2>
+<p>Eine Lichtquelle sendet ein <strong>Lichtbündel</strong> aus, das sich in einem Raumwinkel ΔΩ ausbreitet. Ein <strong>Lichtstrahl</strong> ist der Grenzfall eines unendlich schmalen Bündels:</p>
+<div class="eq">\[
+\text{Lichtstrahl} = \lim_{\Delta\Omega \to 0} \text{Lichtbündel}
+\]</div>
+<p>In einem homogenen Medium breitet sich Licht geradlinig aus. Deshalb lassen sich Schatten mit Strahlen konstruieren.</p>
+<figure class="fig">
+<canvas aria-label="Eine rote und eine grüne punktförmige Lampe beleuchten einen Gegenstand vor einer Wand. Die Randstrahlen begrenzen die Schatten. Auf der Wand entsteht Gelb, wo beide Lampen hinscheinen, Rot oder Grün, wo nur eine hinscheint, und Schwarz im Kernschatten." class="c-so1" id="cv-so1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so1-x">Position des Gegenstands</label><output id="so1-x-o"></output></div><input id="so1-x" max="0.85" min="0.3" step="0.01" type="range" value="0.55"/></div>
+<div class="ctrl"><div class="lab"><label for="so1-d">Abstand der Lampen</label><output id="so1-d-o"></output></div><input id="so1-d" max="0.7" min="0" step="0.01" type="range" value="0.35"/></div>
+</div>
+<figcaption><b>Abb. 1</b> Licht breitet sich geradlinig aus, deshalb lassen sich Schatten mit Strahlen konstruieren: Die Randstrahlen von jeder Lampe über die Kanten des Gegenstands begrenzen dessen Schatten. Wo keine Lampe hinscheint, liegt der Kernschatten (schwarz). Wo nur eine hinscheint, sieht man deren Farbe, und wo beide hinscheinen, mischen sich Rot und Grün additiv zu Gelb.</figcaption>
+</figure>
+</section>
+<section id="brechung">
+<div class="step"><b>2</b><span class="eyebrow">Grundlagen</span></div>
+<h2>Reflexion und Brechung</h2>
+<p>Trifft ein Strahl auf die ebene Grenzfläche zweier Medien, wird er teils reflektiert, teils gebrochen. Einfallender, reflektierter und gebrochener Strahl liegen in einer Ebene, der <strong>Einfallsebene</strong>. Alle Winkel werden zum <strong>Lot</strong> gemessen.</p>
+<p><strong>Reflexionsgesetz:</strong> Einfallswinkel gleich Reflexionswinkel,</p>
+<div class="eq">\[
+\alpha_1 = \alpha_3
+\]</div>
+<p><strong>Brechungsgesetz nach Snellius:</strong></p>
+<div class="eq">\[
+\frac{\sin\alpha_1}{\sin\alpha_2} = \frac{n_2}{n_1} \qquad \text{bzw.} \qquad n_1\sin\alpha_1 = n_2\sin\alpha_2
+\]</div>
+<p>Ist Medium 1 Vakuum (<span class="arithmatex">\(n_1 = 1\)</span>), gilt <span class="arithmatex">\(\sin\alpha_1/\sin\alpha_2 = n_2\)</span>. Beim Übergang ins optisch dichtere Medium (<span class="arithmatex">\(n_2 &gt; n_1\)</span>) wird der Strahl <strong>zum Lot hin</strong> gebrochen, ins dünnere <strong>vom Lot weg</strong>.</p>
+<figure class="fig">
+<canvas aria-label="Ein Lichtstrahl trifft auf die Grenzfläche zweier Medien und wird reflektiert und gebrochen. Die Winkel zum Lot sind eingezeichnet. Kommt der Strahl aus dem dichteren Medium und ist der Einfallswinkel größer als der Grenzwinkel, wird er total reflektiert." class="c-so2" id="cv-so2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so2-a">Einfallswinkel α₁</label><output id="so2-a-o"></output></div><input id="so2-a" max="89" min="0" step="0.5" type="range" value="35"/></div>
+<div class="ctrl"><div class="lab"><label for="so2-n1">Medium 1 (Einfall)</label></div><select id="so2-n1"><option value="1">Luft, n = 1</option><option value="1.33">Wasser, n = 1,33</option><option value="1.5">Glas, n = 1,5</option><option value="2.42">Diamant, n = 2,42</option></select></div>
+<div class="ctrl"><div class="lab"><label for="so2-n2">Medium 2</label></div><select id="so2-n2"><option value="1">Luft, n = 1</option><option value="1.33">Wasser, n = 1,33</option><option selected="" value="1.5">Glas, n = 1,5</option><option value="2.42">Diamant, n = 2,42</option></select></div>
+</div>
+<figcaption><b>Abb. 2</b> Reflexionsgesetz: Einfallswinkel gleich Reflexionswinkel, \(\alpha_1 = \alpha_3\). Brechungsgesetz nach Snellius: \(n_1\sin\alpha_1 = n_2\sin\alpha_2\), alle Winkel zum Lot gemessen. Beim Übergang ins optisch dichtere Medium wird der Strahl zum Lot hin gebrochen, ins dünnere vom Lot weg. Kommt das Licht aus dem dichteren Medium, gibt es ab dem Grenzwinkel \(\sin\alpha_T = n_{dünn}/n_{dicht}\) keinen gebrochenen Strahl mehr: <b>Totalreflexion</b>. Wie viel Licht reflektiert wird, regeln die Fresnel-Gleichungen (siehe Polarisation); hier sind nur die Richtungen gezeigt.</figcaption>
+</figure>
+<p>Eine Folge davon: Gegenstände unter Wasser erscheinen höher, als sie liegen. Das Licht wird beim Austritt vom Lot weg gebrochen, das Auge verlängert den Strahl aber geradlinig zurück.</p>
+<figure class="fig">
+<canvas aria-label="Ein Fisch im Wasser und ein Beobachter in der Luft. Das Licht vom Fisch wird an der Wasseroberfläche vom Lot weg gebrochen; verlängert man den Strahl geradlinig zurück, erscheint der Fisch höher und näher, als er ist." class="c-so3" id="cv-so3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so3-e">Position des Beobachters</label><output id="so3-e-o"></output></div><input id="so3-e" max="0.95" min="0.3" step="0.01" type="range" value="0.75"/></div>
+</div>
+<figcaption><b>Abb. 3</b> Umfrage aus der Vorlesung: Licht vom Fisch läuft vom Wasser (n = 1,33) in die Luft und wird dort <b>vom Lot weg</b> gebrochen. Das Auge verlängert den ankommenden Strahl geradlinig zurück (gestrichelt) und sieht den Fisch deshalb höher und näher an der Oberfläche, als er wirklich ist. Je flacher man schaut, desto stärker die Täuschung. Ein Bündel aus zwei eng benachbarten Strahlen legt den scheinbaren Ort fest.</figcaption>
+</figure>
+<h3>Anwendungen der Reflexion</h3>
+<p><strong>Retroreflektoren</strong> (Tripelspiegel) werfen Licht unabhängig vom Einfallswinkel genau in die Richtung zurück, aus der es kam: Katzenaugen, Laserentfernungsmessung zum Mond.</p>
+<figure class="fig">
+<canvas aria-label="Zwei senkrecht zueinander stehende Spiegel. Ein Lichtstrahl wird an beiden reflektiert und läuft unabhängig vom Einfallswinkel genau parallel zurück." class="c-so4" id="cv-so4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so4-a">Einfallsrichtung</label><output id="so4-a-o"></output></div><input id="so4-a" max="40" min="-40" step="0.5" type="range" value="12"/></div>
+<div class="ctrl"><div class="lab"><label for="so4-y">Versatz des Strahls</label><output id="so4-y-o"></output></div><input id="so4-y" max="0.8" min="-0.8" step="0.01" type="range" value="0.3"/></div>
+</div>
+<figcaption><b>Abb. 4</b> Schnitt durch einen Retroreflektor: zwei Spiegel unter 90°. Jede Reflexion kehrt eine Richtungskomponente um, zusammen also beide; der Strahl läuft genau entgegengesetzt zurück, egal unter welchem Winkel er einfällt. Ein räumlicher Tripelspiegel aus drei senkrechten Spiegeln macht das in allen drei Richtungen. Anwendungen: Katzenaugen, Laserentfernungsmessung zum Mond, Messspiegel im Interferometer.</figcaption>
+</figure>
+<p><strong>LIDAR</strong> misst Abstände über die Laufzeit, ähnlich wie Radar: Ein Laserpuls wird ausgesandt, am Objekt reflektiert und wieder detektiert. Aus der Laufzeit Δt folgt der Abstand</p>
+<div class="eq">\[
+d = \frac{c_0\,\Delta t}{2n}
+\]</div>
+<dl class="sym">
+<dt>c₀</dt><dd>Lichtgeschwindigkeit im Vakuum</dd>
+<dt>n</dt><dd>Brechungsindex des Mediums, durch das das Licht läuft</dd>
+</dl>
+<p>Der Faktor 2 steht für Hin- und Rückweg. Scannende LIDAR-Systeme erfassen so 2D- oder 3D-Abstandsbilder, etwa für die Klimaforschung oder die Automatisierung.</p>
+</section>
+<section id="totalreflexion">
+<div class="step"><b>3</b><span class="eyebrow">Grundlagen</span></div>
+<h2>Totalreflexion</h2>
+<p>Totalreflexion tritt beim Übergang vom optisch dichteren ins optisch dünnere Medium auf (<span class="arithmatex">\(n_2 &gt; n_1\)</span>, Licht kommt aus Medium 2). Der Strahl wird vom Lot weg gebrochen; ab einem bestimmten Einfallswinkel müsste der Austrittswinkel 90° überschreiten, das Licht kann das dichtere Medium nicht mehr verlassen. Für den <strong>Grenzwinkel</strong> <span class="arithmatex">\(\alpha_T\)</span> ist der Austrittswinkel genau 90°:</p>
+<div class="eq">\[
+\sin\alpha_T = \frac{n_1}{n_2}
+\]</div>
+<p>Beispiel Glas–Luft: <span class="arithmatex">\(\sin\alpha_T = 1/1{,}5 \approx 0{,}67\)</span>, also <span class="arithmatex">\(\alpha_T \approx 41{,}8°\)</span>.</p>
+<p>Anwendungen sind der <strong>optische Regensensor</strong> im Auto (eine Laserdiode koppelt Licht in die Frontscheibe ein, Tropfen stören die Totalreflexion, ein Detektor misst das nicht ausgekoppelte Licht) und vor allem der Lichtleiter.</p>
+<h3>Lichtleiter</h3>
+<p>Lichtleiter (Glasfasern) sind dünne, flexible Fasern von etwa 100 bis 500 µm Durchmesser. Ihr Kern (etwa 5 bis 50 µm) hat einen höheren Brechungsindex als der umgebende <strong>Mantel</strong>, typisch <span class="arithmatex">\(n_{Kern} = 1{,}48\)</span> und <span class="arithmatex">\(n_{Mantel} = 1{,}46\)</span>; außen schützt eine Kunststoffhülle. Licht, das flach genug im Kern läuft, wird an der Grenze zum Mantel immer wieder total reflektiert und so über weite Strecken geführt. Das nutzt die optische Nachrichtenübertragung.</p>
+<p>Eingekoppelt werden kann nur Licht innerhalb des <strong>Akzeptanzwinkels</strong>. Aus Snellius am Eingang und dem Grenzwinkel an der Mantelgrenze folgt:</p>
+<div class="eq">\[
+\sin\theta_{max} = \sqrt{n_{Kern}^2 - n_{Mantel}^2}
+\]</div>
+<p>Biegt man die Faser zu stark, trifft das Licht steiler auf die Grenzfläche, die Totalreflexion versagt und Leistung geht in den Mantel verloren.</p>
+<figure class="fig">
+<canvas aria-label="Längsschnitt durch einen Lichtleiter mit Kern und Mantel, der nach einer geraden Strecke um eine Kurve führt. Ein Lichtstrahl wird an der Grenzfläche total reflektiert; ist der Einkoppelwinkel zu groß oder die Kurve zu eng, tritt er in den Mantel aus." class="c-so5" id="cv-so5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so5-a">Einkoppelwinkel θ₀ (in Luft)</label><output id="so5-a-o"></output></div><input id="so5-a" max="40" min="-40" step="0.5" type="range" value="8"/></div>
+<div class="ctrl"><div class="lab"><label for="so5-r">Biegeradius</label><output id="so5-r-o"></output></div><input id="so5-r" max="1" min="0" step="0.005" type="range" value="0.55"/></div>
+<div class="ctrl"><div class="lab"><label for="so5-m">Material Kern / Mantel</label></div><select id="so5-m"><option value="s">Glasstab in Luft 1,5 / 1,0</option><option value="f">Glasfaser 1,48 / 1,46</option></select></div>
+</div>
+<figcaption><b>Abb. 5</b> Im Kern (höherer Brechungsindex) wird das Licht an der Grenze zum Mantel total reflektiert und so geführt (Kern stark verbreitert gezeichnet). Das gelingt nur, wenn der Strahl im Kern flach genug läuft, außen also innerhalb des <b>Akzeptanzwinkels</b> \(\sin\theta_{max} = \sqrt{n_{Kern}^2 - n_{Mantel}^2}\) eingekoppelt wird (Kegel am Eingang). In einer engen Kurve trifft der Strahl steiler auf die Außenwand, die Totalreflexion versagt und Leistung geht in den Mantel. Bei der Glasfaser ist der Indexunterschied klein, sie verträgt deshalb nur Biegeradien, die sehr groß gegen den Kernradius sind (außerhalb dieses Bildes); der Glasstab in Luft führt Licht auch durch enge Kurven.</figcaption>
+</figure>
+</section>
+<section id="dispersion">
+<div class="step"><b>4</b><span class="eyebrow">Grundlagen</span></div>
+<h2>Dispersion</h2>
+<p><strong>Dispersion</strong> (lateinisch dispergere, „zerstreuen“) bezeichnet in der Optik die Abhängigkeit der Ausbreitungsgeschwindigkeit, also des Brechungsindex, von der Wellenlänge:</p>
+<div class="eq">\[
+n = n(\lambda), \qquad \sin\alpha_2 = \frac{n_1}{n_2(\lambda)}\sin\alpha_1
+\]</div>
+<p>Meist nimmt n mit wachsender Wellenlänge ab: Rotes Licht wird schwächer gebrochen als blaues, der Ablenkwinkel sinkt. Ein Prisma zerlegt weißes Licht so in seine Farben und wirkt als Spektrometer.</p>
+<figure class="fig">
+<canvas aria-label="Weißes Licht fällt auf ein Prisma und wird beim Ein- und Austritt gebrochen. Weil der Brechungsindex von der Wellenlänge abhängt, fächert es sich auf, Blau wird stärker abgelenkt als Rot. Daneben der Brechungsindex über der Wellenlänge." class="c-so6" id="cv-so6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so6-g">Glas</label></div><select id="so6-g"><option value="bk7">Kronglas BK7</option><option selected="" value="sf10">Flintglas SF10</option></select></div>
+<div class="ctrl"><div class="lab"><label for="so6-a">Einfallswinkel</label><output id="so6-a-o"></output></div><input id="so6-a" max="80" min="30" step="0.5" type="range" value="62"/></div>
+</div>
+<figcaption><b>Abb. 6</b> Dispersion: Der Brechungsindex hängt von der Wellenlänge ab und nimmt mit wachsender Wellenlänge ab. Rotes Licht wird deshalb schwächer gebrochen als blaues, das Prisma fächert weißes Licht in seine Farben auf. Flintglas hat eine deutlich stärkere Dispersion als Kronglas. Strahlengang mit den echten Winkeln berechnet (60°-Prisma).</figcaption>
+</figure>
+<p>Im <strong>Prismenspektrometer</strong> zerlegt man einfallendes Licht in seine Spektralanteile, bestimmt die Ablenkwinkel und daraus über den bekannten Brechungsindex die Wellenlängen. Damit kann man aus Spektrallinien auf die Zusammensetzung eines Mediums schließen oder umgekehrt den Brechungsindex eines Materials bei bekannter Wellenlänge messen (siehe auch <a href="gitter-interferometrie.html#spektrograph">Spektrographen</a>).</p>
+<h3>Regenbogen</h3>
+<p>Ein Regenbogen entsteht durch Brechung, Reflexion und Dispersion in Wassertropfen. Beim <strong>Hauptbogen</strong> wird das Licht im Tropfen einmal reflektiert, beim <strong>Nebenbogen</strong> zweimal. Der Nebenbogen ist schwächer, liegt weiter außen und zeigt die umgekehrte Farbfolge.</p>
+<figure class="fig">
+<canvas aria-label="Links ein Wassertropfen, in den Sonnenlicht fällt. Der Strahl wird beim Eintritt gebrochen, innen ein- oder zweimal reflektiert und beim Austritt erneut gebrochen, aufgefächert nach Farben. Rechts der Winkel zwischen austretendem Licht und Sonnenrichtung über der Einfallshöhe: Er hat ein Extremum, dort häuft sich das Licht." class="c-so7" id="cv-so7" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="so7-b">Einfallshöhe b / Tropfenradius</label><output id="so7-b-o"></output></div><input id="so7-b" max="0.99" min="0" step="0.005" type="range" value="0.86"/></div>
+<div class="ctrl"><div class="lab"><label for="so7-k">Bogen</label></div><select id="so7-k"><option value="1">Hauptbogen (1 Reflexion)</option><option value="2">Nebenbogen (2 Reflexionen)</option></select></div>
+</div>
+<figcaption><b>Abb. 7</b> Sonnenlicht wird beim Eintritt in einen Tropfen gebrochen, innen reflektiert und beim Austritt wieder gebrochen. Wegen der Dispersion geschieht das für jede Farbe etwas anders. Der Winkel zum Sonnenlicht hängt von der Einfallshöhe ab und hat ein Extremum (rechts): Dort treten viele Strahlen fast gleich aus, das Licht häuft sich. Für den Hauptbogen (eine Reflexion) liegt es bei etwa 42°, für den Nebenbogen (zwei Reflexionen) bei etwa 51°, mit umgekehrter Farbfolge.</figcaption>
+</figure>
+</section>
+<section id="formeln">
+<div class="step"><b>5</b><span class="eyebrow">Übersicht</span></div>
+<h2>Formeln auf einen Blick</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Größe</th>
+<th>Formel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflexionsgesetz</td>
+<td><span class="arithmatex">\(\alpha_1 = \alpha_3\)</span></td>
+</tr>
+<tr>
+<td>Brechungsgesetz (Snellius)</td>
+<td><span class="arithmatex">\(n_1\sin\alpha_1 = n_2\sin\alpha_2\)</span></td>
+</tr>
+<tr>
+<td>Grenzwinkel der Totalreflexion</td>
+<td><span class="arithmatex">\(\sin\alpha_T = n_{dünn}/n_{dicht}\)</span></td>
+</tr>
+<tr>
+<td>Akzeptanzwinkel Lichtleiter</td>
+<td><span class="arithmatex">\(\sin\theta_{max} = \sqrt{n_{Kern}^2 - n_{Mantel}^2}\)</span></td>
+</tr>
+<tr>
+<td>LIDAR-Abstand</td>
+<td><span class="arithmatex">\(d = c_0\,\Delta t/(2n)\)</span></td>
+</tr>
+<tr>
+<td>Dispersion</td>
+<td><span class="arithmatex">\(n = n(\lambda)\)</span>, meist fallend mit λ</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+    <footer>Alle Abbildungen sind didaktische Modelle. Inhalt nach der Vorlesung Photonik (FAU, Lehrstuhl für Photonische Technologien), Kapitel Geometrische Optik.</footer>
+  </main>
+</div>
+<script src="../assets/ui.js"></script>
+<script src="../assets/so.js"></script>
+<script>
+/* ---------- Schatten ---------- */
+(() => {
+  const c = $('#cv-so1'), ix = $('#so1-x'), id = $('#so1-d');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), xo = +ix.value, dl = +id.value; $('#so1-x-o').textContent = nf(xo, 2); $('#so1-d-o').textContent = nf(dl, 2);
+      const lx = w * 0.08, cy = h / 2, L = [[lx, cy - dl * h / 2, [255, 60, 60]], [lx, cy + dl * h / 2, [60, 220, 60]]], wx = w - 40, ox = lx + xo * (wx - lx), oh = h * 0.12;
+      const blocked = (lp, y) => { const t = (ox - lp[0]) / (wx - lp[0]), yy = lp[1] + t * (y - lp[1]); return Math.abs(yy - cy) < oh; };
+      ctx.fillStyle = '#111'; ctx.fillRect(wx, 0, 26, h);
+      for (let y = 0; y < h; y++) { const col = [0, 0, 0]; for (const lp of L) if (!blocked(lp, y)) for (let k = 0; k < 3; k++) col[k] += lp[2][k]; ctx.fillStyle = `rgb(${col.map(v => Math.min(255, v)).join(',')})`; ctx.fillRect(wx, y, 26, 1.2); }
+      for (const lp of L) { ctx.strokeStyle = `rgba(${lp[2].join(',')},0.7)`; ctx.lineWidth = 1.3;
+        for (const e of [-oh, oh]) { const t = (wx - lp[0]) / (ox - lp[0]), y = lp[1] + t * (cy + e - lp[1]); ctx.beginPath(); ctx.moveTo(lp[0], lp[1]); ctx.lineTo(wx, y); ctx.stroke(); } }
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(ox - 4, cy - oh, 8, 2 * oh);
+      for (const lp of L) { ctx.fillStyle = `rgb(${lp[2].join(',')})`; ctx.beginPath(); ctx.arc(lp[0], lp[1], 7, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Lampen', lx, 16); ctx.fillText('Gegenstand', ox, cy - oh - 8); ctx.fillText('Wand', wx + 13, 16);
+    }
+  });
+  [ix, id].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- Brechung ---------- */
+(() => {
+  const c = $('#cv-so2'), ia = $('#so2-a'), i1 = $('#so2-n1'), i2 = $('#so2-n2');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), a = +ia.value * Math.PI / 180, n1 = +i1.value, n2 = +i2.value; $('#so2-a-o').textContent = `${nf(+ia.value, 1)}°`;
+      const ox = w * 0.5, oy = h * 0.5, L = Math.min(w * 0.42, h * 0.46), s2 = n1 * Math.sin(a) / n2, tir = s2 > 1, a2 = tir ? null : Math.asin(s2), aT = n1 > n2 ? Math.asin(n2 / n1) : null;
+      ctx.fillStyle = rgba(tok('--elec'), 0.06 + 0.07 * (n1 - 1)); ctx.fillRect(0, 0, w, oy); ctx.fillStyle = rgba(tok('--elec'), 0.06 + 0.07 * (n2 - 1)); ctx.fillRect(0, oy, w, h - oy);
+      ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ox, oy - L); ctx.lineTo(ox, oy + L); ctx.stroke(); ctx.setLineDash([]);
+      const ray = (x1, y1, alpha) => { ctx.strokeStyle = rgba(tok('--hole'), alpha); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(x1, y1); ctx.stroke(); };
+      const sx = Math.sin(a), cx_ = Math.cos(a);
+      arrow(ctx, ox - sx * L, oy - cx_ * L, ox - sx * L * 0.45, oy - cx_ * L * 0.45, tok('--hole'), 2.5, 9); ctx.strokeStyle = tok('--hole'); ctx.beginPath(); ctx.moveTo(ox - sx * L * 0.45, oy - cx_ * L * 0.45); ctx.lineTo(ox, oy); ctx.stroke();
+      ray(ox + sx * L, oy - cx_ * L, tir ? 1 : 0.45);
+      if (!tir) ray(ox + Math.sin(a2) * L, oy + Math.cos(a2) * L, 1);
+      const arc = (r, from, to, col, lab) => { ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(ox, oy, r, Math.min(from, to), Math.max(from, to)); ctx.stroke(); const mid = (from + to) / 2; ctx.fillStyle = col; ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab, ox + (r + 16) * Math.cos(mid), oy + (r + 16) * Math.sin(mid) + 4); };
+      if (a > 0.01) { arc(40, -Math.PI / 2, -Math.PI / 2 - a, tok('--fg'), 'α₁'); arc(52, -Math.PI / 2, -Math.PI / 2 + a, rgba(tok('--fg'), 0.6), 'α₃'); if (!tir) arc(40, Math.PI / 2, Math.PI / 2 - a2, tok('--fg'), 'α₂'); }
+      ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--muted'); ctx.fillText(`Medium 1, n₁ = ${nf(n1, 2)}`, 10, 18); ctx.fillText(`Medium 2, n₂ = ${nf(n2, 2)}`, 10, oy + 20);
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(tir ? 'Totalreflexion' : `α₂ = ${nf(a2 * 180 / Math.PI, 1)}°`, w - 10, 18);
+      ctx.fillText(aT !== null ? `Grenzwinkel α_T = ${nf(aT * 180 / Math.PI, 1)}°` : 'kein Grenzwinkel (n₁ ≤ n₂)', w - 10, h - 10);
+      if (tir) { ctx.font = `600 13px ${DISP}`; ctx.fillStyle = tok('--hole'); ctx.textAlign = 'center'; ctx.fillText('kein gebrochener Strahl', ox, oy + 30); }
+    }
+  });
+  ia.addEventListener('input', () => m.draw()); [i1, i2].forEach(i => i.addEventListener('change', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- Fisch ---------- */
+(() => {
+  const c = $('#cv-so3'), ie = $('#so3-e'), NW = 1.33;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), ex = +ie.value; $('#so3-e-o').textContent = nf(ex, 2);
+      const sy = h * 0.42, F = [w * 0.22, h * 0.8], E = [w * ex, h * 0.1];
+      // Punkt an der Oberfläche finden, der Snellius erfüllt (Bisektion)
+      const solve = (Ex, Ey) => { let lo = F[0], hi = Ex; for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; const sw = (mid - F[0]) / Math.hypot(mid - F[0], sy - F[1]), sa = (Ex - mid) / Math.hypot(Ex - mid, Ey - sy); if (NW * sw - sa > 0) hi = mid; else lo = mid; } return (lo + hi) / 2; };
+      ctx.fillStyle = rgba(tok('--elec'), 0.15); ctx.fillRect(0, sy, w, h - sy); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(w, sy); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('Luft, n = 1', 10, 18); ctx.fillText('Wasser, n = 1,33', 10, sy + 18);
+      // zwei benachbarte Strahlen ins Auge (Pupille ±)
+      const P = [-5, 5].map(dx => { const x = solve(E[0] + dx, E[1]); return [x, E[0] + dx]; });
+      for (const [x, exx] of P) { ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(...F); ctx.lineTo(x, sy); ctx.lineTo(exx, E[1]); ctx.stroke(); }
+      // Rückverlängerungen schneiden → scheinbarer Ort
+      const line = ([x, exx]) => { const dx = x - exx, dy = sy - E[1]; return [x, sy, dx, dy]; };
+      const [l1, l2] = P.map(line), det = l1[2] * l2[3] - l1[3] * l2[2];
+      let A = null; if (Math.abs(det) > 1e-9) { const t = ((l2[0] - l1[0]) * l2[3] - (l2[1] - l1[1]) * l2[2]) / det; A = [l1[0] + t * l1[2], l1[1] + t * l1[3]]; }
+      if (A && A[1] > sy && A[1] < h * 1.5) { ctx.setLineDash([5, 4]); ctx.strokeStyle = rgba(tok('--hole'), 0.6); ctx.lineWidth = 1.5; for (const [x] of P) { ctx.beginPath(); ctx.moveTo(x, sy); ctx.lineTo(...A); ctx.stroke(); } ctx.setLineDash([]); }
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; const xm = P[0][0]; ctx.beginPath(); ctx.moveTo(xm, sy - 50); ctx.lineTo(xm, sy + 50); ctx.stroke(); ctx.setLineDash([]);
+      const fish = (x, y, alpha, lab) => { ctx.fillStyle = rgba(tok('--bin2'), alpha); ctx.beginPath(); ctx.ellipse(x, y, 18, 8, 0, 0, 2 * Math.PI); ctx.fill(); ctx.beginPath(); ctx.moveTo(x - 16, y); ctx.lineTo(x - 28, y - 8); ctx.lineTo(x - 28, y + 8); ctx.fill(); ctx.fillStyle = tok('--fg'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText(lab, x, y + 24); };
+      fish(F[0], F[1], 1, 'echter Fisch'); if (A && A[1] > sy) fish(A[0], A[1], 0.4, 'scheinbarer Fisch');
+      ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(E[0], E[1], 6, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Auge', E[0], E[1] - 10 < 10 ? E[1] + 20 : E[1] - 10);
+    }
+  });
+  ie.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Retroreflektor ---------- */
+(() => {
+  const c = $('#cv-so4'), ia = $('#so4-a'), iy = $('#so4-y');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), a = +ia.value * Math.PI / 180, off = +iy.value; $('#so4-a-o').textContent = `${nf(+ia.value, 1)}°`; $('#so4-y-o').textContent = nf(off, 2);
+      const vx = w * 0.72, vy = h * 0.5, S = Math.min(h * 0.42, w * 0.3); // Ecke, Spiegel unter ±45°
+      const M = [[vx, vy, [-Math.SQRT1_2, -Math.SQRT1_2]], [vx, vy, [-Math.SQRT1_2, Math.SQRT1_2]]]; // Spiegelgeraden durch die Ecke, Richtungen
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 4; for (const [x, y, d] of M) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + d[0] * S * 1.4, y + d[1] * S * 1.4); ctx.stroke(); }
+      ctx.strokeStyle = rgba(tok('--muted'), 0.6); ctx.lineWidth = 1; for (const [x, y, d] of M) { const ux = Math.SQRT1_2, uy = d[1] > 0 ? Math.SQRT1_2 : -Math.SQRT1_2; for (let k = 0.08; k < 1.4; k += 0.08) { const px = x + d[0] * S * k, py = y + d[1] * S * k; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + ux * 7, py + uy * 7); ctx.stroke(); } }
+      let p = [12, vy + off * S - Math.tan(a) * (vx - 12)], d = [Math.cos(a), Math.sin(a)], pts = [p];
+      for (let k = 0; k < 4; k++) { let best = Infinity, nrm = null;
+        for (const [x, y, md] of M) { const nx = -md[1], ny = md[0], den = d[0] * nx + d[1] * ny; if (Math.abs(den) < 1e-9) continue; const t = ((x - p[0]) * nx + (y - p[1]) * ny) / den; if (t < 1e-3) continue; const q = [p[0] + d[0] * t, p[1] + d[1] * t], s = (q[0] - x) * md[0] + (q[1] - y) * md[1]; if (s < 0 || s > S * 1.4) continue; if (t < best) { best = t; nrm = [nx, ny]; } }
+        if (!nrm) break; p = [p[0] + d[0] * best, p[1] + d[1] * best]; pts.push(p); d = reflect(d, nrm); }
+      pts.push([p[0] + d[0] * w * 1.5, p[1] + d[1] * w * 1.5]);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip(); ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2.4; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke(); ctx.restore();
+      arrow(ctx, pts[0][0], pts[0][1], pts[0][0] + Math.cos(a) * 60, pts[0][1] + Math.sin(a) * 60, tok('--hole'), 2.4, 9);
+      const back = Math.atan2(d[1], d[0]) * 180 / Math.PI;
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(`hin: ${nf(+ia.value, 1)}°   zurück: ${nf(back > 0 ? back - 180 : back + 180, 1)}° (+180°)`, 10, 18);
+    }
+  });
+  [ia, iy].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- Lichtleiter ---------- */
+(() => {
+  const c = $('#cv-so5'), ia = $('#so5-a'), ir = $('#so5-r'), im = $('#so5-m');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), th0 = +ia.value * Math.PI / 180, [n1, n2] = im.value === 'f' ? [1.48, 1.46] : [1.5, 1.0];
+      $('#so5-a-o').textContent = `${nf(+ia.value, 1)}°`;
+      const a = Math.max(10, Math.min(16, h * 0.035)), x0 = w * 0.12, xb = w * 0.36, cy = h * 0.86, maxR = Math.min(20, (w - xb - 2.2 * a - 6) / a, (cy - 50) / a), R = a * (1.5 + +ir.value * (maxR - 1.5)), C = [xb, cy - R], cl = a * 0.9;
+      $('#so5-r-o').textContent = `${nf(R / a, 1)} × Kernradius`;
+      const NA = Math.sqrt(Math.max(0, n1 * n1 - n2 * n2)), thMax = NA >= 1 ? Math.PI / 2 : Math.asin(NA);
+      // Faser zeichnen: Mantel, Kern
+      const band = (r0, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x0, cy - r0); ctx.lineTo(xb, cy - r0); ctx.arc(C[0], C[1], R - r0, Math.PI / 2, 0, true); ctx.lineTo(xb + R - r0, -10); ctx.lineTo(xb + R + r0, -10); ctx.lineTo(xb + R + r0, C[1]); ctx.arc(C[0], C[1], R + r0, 0, Math.PI / 2, false); ctx.lineTo(x0, cy + r0); ctx.closePath(); ctx.fill(); };
+      band(a + cl, rgba(tok('--muted'), 0.18)); band(a, rgba(tok('--elec'), 0.22));
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('Kern', x0 + 6, cy + 4); ctx.fillText('Mantel', x0 + 6, cy + a + cl - 3);
+      // Akzeptanzkegel
+      const cL = Math.min(x0 - 8, 70); ctx.fillStyle = rgba(tok('--accent'), 0.15); ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x0 - cL, cy - Math.tan(Math.min(thMax, 1.3)) * cL); ctx.lineTo(x0 - cL, cy + Math.tan(Math.min(thMax, 1.3)) * cL); ctx.closePath(); ctx.fill();
+      // Strahl verfolgen
+      const yin = cy + a * 0.3, s1 = Math.sin(th0) / n1, th1 = Math.asin(s1);
+      ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x0 - cL, yin - Math.tan(th0) * cL); ctx.lineTo(x0, yin); ctx.stroke();
+      let p = [x0, yin], d = [Math.cos(th1), Math.sin(th1)], pts = [p], leak = null, nTIR = 0;
+      const crit = n2 / n1;
+      for (let it = 0; it < 600; it++) {
+        const region = p[0] < xb - 1e-6 ? 0 : p[1] > C[1] + 1e-6 ? 1 : 2; let best = Infinity, nrm = null, kind = '';
+        const cand = (t, n, k) => { if (t > 1e-6 && t < best) { best = t; nrm = n; kind = k; } };
+        if (region === 0) { if (d[1] < 0) cand((cy - a - p[1]) / d[1], [0, 1], 'w'); if (d[1] > 0) cand((cy + a - p[1]) / d[1], [0, -1], 'w'); if (d[0] > 0) cand((xb - p[0]) / d[0], null, 'b'); if (d[0] < 0) cand((x0 - p[0]) / d[0], null, 'end'); }
+        else if (region === 1) { const ti = hitCircle(p, d, C, R - a), to = hitCircle(p, d, C, R + a);
+          if (isFinite(ti)) { const q = [p[0] + d[0] * ti, p[1] + d[1] * ti], r = Math.hypot(q[0] - C[0], q[1] - C[1]); cand(ti, [(q[0] - C[0]) / r, (q[1] - C[1]) / r], 'w'); }
+          if (isFinite(to)) { const q = [p[0] + d[0] * to, p[1] + d[1] * to], r = Math.hypot(q[0] - C[0], q[1] - C[1]); cand(to, [-(q[0] - C[0]) / r, -(q[1] - C[1]) / r], 'w'); }
+          if (d[1] < 0) cand((C[1] - p[1]) / d[1], null, 'b'); if (d[0] < 0) cand((xb - p[0]) / d[0], null, 'b'); }
+        else { if (d[0] < 0) cand((xb + R - a - p[0]) / d[0], [1, 0], 'w'); if (d[0] > 0) cand((xb + R + a - p[0]) / d[0], [-1, 0], 'w'); if (d[1] < 0) cand((-20 - p[1]) / d[1], null, 'end'); if (d[1] > 0) cand((C[1] - p[1]) / d[1], null, 'b'); }
+        if (!isFinite(best)) break;
+        p = [p[0] + d[0] * best, p[1] + d[1] * best];
+        if (kind === 'b') { p = [p[0] + d[0] * 1e-4, p[1] + d[1] * 1e-4]; continue; }
+        pts.push(p); if (kind === 'end' || p[0] > w + 40 || p[1] < -40) break;
+        const cosi = -(d[0] * nrm[0] + d[1] * nrm[1]), sini = Math.sqrt(Math.max(0, 1 - cosi * cosi));
+        if (sini >= crit) { d = reflect(d, nrm); nTIR++; } else { leak = [p, refract(d, nrm, n1, n2)]; break; }
+      }
+      ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2.2; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke();
+      if (leak && leak[1]) { ctx.setLineDash([4, 3]); ctx.strokeStyle = rgba(tok('--hole'), 0.6); ctx.beginPath(); ctx.moveTo(...leak[0]); ctx.lineTo(leak[0][0] + leak[1][0] * 60, leak[0][1] + leak[1][1] * 60); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(...leak[0], 5, 0, 2 * Math.PI); ctx.fill(); }
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = leak ? tok('--hole') : tok('--accent'); ctx.fillText(leak ? 'Licht tritt in den Mantel aus' : `geführt (${nTIR} Totalreflexionen)`, 10, 18);
+      ctx.font = `12.5px ${MONO}`; ctx.fillStyle = tok('--fg'); const nar = w < 560; ctx.fillText(nar ? `θ_max = ${nf(thMax * 180 / Math.PI, 1)}°, Grenzwinkel ${nf(Math.asin(crit) * 180 / Math.PI, 1)}°` : `Akzeptanzwinkel θ_max = ${nf(thMax * 180 / Math.PI, 1)}°   Grenzwinkel ${nf(Math.asin(crit) * 180 / Math.PI, 1)}°`, 10, 36);
+      ctx.fillText(nar ? `verlustfrei ab R ≈ ${nf((1 + crit) / (1 - crit), 0)} × Kernradius` : `verlustfrei für alle Strahlen ab R ≈ ${nf((1 + crit) / (1 - crit), 0)} × Kernradius`, 10, 54);
+    }
+  });
+  [ia, ir].forEach(i => i.addEventListener('input', () => m.draw())); im.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Dispersion ---------- */
+(() => {
+  const c = $('#cv-so6'), ig = $('#so6-g'), ia = $('#so6-a'), WL = [400, 450, 500, 550, 600, 650, 700];
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), nf_ = GLASS[ig.value], th = +ia.value * Math.PI / 180, narrow = w < 560; $('#so6-a-o').textContent = `${nf(+ia.value, 1)}°`;
+      const sw = narrow ? w : w * 0.62, sh = narrow ? h * 0.58 : h;
+      const s = Math.min(sw * 0.36, sh * 0.62), cx = sw * 0.36, base = sh * 0.72;
+      const A = [cx, base - s * Math.sqrt(3) / 2], B = [cx - s / 2, base], Cc = [cx + s / 2, base];
+      ctx.fillStyle = rgba(tok('--elec'), 0.15); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.lineTo(...Cc); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // linke Fläche A→B, Normale nach außen
+      const e1 = [B[0] - A[0], B[1] - A[1]], L1 = Math.hypot(...e1), n1o = [-e1[1] / L1, e1[0] / L1]; // nach links-oben außen
+      const hitP = [A[0] + e1[0] * 0.5, A[1] + e1[1] * 0.5];
+      const ang = Math.atan2(-n1o[1], -n1o[0]) - th, din = [Math.cos(ang), Math.sin(ang)]; // Einfallsrichtung: Winkel th zur Innennormalen
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hitP[0] - din[0] * sw, hitP[1] - din[1] * sw); ctx.lineTo(...hitP); ctx.stroke();
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hitP[0] + n1o[0] * 40, hitP[1] + n1o[1] * 40); ctx.lineTo(hitP[0] - n1o[0] * 40, hitP[1] - n1o[1] * 40); ctx.stroke(); ctx.setLineDash([]);
+      const e2 = [Cc[0] - A[0], Cc[1] - A[1]], L2 = Math.hypot(...e2), n2o = [e2[1] / L2, -e2[0] / L2]; // rechte Fläche, Normale nach rechts außen
+      const out = [];
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sw, sh); ctx.clip();
+      for (const l of WL) { const n = nf_(l), d1 = refract(din, n1o, 1, n); if (!d1) continue;
+        // Schnitt mit rechter Fläche
+        const den = d1[0] * n2o[0] + d1[1] * n2o[1], t = ((A[0] - hitP[0]) * n2o[0] + (A[1] - hitP[1]) * n2o[1]) / den, q = [hitP[0] + d1[0] * t, hitP[1] + d1[1] * t];
+        const d2 = refract(d1, [-n2o[0], -n2o[1]], n, 1);
+        ctx.strokeStyle = wlcol(l, 0.85); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(...hitP); ctx.lineTo(...q); ctx.stroke();
+        if (d2) { ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(...q); ctx.lineTo(q[0] + d2[0] * sw, q[1] + d2[1] * sw); ctx.stroke(); out.push([l, Math.atan2(d2[1], d2[0]) - ang]); } }
+      ctx.restore();
+      const dev = l => { const o = out.find(x => x[0] === l); return o ? o[1] * 180 / Math.PI : NaN; };
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(out.length === WL.length ? `Ablenkung: violett ${nf(dev(400), 1)}°, rot ${nf(dev(700), 1)}°` : out.length ? 'kurze Wellenlängen werden an der Austrittsfläche totalreflektiert' : 'Totalreflexion an der Austrittsfläche', 10, 18);
+      // n(λ)
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, ys = [GLASS.bk7(700) - 0.01, GLASS.sf10(400) + 0.01];
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 400, x1: 700, y0: ys[0], y1: ys[1], xt: [400, 500, 600, 700], yt: [1.5, 1.6, 1.7, 1.8], yf: v => nf(v, 1), xl: 'Wellenlänge (nm)', yl: 'Brechungsindex n', l: 46, t: 26 });
+      clipBox(ctx, f);
+      for (let l = 400; l < 700; l += 5) { ctx.fillStyle = wlcol(l, 0.15); ctx.fillRect(f.X(l), f.by, f.X(l + 5) - f.X(l) + 0.5, f.bh); }
+      for (const [k, lab] of [['bk7', 'BK7'], ['sf10', 'SF10']]) { ctx.strokeStyle = k === ig.value ? tok('--fg') : rgba(tok('--muted'), 0.6); ctx.lineWidth = k === ig.value ? 2.4 : 1.4; ctx.beginPath(); for (let l = 400; l <= 700; l += 2) { const p = [f.X(l), f.Y(GLASS[k](l))]; l > 400 ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.fillStyle = ctx.strokeStyle; ctx.font = `11px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText(lab, f.X(690), f.Y(GLASS[k](690)) - 6); }
+      ctx.restore();
+    }
+  });
+  ig.addEventListener('change', () => m.draw()); ia.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Regenbogen ---------- */
+(() => {
+  const c = $('#cv-so7'), ib = $('#so7-b'), ik = $('#so7-k'), WL = [[410, 'violett'], [470, ''], [530, ''], [580, ''], [650, 'rot']];
+  // Winkel zwischen Austrittsstrahl und Rückrichtung zur Sonne (Regenbogenwinkel) für k Reflexionen
+  const bow = (b, n, k) => { const i = Math.asin(b), r = Math.asin(b / n), D = 2 * (i - r) + k * (Math.PI - 2 * r); return k === 1 ? Math.PI - D : D - Math.PI; };
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), b = +ib.value, k = +ik.value, narrow = w < 560; $('#so7-b-o').textContent = nf(b, 3);
+      const sw = narrow ? w : w * 0.5, sh = narrow ? h * 0.52 : h, R = Math.min(sw, sh) * 0.3, O = [sw * 0.55, sh * 0.5];
+      ctx.fillStyle = rgba(tok('--elec'), 0.15); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(...O, R, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      const y0 = O[1] - b * R, x0 = O[0] - Math.sqrt(Math.max(0, R * R - (y0 - O[1]) ** 2));
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(4, y0); ctx.lineTo(x0, y0); ctx.stroke(); ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('Sonnenlicht', 6, y0 - 6);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sw, sh); ctx.clip();
+      for (const [l] of WL) { const n = GLASS.wasser(l); let p = [x0, y0], d = refract([1, 0], [(p[0] - O[0]) / R, (p[1] - O[1]) / R], 1, n); const pts = [p];
+        for (let j = 0; j <= k; j++) { const t = hitCircle(p, d, O, R, 1e-6); p = [p[0] + d[0] * t, p[1] + d[1] * t]; pts.push(p); const nrm = [(p[0] - O[0]) / R, (p[1] - O[1]) / R];
+          if (j < k) d = reflect(d, nrm); else { d = refract(d, [-nrm[0], -nrm[1]], n, 1); } }
+        ctx.strokeStyle = wlcol(l, 0.75); ctx.lineWidth = 1.5; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke();
+        if (d) { ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(p[0] + d[0] * sw, p[1] + d[1] * sw); ctx.stroke(); } }
+      ctx.restore();
+      // Winkel über Einfallshöhe
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, y1 = k === 1 ? 45 : 70, y0_ = k === 1 ? 0 : 45;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0, x1: 1, y0: y0_, y1, xt: [0, 0.25, 0.5, 0.75, 1], xf: v => nf(v, 2), yt: k === 1 ? [0, 10, 20, 30, 40] : [45, 50, 55, 60, 65, 70], xl: 'Einfallshöhe b / R', yl: 'Winkel zur Sonnenrichtung (°)', l: 50, t: 26 });
+      clipBox(ctx, f);
+      for (const [l] of WL) { ctx.strokeStyle = wlcol(l, 0.9); ctx.lineWidth = 1.8; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const bb = i / 300 * 0.999, v = bow(bb, GLASS.wasser(l), k) * 180 / Math.PI, p = [f.X(bb), f.Y(v)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.strokeStyle = tok('--fg'); ctx.setLineDash([4, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(b), f.by); ctx.lineTo(f.X(b), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      const ex = l => { let best = k === 1 ? -1 : 9; for (let i = 0; i <= 2000; i++) { const v = bow(i / 2000 * 0.9999, GLASS.wasser(l), k); best = k === 1 ? Math.max(best, v) : Math.min(best, v); } return best * 180 / Math.PI; };
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(`Bogen: rot ${nf(ex(650), 1)}°, violett ${nf(ex(410), 1)}°`, f.bx, py + 14);
+    }
+  });
+  ib.addEventListener('input', () => m.draw()); ik.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>
