@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gitter, Interferometrie, Spektroskopie</title>
+<!-- Erzeugt von build.py aus src/pages/physik/gitter-interferometrie.md. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/gi.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" aria-label="Inhalt">
+    <div class="eyebrow">Inhalt</div>
+    <ol>
+      <li><a href="#ueberblick"><span class="n">0</span><span>Überblick</span></a></li>
+      <li class="lv">Gitter</li>
+      <li><a href="#mehrfachspalt"><span class="n">1</span><span>Mehrfachspalt</span></a></li>
+      <li><a href="#gitter"><span class="n">2</span><span>Gitter</span></a></li>
+      <li><a href="#bragg"><span class="n">3</span><span>Bragg und Blaze</span></a></li>
+      <li class="lv">Messtechnik</li>
+      <li><a href="#interferometrie"><span class="n">4</span><span>Interferometrie</span></a></li>
+      <li><a href="#spektrograph"><span class="n">5</span><span>Spektrographen</span></a></li>
+      <li><a href="#hsi"><span class="n">6</span><span>Hyperspektral</span></a></li>
+    </ol>
+  </nav>
+  <main>
+    <header id="ueberblick">
+      <p class="backlink"><a href="../index.html">← Wiki</a> · <a href="../index.html#physik">Physik</a></p>
+      <div class="topbar"><div class="eyebrow">Physik · Optik</div>
+        <div class="theme" role="group" aria-label="Darstellung"><button type="button" data-t="light">Hell</button><button type="button" data-t="dark">Dunkel</button><button type="button" data-t="system">System</button></div></div>
+      <h1>Gitter, Interferometrie, Spektroskopie</h1>
+      <p class="lede">Interferenz und Beugung (siehe <a href="wellen-interferenz.html">Wellen und Interferenz</a> und <a href="beugung-aufloesung.html">Beugung und Auflösung</a>) sind nicht nur Grenzen, sondern Werkzeuge. Gitter zerlegen Licht nach Wellenlängen, Interferometer messen Wege auf Bruchteile einer Wellenlänge genau, Spektrographen und Hyperspektralkameras machen daraus Messgeräte.</p>
+    </header>
+    <details class="toc-mobile"><summary><span class="lab">Inhalt</span><span class="cur"></span></summary><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#mehrfachspalt"><span class="n">1</span><span>Mehrfachspalt</span></a></li><li><a href="#gitter"><span class="n">2</span><span>Gitter</span></a></li><li><a href="#bragg"><span class="n">3</span><span>Bragg und Blaze</span></a></li><li><a href="#interferometrie"><span class="n">4</span><span>Interferometrie</span></a></li><li><a href="#spektrograph"><span class="n">5</span><span>Spektrographen</span></a></li><li><a href="#hsi"><span class="n">6</span><span>Hyperspektral</span></a></li></ol></details>
+<section id="mehrfachspalt">
+<div class="step"><b>1</b><span class="eyebrow">Gitter</span></div>
+<h2>Mehrfachspalt</h2>
+<p>Hinter N gleichen Spalten im Abstand a überlagern sich N Teilwellen. In Richtungen, in denen benachbarte Spalte einen Gangunterschied von ganzzahligen Wellenlängen haben, verstärken sich alle: <strong>Hauptmaxima</strong> bei</p>
+<div class="eq">\[
+a\sin\theta_m = m\lambda, \qquad m = 0, \pm1, \pm2, \dots
+\]</div>
+<p>Je mehr Spalte, desto schmaler und schärfer werden die Hauptmaxima, dazwischen liegen N − 2 schwache Nebenmaxima. Die Auflösung steigt also mit der Zahl der Spalte.</p>
+<figure class="fig">
+<canvas aria-label="Intensitätsverteilung hinter N Spalten über dem Beugungswinkel. Mit wachsendem N werden die Hauptmaxima schmaler und schärfer, dazwischen liegen N minus 2 schwache Nebenmaxima. Gestrichelt die Einhüllende des Einzelspalts." class="c-gi1" id="cv-gi1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi1-n">Anzahl Spalte N</label><output id="gi1-n-o"></output></div><input id="gi1-n" max="16" min="1" step="1" type="range" value="2"/></div>
+<div class="ctrl"><div class="lab"><label for="gi1-b">Spaltbreite b / Abstand a</label><output id="gi1-b-o"></output></div><input id="gi1-b" max="1" min="0.1" step="0.01" type="range" value="0.3"/></div>
+</div>
+<figcaption><b>Abb. 1</b> N Spalte der Breite b im Abstand a. Hauptmaxima liegen bei \(a\sin\theta = m\lambda\), unabhängig von N. Mit mehr Spalten werden sie schmaler, dazwischen entstehen N − 2 schwache Nebenmaxima. Die Einhüllende (gestrichelt) ist das Beugungsbild eines einzelnen Spalts; wo sie null wird, fehlen Hauptmaxima.</figcaption>
+</figure>
+<p>Da der Beugungswinkel von λ abhängt, zerlegt ein Mehrfachspalt weißes Licht: In der Mitte überlagern sich alle Farben zu einem weißen Streifen, außen entstehen Spektren, deren Breite mit der Wellenlänge wächst.</p>
+</section>
+<section id="gitter">
+<div class="step"><b>2</b><span class="eyebrow">Gitter</span></div>
+<h2>Gitter</h2>
+<p>Ein <strong>Gitter</strong> ist eine regelmäßige Anordnung beugender Elemente, im Prinzip ein Mehrfachspalt mit sehr vielen Spalten. Es gilt dieselbe Gleichung wie beim Doppelspalt, nur sind die Maxima viel schärfer getrennt:</p>
+<div class="eq">\[
+\sin\theta_m = \frac{m\lambda}{a}, \qquad m_{max} = \frac{a}{\lambda}
+\]</div>
+<p>Man kennzeichnet Gitter durch die Linienzahl (Linien pro mm) oder die Gitterperiode a (µm). Nach der Bauart unterscheidet man:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Amplitudengitter</th>
+<th>Phasengitter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transmission</td>
+<td>Mehrfachspalt</td>
+<td>geritztes Glas</td>
+</tr>
+<tr>
+<td>Reflexion</td>
+<td>Spiegel mit Streifen</td>
+<td>geritzter Spiegel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Alltagsbeispiele für Reflexionsgitter sind CDs und DVDs.</p>
+<figure class="fig">
+<canvas aria-label="Oben das farbige Bild auf einem Schirm hinter einem Gitter, unten die Intensitätsverläufe für drei Wellenlängen. Bei weißem Licht ist das Maximum nullter Ordnung weiß, die höheren Ordnungen sind zu Spektren aufgefächert, rot außen." class="c-gi2" id="cv-gi2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi2-s">Lichtquelle</label></div><select id="gi2-s"><option value="w">weiß (400–700 nm)</option><option value="650">rot, 650 nm</option><option value="532">grün, 532 nm</option><option value="450">blau, 450 nm</option></select></div>
+<div class="ctrl"><div class="lab"><label for="gi2-n">Anzahl Spalte N</label><output id="gi2-n-o"></output></div><input id="gi2-n" max="30" min="2" step="1" type="range" value="10"/></div>
+</div>
+<figcaption><b>Abb. 2</b> Gitter mit 500 Linien/mm. Wie weit eine Ordnung abgelenkt wird, hängt nach \(\sin\theta_m = m\lambda/a\) von der Wellenlänge ab: Rot wird stärker gebeugt als Blau. Weißes Licht ist eine Überlagerung vieler Wellenlängen. In der 0. Ordnung fallen alle zusammen und ergeben einen weißen Streifen, ab der 1. Ordnung entsteht ein Spektrum, höhere Ordnungen überlappen.</figcaption>
+</figure>
+<h3>Spektrales Auflösungsvermögen</h3>
+<p>Zwei Wellenlängen λ und λ + Δλ gelten als getrennt, wenn das Maximum der einen auf das erste Minimum der anderen fällt. Das Auflösungsvermögen eines Gitters ist:</p>
+<div class="eq">\[
+\frac{\lambda}{\Delta\lambda} = m\,N
+\]</div>
+<dl class="sym">
+<dt>m</dt><dd>Beugungsordnung</dd>
+<dt>N</dt><dd>Zahl der kohärent beleuchteten Gitterlinien</dd>
+</dl>
+<p>Höhere Ordnungen lösen besser auf, sind aber lichtschwächer. Deshalb hilft vor allem, viele Linien zu beleuchten. Weil <span class="arithmatex">\(\theta_m\)</span> nicht linear von λ abhängt, gibt man das Auflösungsvermögen für eine bestimmte Wellenlänge an.</p>
+<figure class="fig">
+<canvas aria-label="Zwei benachbarte Wellenlängen erzeugen am Gitter in der gewählten Ordnung je ein Maximum. Mit wenigen beleuchteten Linien verschmelzen sie, mit vielen Linien oder höherer Ordnung werden sie getrennt." class="c-gi3" id="cv-gi3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi3-n">beleuchtete Linien N</label><output id="gi3-n-o"></output></div><input id="gi3-n" max="3.5" min="1" step="0.01" type="range" value="2.6"/></div>
+<div class="ctrl"><div class="lab"><label for="gi3-m">Ordnung m</label><output id="gi3-m-o"></output></div><input id="gi3-m" max="2" min="1" step="1" type="range" value="1"/></div>
+<div class="ctrl"><div class="lab"><label for="gi3-d">Abstand Δλ</label><output id="gi3-d-o"></output></div><input id="gi3-d" max="2" min="0.05" step="0.01" type="range" value="0.6"/></div>
+</div>
+<figcaption><b>Abb. 3</b> Zwei Wellenlängen um 589 nm (bei Δλ = 0,6 nm die Natrium-D-Linien) an einem Gitter mit 600 Linien/mm, Ausschnitt um die m-te Ordnung. Die Maxima werden mit mehr beleuchteten Linien schmaler und rücken in höherer Ordnung weiter auseinander. Getrennt sind sie, wenn das Maximum der einen auf das erste Minimum der anderen fällt: \(\lambda/\Delta\lambda \le m\,N\).</figcaption>
+</figure>
+</section>
+<section id="bragg">
+<div class="step"><b>3</b><span class="eyebrow">Gitter</span></div>
+<h2>Faser-Bragg- und Blaze-Gitter</h2>
+<p>Ein <strong>Faser-Bragg-Gitter</strong> ist ein Interferenzfilter, eingeschrieben in den Kern einer Glasfaser: Der Brechungsindex ist periodisch moduliert. Nur Licht der Bragg-Wellenlänge wird reflektiert, alles andere läuft durch:</p>
+<div class="eq">\[
+\lambda_B = 2\,n\,\Lambda
+\]</div>
+<dl class="sym">
+<dt>Λ</dt><dd>Gitterperiode</dd>
+<dt>n</dt><dd>Brechungsindex des Faserkerns</dd>
+</dl>
+<p>Anwendungen sind Kanalfilter in der optischen Nachrichtentechnik, wellenlängenselektive Faserspiegel in fasergekoppelten Diodenlasern und Sensoren für Temperatur und Dehnung, die die Verschiebung von <span class="arithmatex">\(\lambda_B\)</span> auswerten.</p>
+<figure class="fig">
+<canvas aria-label="Oben eine Glasfaser mit periodisch moduliertem Brechungsindex, unten das reflektierte und das durchgelassene Spektrum. Dehnung oder Erwärmung verschiebt die reflektierte Bragg-Wellenlänge." class="c-gi4" id="cv-gi4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi4-e">Dehnung ε</label><output id="gi4-e-o"></output></div><input id="gi4-e" max="3000" min="0" step="10" type="range" value="0"/></div>
+<div class="ctrl"><div class="lab"><label for="gi4-t">Temperaturänderung ΔT</label><output id="gi4-t-o"></output></div><input id="gi4-t" max="100" min="-40" step="1" type="range" value="0"/></div>
+</div>
+<figcaption><b>Abb. 4</b> Faser-Bragg-Gitter (2 mm lang, Kernindex 1,447). Die Teilreflexionen an den periodischen Brechzahländerungen addieren sich nur für die <b>Bragg-Wellenlänge</b> \(\lambda_B = 2\,n\,\Lambda\) konstruktiv; dieses Licht wird reflektiert (blau), der Rest läuft durch (grau). Dehnung und Temperatur ändern Λ und n, die Linie wandert: etwa 1,2 pm pro µε und 10 pm pro Kelvin bei 1550 nm.</figcaption>
+</figure>
+<p>Bei einem normalen Gitter landet der größte Teil der Energie in der 0. Ordnung, die keine spektrale Information trägt. <strong>Blaze-Gitter</strong> sind Reflexionsgitter mit sägezahnförmigen Furchen. Der Furchenwinkel φ ist so gewählt, dass die Reflexion an der Stufenfläche in dieselbe Richtung zeigt wie eine bestimmte Beugungsordnung m:</p>
+<div class="eq">\[
+\varphi = \tfrac{1}{2}\arcsin\frac{m\lambda}{a}
+\]</div>
+<p>So geht der Großteil des Lichts in diese Ordnung. Einsatz: Monochromatoren und Spektrometer.</p>
+</section>
+<section id="interferometrie">
+<div class="step"><b>4</b><span class="eyebrow">Messtechnik</span></div>
+<h2>Interferometrie</h2>
+<p>Für Interferenz braucht man zwei kohärente Wellen. Man gewinnt sie aus einer Quelle auf zwei Arten:</p>
+<ul class="tight">
+<li><strong>Wellenfrontteilung:</strong> Verschiedene Teile derselben Wellenfront werden genutzt, etwa am Doppelspalt.</li>
+<li><strong>Amplitudenteilung:</strong> Ein Strahlteiler spaltet den Strahl in zwei kohärente Teilstrahlen.</li>
+</ul>
+<h3>Michelson-Interferometer</h3>
+<p>Ein Strahlteiler schickt den Laserstrahl in einen Referenzarm mit festem Spiegel und einen Messarm mit verschiebbarem Spiegel, danach werden beide wieder überlagert. Verschiebt man den Messspiegel um λ/4, wird der optische Weg um λ/2 länger, und das Signal wechselt von hell nach dunkel. Mit einem HeNe-Laser (633 nm) sind das 158 nm. Das Michelson-Interferometer misst so Verschiebungen und Abstände hochgenau.</p>
+<p>Kippt man den Referenzspiegel leicht, entstehen auf dem Schirm parallele Streifen, die je nach Bewegungsrichtung nach links oder rechts wandern. Zwei passend versetzte Detektoren erkennen so auch die Richtung (<strong>bidirektionales Streifenzählen</strong>).</p>
+<figure class="fig">
+<canvas aria-label="Links der Aufbau eines Michelson-Interferometers mit Laser, Strahlteiler, festem Referenzspiegel, verschiebbarem Messspiegel und Schirm mit Streifenmuster. Rechts die Signale zweier Detektoren über der Spiegelverschiebung und ein Streifenzähler." class="c-gi5" id="cv-gi5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi5-d">Spiegelverschiebung d</label><output id="gi5-d-o"></output></div><input id="gi5-d" max="1000" min="0" step="1" type="range" value="0"/></div>
+<button class="btn" id="gi5-play" type="button">Abspielen</button>
+</div>
+<figcaption><b>Abb. 5</b> Michelson-Interferometer mit HeNe-Laser (λ = 633 nm). Verschiebt man den Messspiegel um d, verlängert sich der Weg im Messarm um 2d. Bei d = λ/4 = 158 nm wechselt das Signal von hell nach dunkel, je λ/2 = 316 nm Verschiebung läuft ein Streifen durch. Der Referenzspiegel ist leicht verkippt, auf dem Schirm entstehen parallele Streifen. Zwei Detektoren im Abstand einer Viertel-Streifenbreite liefern um 90° versetzte Signale; welches vorauseilt, verrät die Bewegungsrichtung.</figcaption>
+</figure>
+<p>Fehlerquellen:</p>
+<ul class="tight">
+<li>Die Laserwellenlänge ist der Maßstab. Laserstabilität, Temperatur, Luftfeuchte und Druck ändern sie, deshalb misst und korrigiert man die Umgebungsbedingungen.</li>
+<li>Der Messspiegel ist sehr kippempfindlich, der reflektierte Strahl ändert seinen Winkel doppelt so stark. Abhilfe ist ein Retroreflektor (Tripelprisma).</li>
+</ul>
+<div class="note">
+<p>Mit einer einzigen Wellenlänge misst ein Interferometer nur relative Bewegungen. Positionen, die sich um ein Vielfaches von λ/2 unterscheiden, liefern dasselbe Signal, eine absolute Abstandsmessung ist damit mehrdeutig.</p>
+</div>
+</section>
+<section id="spektrograph">
+<div class="step"><b>5</b><span class="eyebrow">Messtechnik</span></div>
+<h2>Spektrographen und Monochromatoren</h2>
+<p>Ein <strong>Spektrograph</strong> trennt Licht räumlich nach Wellenlängen und bildet das Spektrum auf einen Zeilen- oder Flächensensor ab. Ein <strong>Monochromator</strong> lässt durch einen Austrittsspalt nur ein schmales Wellenlängenintervall auf einen einzelnen Detektor.</p>
+<ul class="tight">
+<li><strong>Prismenspektrograph:</strong> nutzt die Dispersion <span class="arithmatex">\(n(\lambda)\)</span>. Vorteile: kompakt, eindeutige Zuordnung der Wellenlänge. Nachteil: geringe Dispersion und spektrale Auflösung.</li>
+<li><strong>Gitterspektrograph:</strong> nutzt die wellenlängenabhängige Beugung am Gitter. Hohe Auflösung, aber mehrere Ordnungen.</li>
+</ul>
+<figure class="fig">
+<canvas aria-label="Weißes Licht wird von einem Prisma oder einem Gitter in seine Farben zerlegt und fällt auf einen Detektor. Beim Prisma wird Blau stärker abgelenkt und das Spektrum ist ungleichmäßig gestaucht, beim Gitter wird Rot stärker abgelenkt und es entstehen mehrere Ordnungen." class="c-gi6" id="cv-gi6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi6-t">dispersives Element</label></div><select id="gi6-t"><option value="p">Prisma (BK7, 60°)</option><option value="g">Gitter (600 Linien/mm)</option></select></div>
+</div>
+<figcaption><b>Abb. 6</b> Prismenspektrograph: Die Dispersion \(n(\lambda)\) bricht kurze Wellenlängen stärker, Blau wird am meisten abgelenkt. Die Zuordnung ist eindeutig, aber die Auflösung gering und die Skala ungleichmäßig (Winkel hier 15-fach überhöht). Gitterspektrograph: \(\sin\theta = m\lambda/a\) lenkt Rot am stärksten ab, die Skala ist fast linear und die Auflösung hoch, dafür gibt es mehrere Ordnungen. Mit Austrittsspalt statt Zeilensensor wird daraus ein Monochromator.</figcaption>
+</figure>
+</section>
+<section id="hsi">
+<div class="step"><b>6</b><span class="eyebrow">Messtechnik</span></div>
+<h2>Hyperspektrale Bildgebung</h2>
+<p><strong>Hyperspektral-Imaging (HSI)</strong> verbindet Bild und Spektrum: Zu jedem Bildpunkt wird ein Spektrum aufgenommen. Typisch scannt man die Szene zeilen- oder spaltenweise und bildet das Spektrum jeder Zeile auf einen Sensor ab. Das Ergebnis ist ein dreidimensionaler <strong>Datenwürfel</strong> (x, y, λ).</p>
+<p>Anwendungen: Recycling (Sortieren von Kunststoffen), Pharmaindustrie (fehlende Tabletten, Wirkstoffe unterscheiden, Beschichtungsfehler), Lebensmittelprüfung, Agrarforschung, Medizin (Tumorerkennung, Operationsunterstützung, Gewebeanalyse) und Materialbearbeitung.</p>
+<figure class="fig">
+<canvas aria-label="Links eine Szene als Bild bei einer wählbaren Wellenlänge, rechts das Spektrum des angetippten Bildpunkts im Vergleich zu den Referenzspektren von Pflanze, zwei Kunststoffen, Holz und Förderband." class="c-gi7" id="cv-gi7" role="img" tabindex="0"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi7-l">Wellenlänge</label><output id="gi7-l-o"></output></div><input id="gi7-l" max="1000" min="400" step="5" type="range" value="550"/></div>
+<button class="btn" id="gi7-play" type="button">Zeilen-Scan</button>
+</div>
+<figcaption><b>Abb. 7</b> Hyperspektrale Bildgebung: Zu jedem Bildpunkt wird ein ganzes Spektrum aufgenommen, das Ergebnis ist ein Datenwürfel (x, y, λ). Meist scannt man die Szene Zeile für Zeile und bildet das Spektrum jeder Zeile über ein Gitter auf einen Flächensensor ab (Zeilen-Scan). Links eine Schicht des Würfels, rechts das Spektrum am gewählten Punkt (antippen). Bei 550 nm sehen die beiden Kunststoffe gleich aus, im nahen Infrarot unterscheiden sie sich, etwa für die Sortierung beim Recycling. Spektren vereinfacht.</figcaption>
+</figure>
+<h3>Temperaturmessung</h3>
+<p>Heiße Körper strahlen ungefähr wie ein schwarzer Strahler, die Form ihres Spektrums hängt nur von der Temperatur ab (Planck). Nimmt man das Spektrum über einen breiten Bereich auf, lässt sich die Temperatur bestimmen, zum Beispiel beim Laserschweißen: Ist der Prozess stabil, bleibt das Spektrum gleich, und die Temperatur des Schmelzbads lässt sich ablesen. In der Vorlesung wird dafür eine kamerabasierte Lösung aus Fotokomponenten und Hochgeschwindigkeitskamera gezeigt.</p>
+<figure class="fig">
+<canvas aria-label="Spektrale Strahldichte eines schwarzen Körpers über der Wellenlänge in logarithmischer Darstellung für eine wählbare Temperatur, mit markiertem Maximum und sichtbarem Bereich." class="c-gi8" id="cv-gi8" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi8-t">Temperatur T</label><output id="gi8-t-o"></output></div><input id="gi8-t" max="3500" min="800" step="10" type="range" value="1800"/></div>
+</div>
+<figcaption><b>Abb. 8</b> Planck-Spektrum eines schwarzen Strahlers. Mit steigender Temperatur wächst die Strahlung bei allen Wellenlängen, und das Maximum wandert nach dem Wienschen Verschiebungsgesetz \(\lambda_{max} = 2898\ \mu\mathrm{m\,K}/T\) zu kürzeren Wellenlängen. Weil die Form des Spektrums nur von T abhängt, kann man aus einem gemessenen Spektrum die Temperatur bestimmen, etwa per Hyperspektralkamera am Schmelzbad beim Laserschweißen. Grau: 1000, 2000 und 3000 K zum Vergleich.</figcaption>
+</figure>
+</section>
+    <footer>Alle Abbildungen sind didaktische Modelle. Inhalt nach der Vorlesung Photonik (FAU, Lehrstuhl für Photonische Technologien), Kapitel Wellenoptik (2).</footer>
+  </main>
+</div>
+<script src="../assets/ui.js"></script>
+<script src="../assets/gi.js"></script>
+<script>
+/* ---------- Mehrfachspalt ---------- */
+(() => {
+  const c = $('#cv-gi1'), inn = $('#gi1-n'), ib = $('#gi1-b'), U = 3.5;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), N = +inn.value, r = +ib.value;
+      $('#gi1-n-o').textContent = N; $('#gi1-b-o').textContent = nf(r, 2);
+      const f = frame(ctx, 0, 0, w, h, { x0: -U, x1: U, y0: 0, y1: 1.08, xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'a · sin θ / λ  (Ordnung m)', yl: 'Intensität', l: 46, t: 24 });
+      clipBox(ctx, f);
+      const env = u => sinc(Math.PI * r * u) ** 2, P = Math.max(800, Math.round(f.bw * 3));
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 1.4; ctx.beginPath();
+      for (let i = 0; i <= 400; i++) { const u = -U + 2 * U * i / 400, p = [f.X(u), f.Y(env(u))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i <= P; i++) { const u = -U + 2 * U * i / P, p = [f.X(u), f.Y(env(u) * gfac(u, N))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right';
+      ctx.fillText(N === 1 ? 'Einzelspalt' : `${N - 2} Nebenmaxima je Ordnung`, f.bx + f.bw, 16);
+    }
+  });
+  [inn, ib].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- Gitter mit Weißlicht ---------- */
+(() => {
+  const c = $('#cv-gi2'), is = $('#gi2-s'), inn = $('#gi2-n'), A = 2000, S = 0.95; // a in nm, sinθ-Bereich ±S
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), N = +inn.value, src = is.value; $('#gi2-n-o').textContent = N;
+      const wls = src === 'w' ? Array.from({ length: 31 }, (_, i) => 400 + 10 * i) : [+src];
+      const I = (s, l) => sinc(Math.PI * 0.3 * A * s / l) ** 2 * gfac(A * s / l, N);
+      const x0 = 46, x1 = w - 12, bw = x1 - x0, sh = h * 0.32, P = Math.round(bw);
+      const col = new Float32Array(3 * (P + 1)); let mx = 0;
+      for (let i = 0; i <= P; i++) { const s = -S + 2 * S * i / P; for (const l of wls) { const v = I(s, l), [r, g, b] = wl2rgb(l); col[3 * i] += v * r; col[3 * i + 1] += v * g; col[3 * i + 2] += v * b; } mx = Math.max(mx, col[3 * i], col[3 * i + 1], col[3 * i + 2]); }
+      ctx.fillStyle = '#000'; ctx.fillRect(x0, 8, bw, sh);
+      for (let i = 0; i <= P; i++) { const k = 1.6 / mx, q = v => Math.round(255 * Math.min(1, Math.pow(v * k, 0.7))); ctx.fillStyle = `rgb(${q(col[3 * i])},${q(col[3 * i + 1])},${q(col[3 * i + 2])})`; ctx.fillRect(x0 + i, 8, 1.2, sh); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText('Schirm', x0 - 6, 8 + sh / 2 + 4);
+      const f = frame(ctx, 0, sh + 14, w, h - sh - 14, { x0: -S, x1: S, y0: 0, y1: 1.08, xt: [-0.8, -0.4, 0, 0.4, 0.8], xf: v => nf(v, 1), yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'sin θ', yl: 'Intensität', l: 46, t: 6 });
+      clipBox(ctx, f);
+      const show = src === 'w' ? [450, 550, 650] : [+src];
+      for (const l of show) { ctx.strokeStyle = wlcss(l, 0.95); ctx.lineWidth = 1.8; ctx.beginPath(); for (let i = 0; i <= P * 2; i++) { const s = -S + 2 * S * i / (2 * P), p = [f.X(s), f.Y(I(s, l))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.restore();
+    }
+  });
+  is.addEventListener('change', () => m.draw()); inn.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Auflösungsvermögen ---------- */
+(() => {
+  const c = $('#cv-gi3'), inn = $('#gi3-n'), im = $('#gi3-m'), id = $('#gi3-d'), A = 1e6 / 600, L1 = 589.0;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), N = Math.round(Math.pow(10, +inn.value)), M = +im.value, dl = +id.value, L2 = L1 + dl;
+      $('#gi3-n-o').textContent = nf(N); $('#gi3-m-o').textContent = M; $('#gi3-d-o').textContent = `${nf(dl, 2)} nm`;
+      const sm = (M * (L1 + L2) / 2) / A, half = Math.max(4 * L1 / (N * A), 1.8 * M * dl / A); // Fenster in sin θ
+      const I = (s, l) => gfac(A * s / l, N);
+      const toNm = s => s * A / M; // sin θ → äquivalente Wellenlänge
+      const xa = toNm(sm - half), xb = toNm(sm + half), tk = ticks(xa, xb);
+      const f = frame(ctx, 0, 0, w, h, { x0: xa, x1: xb, y0: 0, y1: 2.15, xt: tk.a, xf: v => nf(v, tk.d), yt: [0, 1, 2], xl: 'Wellenlänge auf der Detektorachse (nm)', yl: 'Intensität', l: 46, t: 26 });
+      clipBox(ctx, f); const P = Math.round(f.bw * 2);
+      const cur = (fn, col, wd) => { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); for (let i = 0; i <= P; i++) { const x = xa + (xb - xa) * i / P, s = x * M / A, p = [f.X(x), f.Y(fn(s))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); };
+      cur(s => I(s, L1), rgba(tok('--elec'), 0.8), 1.3); cur(s => I(s, L2), rgba(tok('--hole'), 0.8), 1.3); cur(s => I(s, L1) + I(s, L2), tok('--fg'), 2.2);
+      ctx.restore();
+      const need = L1 / dl, have = M * N, ok = have >= need;
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = ok ? tok('--accent') : tok('--hole'); ctx.fillText(ok ? 'getrennt' : 'nicht getrennt', f.bx, 16);
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`nötig λ/Δλ = ${nf(need)}   vorhanden m·N = ${nf(have)}`, f.bx + f.bw, 16);
+    }
+  });
+  [inn, im, id].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- Faser-Bragg-Gitter ---------- */
+(() => {
+  const c = $('#cv-gi4'), ie = $('#gi4-e'), it = $('#gi4-t'), N0 = 1.447, LB0 = 1550, LEN = 2e-3, KL = 1.6;
+  function R(l, lb) { // gleichmäßiges Gitter, gekoppelte Moden
+    const k = KL / LEN, d = 2 * Math.PI * N0 * (1 / (l * 1e-9) - 1 / (lb * 1e-9));
+    if (Math.abs(d) < k) { const s = Math.sqrt(k * k - d * d), sh = Math.sinh(s * LEN), ch = Math.cosh(s * LEN); return k * k * sh * sh / (s * s * ch * ch + d * d * sh * sh); }
+    const q = Math.sqrt(d * d - k * k), sn = Math.sin(q * LEN), cs = Math.cos(q * LEN); return k * k * sn * sn / (d * d - k * k * cs * cs + 1e-30);
+  }
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), eps = +ie.value, dT = +it.value; $('#gi4-e-o').textContent = `${nf(eps)} µε`; $('#gi4-t-o').textContent = `${dT > 0 ? '+' : ''}${dT} K`;
+      const lb = LB0 * (1 + 0.78e-6 * eps + 6.7e-6 * dT), Lam = lb / (2 * N0);
+      // Faser
+      const fy = 30, fh = Math.min(36, h * 0.14), x0 = 50, x1 = w - 14, gx0 = x0 + (x1 - x0) * 0.32, gx1 = x0 + (x1 - x0) * 0.68, per = 7 * (1 + 0.78e-6 * eps * 60);
+      ctx.fillStyle = rgba(tok('--muted'), 0.2); ctx.fillRect(x0, fy, x1 - x0, fh);
+      ctx.fillStyle = rgba(tok('--elec'), 0.18); ctx.fillRect(x0, fy + fh * 0.3, x1 - x0, fh * 0.4);
+      ctx.fillStyle = rgba(tok('--accent'), 0.55); for (let x = gx0; x < gx1; x += per) ctx.fillRect(x, fy + fh * 0.3, per * 0.45, fh * 0.4);
+      ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillStyle = tok('--muted'); ctx.fillText(`Gitter, Λ = ${nf(Lam, 1)} nm`, (gx0 + gx1) / 2, fy - 6);
+      const arrow = (xa, xb, y, col, lab) => { ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xa, y); ctx.lineTo(xb, y); ctx.stroke(); const s = Math.sign(xb - xa); ctx.beginPath(); ctx.moveTo(xb, y); ctx.lineTo(xb - 8 * s, y - 4); ctx.lineTo(xb - 8 * s, y + 4); ctx.fill(); ctx.textAlign = 'center'; ctx.fillText(lab, (xa + xb) / 2, y + 14); };
+      arrow(x0 + 4, gx0 - 10, fy + fh + 12, tok('--fg'), 'Breitband ein'); arrow(gx0 - 10, x0 + 20, fy + fh + 30, tok('--accent'), 'reflektiert'); arrow(gx1 + 10, x1 - 4, fy + fh + 12, tok('--muted'), 'durchgelassen');
+      // Spektrum
+      const top = fy + fh + 46, L0 = 1546, L1 = 1556;
+      const f = frame(ctx, 0, top, w, h - top, { x0: L0, x1: L1, y0: 0, y1: 1.08, xt: [1546, 1548, 1550, 1552, 1554, 1556], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Wellenlänge (nm)', yl: 'Anteil', l: 46, t: 20 });
+      clipBox(ctx, f); const P = Math.round(f.bw * 2);
+      for (const [fn, col] of [[l => 1 - R(l, lb), tok('--muted')], [l => R(l, lb), tok('--accent')]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i <= P; i++) { const l = L0 + (L1 - L0) * i / P, p = [f.X(l), f.Y(fn(l))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = tok('--hole'); ctx.beginPath(); ctx.moveTo(f.X(LB0), f.by); ctx.lineTo(f.X(LB0), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`λ_B = ${nf(lb, 2)} nm  (Δ = ${nf((lb - LB0) * 1000, 0)} pm)`, f.bx + f.bw, top + 14);
+    }
+  });
+  [ie, it].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- Michelson ---------- */
+(() => {
+  const c = $('#cv-gi5'), id = $('#gi5-d'), LAM = 633; let t = 0, prev = 0, dir = 0;
+  const m = reg({ el: c, anim: true, playing: false,
+    step(dt) { t += dt; id.value = Math.round(500 * (1 - Math.cos(0.35 * t))); },
+    draw() {
+      const { ctx, w, h } = fit(c), d = +id.value, narrow = w < 560, ph = 4 * Math.PI * d / LAM;
+      if (d !== prev) { dir = Math.sign(d - prev); prev = d; }
+      $('#gi5-d-o').textContent = `${nf(d)} nm`;
+      // Aufbau
+      const sw = narrow ? w : w * 0.48, sh = narrow ? h * 0.5 : h, cx = sw * 0.45, cy = sh * 0.5, Lm = Math.min(sw * 0.38, sh * 0.36), off = d / 1000 * Lm * 0.25;
+      ctx.lineWidth = 3; ctx.strokeStyle = rgba(tok('--hole'), 0.55);
+      ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(cx + Lm + off, cy); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - Lm); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + Lm * 0.8); ctx.stroke();
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(4, cy - 10, 26, 20); ctx.fillStyle = tok('--surface'); ctx.font = `600 10px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Laser', 17, cy + 4);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 14, cy + 14); ctx.lineTo(cx + 14, cy - 14); ctx.stroke();
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx - 18, cy - Lm - 2); ctx.lineTo(cx + 18, cy - Lm + 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + Lm + off, cy - 18); ctx.lineTo(cx + Lm + off, cy + 18); ctx.stroke();
+      ctx.lineWidth = 1; ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(cx + Lm, cy + 24); ctx.lineTo(cx + Lm + off, cy + 24); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center';
+      ctx.fillText('Referenzspiegel (fest)', cx, cy - Lm - 10); ctx.fillText('Messspiegel', cx + Lm, cy + 40); ctx.fillText('Strahlteiler', cx - 34, cy - 16);
+      // Schirm mit Streifen
+      const sy = cy + Lm * 0.8, swd = Math.min(sw * 0.7, 180), sx0 = cx - swd / 2, shh = 16;
+      for (let x = 0; x < swd; x++) { const v = 0.5 + 0.5 * Math.cos(ph - 2 * Math.PI * x / (swd / 3)); ctx.fillStyle = rgba(tok('--hole'), 0.1 + 0.85 * v); ctx.fillRect(sx0 + x, sy, 1.2, shh); }
+      ctx.strokeStyle = tok('--rule'); ctx.strokeRect(sx0, sy, swd, shh);
+      const dx1 = sx0 + swd / 2, dx2 = dx1 + swd / 12; // Viertel-Streifen
+      for (const [x, lab] of [[dx1, 'D1'], [dx2, 'D2']]) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.moveTo(x, sy + shh + 2); ctx.lineTo(x - 4, sy + shh + 9); ctx.lineTo(x + 4, sy + shh + 9); ctx.fill(); ctx.font = `10px ${MONO}`; ctx.fillText(lab, x + (lab === 'D1' ? -8 : 8), sy + shh + 19); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.fillText('Schirm', sx0 - 22, sy + 12);
+      // Signale
+      const px = narrow ? 0 : sw + 8, py = narrow ? sh + 4 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0, x1: 1000, y0: 0, y1: 1.15, xt: [0, 250, 500, 750, 1000], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Spiegelverschiebung d (nm)', yl: 'Signal', l: 44, t: 44 });
+      clipBox(ctx, f);
+      const s1 = x => 0.5 + 0.5 * Math.cos(4 * Math.PI * x / LAM), s2 = x => 0.5 + 0.5 * Math.cos(4 * Math.PI * x / LAM - Math.PI / 2);
+      for (const [fn, col] of [[s1, tok('--accent')], [s2, tok('--bin2')]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i <= 400; i++) { const x = 1000 * i / 400, p = [f.X(x), f.Y(fn(x))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(f.X(d), f.by); ctx.lineTo(f.X(d), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left';
+      ctx.fillStyle = tok('--accent'); ctx.fillText('D1', f.bx, py + 14); ctx.fillStyle = tok('--bin2'); ctx.fillText('D2', f.bx + 30, py + 14);
+      ctx.fillStyle = tok('--fg'); ctx.textAlign = 'right'; ctx.fillText(`Gangunterschied 2d = ${nf(2 * d)} nm`, f.bx + f.bw, py + 14);
+      ctx.fillText(`Streifen: ${Math.floor(2 * d / LAM)}   Richtung: ${dir > 0 ? 'vor →' : dir < 0 ? '← zurück' : '–'}`, f.bx + f.bw, py + 32);
+    }
+  });
+  id.addEventListener('input', () => m.draw()); playBtn($('#gi5-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Spektrograph ---------- */
+(() => {
+  const c = $('#cv-gi6'), it = $('#gi6-t'), WL = [400, 450, 500, 550, 600, 650, 700];
+  const nBK7 = l => 1.5046 + 4200 / (l * l); // Cauchy, l in nm
+  function prismDev(l) { const A = Math.PI / 3, t1 = Math.asin(nBK7(550) * Math.sin(A / 2)), t1p = Math.asin(Math.sin(t1) / nBK7(l)), t2 = Math.asin(nBK7(l) * Math.sin(A - t1p)); return t1 + t2 - A; }
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), pr = it.value === 'p', cx = w * 0.38, cy = h * (pr ? 0.3 : 0.55), R = Math.min(w * 0.55, h * 0.85);
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(12, cy); ctx.lineTo(cx, cy); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('weißes Licht', 14, cy - 8);
+      const rays = []; // [λ, Winkel nach oben/unten relativ zur Einfallsrichtung]
+      if (pr) { const d0 = prismDev(550); for (const l of WL) rays.push([l, (d0 + 15 * (prismDev(l) - d0)) * 0.55, 1]); }
+      else { for (const mm of [1, -1]) for (const l of WL) rays.push([l, -mm * Math.asin(mm * l / (1e6 / 600) * mm), mm]); }
+      if (pr) { const s = Math.min(70, h * 0.3); ctx.fillStyle = rgba(tok('--elec'), 0.15); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx - s / 2, cy + s * 0.35); ctx.lineTo(cx + s / 2, cy + s * 0.35); ctx.lineTo(cx, cy - s * 0.52); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      else { ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy - 40); ctx.lineTo(cx, cy + 40); ctx.stroke(); for (let y = -38; y <= 38; y += 5) { ctx.beginPath(); ctx.moveTo(cx - 3, cy + y); ctx.lineTo(cx + 3, cy + y); ctx.stroke(); }
+        ctx.strokeStyle = rgba(tok('--fg'), 0.85); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R, cy); ctx.stroke(); ctx.fillStyle = tok('--muted'); ctx.fillText('0. Ordnung (weiß)', cx + R * 0.55, cy - 6); }
+      ctx.lineWidth = 2;
+      for (const [l, a] of rays) { ctx.strokeStyle = wlcss(l, 0.9); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a)); ctx.stroke(); }
+      // Detektorbögen mit Skalen
+      ctx.font = `11px ${MONO}`; ctx.textAlign = 'left';
+      const groups = pr ? [1] : [1, -1];
+      for (const g of groups) { const rs = rays.filter(r => r[2] === g); const a0 = rs[0][1], a1 = rs[rs.length - 1][1];
+        ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, R + 6, Math.min(a0, a1) - 0.03, Math.max(a0, a1) + 0.03); ctx.stroke();
+        for (const [l, a] of rs) { ctx.fillStyle = wlcss(l); ctx.beginPath(); ctx.arc(cx + (R + 6) * Math.cos(a), cy + (R + 6) * Math.sin(a), 3.5, 0, 2 * Math.PI); ctx.fill();
+          if (l % 100 === 0) { ctx.fillStyle = tok('--fg'); ctx.fillText(String(l), cx + (R + 16) * Math.cos(a), cy + (R + 16) * Math.sin(a) + 4); } } }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText(pr ? 'Blau am stärksten abgelenkt' : 'Rot am stärksten abgelenkt, ±1. Ordnung', w - 8, 16);
+    }
+  });
+  it.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Hyperspektral ---------- */
+(() => {
+  const c = $('#cv-gi7'), il = $('#gi7-l'), GX = 60, GY = 40, NB = 61; // 400…1000 nm in 10-nm-Schritten
+  const g = (l, mu, s) => Math.exp(-(((l - mu) / s) ** 2) / 2), sig = (l, mu, s) => 1 / (1 + Math.exp(-(l - mu) / s));
+  const MAT = [
+    ['Förderband', '--muted', l => 0.16 + 0.02 * g(l, 700, 200)],
+    ['Pflanze', '--bin1', l => 0.05 + 0.08 * g(l, 550, 35) + 0.5 * sig(l, 715, 12) - 0.04 * g(l, 670, 15)],
+    ['Kunststoff A', '--elec', l => 0.62 - 0.25 * g(l, 930, 18) - 0.12 * g(l, 760, 14)],
+    ['Kunststoff B', '--hole', l => 0.62 - 0.28 * g(l, 860, 22) - 0.05 * g(l, 420, 30)],
+    ['Holz', '--bin2', l => 0.12 + 0.45 * sig(l, 600, 90) - 0.06 * g(l, 980, 30)]];
+  const map = new Uint8Array(GX * GY), noise = new Float32Array(GX * GY);
+  for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) { let k = 0;
+    if (Math.hypot(x - 12, y - 12) < 8) k = 1; else if (x > 26 && x < 40 && y > 5 && y < 18) k = 2; else if (x > 44 && x < 56 && y > 6 && y < 20) k = 3;
+    else if (Math.hypot((x - 30) / 1.6, y - 30) < 6) k = 4; else if (Math.hypot(x - 10, y - 32) < 5) k = 2; else if (x > 44 && x < 56 && y > 26 && y < 36) k = 3;
+    map[y * GX + x] = k; noise[y * GX + x] = 1 + 0.06 * gauss(); }
+  const off = document.createElement('canvas'); off.width = GX; off.height = GY; const octx = off.getContext('2d'), img = octx.createImageData(GX, GY);
+  let sel = [13, 12], scan = GY, layout = null;
+  const m = reg({ el: c, anim: true, playing: false,
+    step(dt) { scan += dt * 14; if (scan > GY + 6) scan = 0; },
+    draw() {
+      const { ctx, w, h } = fit(c), L = +il.value, narrow = w < 560; $('#gi7-l-o').textContent = `${L} nm`;
+      const s0 = rgb(tok('--surface')), s1 = rgb(tok('--fg'));
+      for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) { const o = y * GX + x; const v = y < scan ? Math.min(1, MAT[map[o]][2](L) * noise[o] / 0.7) : 0; heat(img, 4 * o, y < scan ? v : 0.04, s0, s1); }
+      octx.putImageData(img, 0, 0);
+      const iw = narrow ? w - 8 : w * 0.46, ih = iw * GY / GX, ix = 4, iy = 22; layout = { ix, iy, iw, ih };
+      ctx.imageSmoothingEnabled = false; ctx.drawImage(off, ix, iy, iw, ih); ctx.strokeStyle = tok('--rule'); ctx.strokeRect(ix + 0.5, iy + 0.5, iw - 1, ih - 1);
+      if (scan < GY) { const y = iy + scan / GY * ih; ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ix, y); ctx.lineTo(ix + iw, y); ctx.stroke(); ctx.lineWidth = 1; }
+      const [sx, sy] = sel, px_ = ix + (sx + 0.5) / GX * iw, py_ = iy + (sy + 0.5) / GY * ih;
+      ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2; ctx.strokeRect(px_ - 5, py_ - 5, 10, 10); ctx.lineWidth = 1;
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText(`Bild bei ${L} nm`, ix, 14);
+      // Spektren
+      const qx = narrow ? 0 : ix + iw + 12, qy = narrow ? iy + ih + 6 : 0;
+      const f = frame(ctx, qx, qy, narrow ? w : w - qx, narrow ? h - qy : h, { x0: 400, x1: 1000, y0: 0, y1: 0.8, xt: [400, 600, 800, 1000], yt: [0, 0.2, 0.4, 0.6, 0.8], yf: v => nf(v, 1), xl: 'Wellenlänge (nm)', yl: 'Reflexionsgrad', l: 46, t: 24 });
+      clipBox(ctx, f);
+      for (let l = 400; l < 700; l += 5) { ctx.fillStyle = wlcss(l, 0.12); ctx.fillRect(f.X(l), f.by + f.bh - 6, f.X(l + 5) - f.X(l) + 0.5, 6); }
+      for (const [, col, fn] of MAT) { ctx.strokeStyle = rgba(tok(col), 0.45); ctx.lineWidth = 1.2; ctx.beginPath(); for (let i = 0; i < NB; i++) { const l = 400 + 10 * i, p = [f.X(l), f.Y(fn(l))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      const k = map[sy * GX + sx], nz = noise[sy * GX + sx];
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.4; ctx.beginPath(); for (let i = 0; i < NB; i++) { const l = 400 + 10 * i, p = [f.X(l), f.Y(MAT[k][2](l) * nz)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(L), f.by); ctx.lineTo(f.X(L), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok(MAT[k][1]); ctx.fillText(`Punkt: ${MAT[k][0]}`, f.bx, qy + 14);
+    }
+  });
+  c.addEventListener('pointerdown', e => { if (!layout) return; const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, { ix, iy, iw, ih } = layout;
+    if (x >= ix && x < ix + iw && y >= iy && y < iy + ih) { sel = [Math.floor((x - ix) / iw * GX), Math.floor((y - iy) / ih * GY)]; m.draw(); } });
+  il.addEventListener('input', () => m.draw());
+  $('#gi7-play').addEventListener('click', () => { scan = 0; m.playing = true; });
+  const st = m.step; m.step = dt => { st(dt); if (scan >= GY + 5) { scan = GY; m.playing = false; } };
+  m.draw();
+})();
+</script>
+<script>
+/* ---------- Planck ---------- */
+(() => {
+  const c = $('#cv-gi8'), it = $('#gi8-t'), H = 6.626e-34, C = 2.998e8, K = 1.381e-23;
+  const B = (lum, T) => { const l = lum * 1e-6; return 2 * H * C * C / l ** 5 / (Math.exp(H * C / (l * K * T)) - 1) * 1e-6; }; // W/(m² µm sr)
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), T = +it.value; $('#gi8-t-o').textContent = `${nf(T)} K`;
+      const f = frame(ctx, 0, 0, w, h, { x0: 0.2, x1: 4, y0: -2, y1: 6.3, xt: [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4], xf: v => nf(v, 1), yt: [-2, 0, 2, 4, 6], yf: v => `10${['⁻²', '⁰', '²', '⁴', '⁶'][(v + 2) / 2]}`, xl: 'Wellenlänge (µm)', yl: 'W/(m²·µm·sr)', l: 52, t: 24 });
+      clipBox(ctx, f);
+      for (let l = 0.4; l < 0.7; l += 0.005) { ctx.fillStyle = wlcss(l * 1000, 0.25); ctx.fillRect(f.X(l), f.by, f.X(l + 0.005) - f.X(l) + 0.5, f.bh); }
+      const cur = (TT, col, wd) => { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); let st = false; for (let i = 0; i <= 400; i++) { const l = 0.2 + 3.8 * i / 400, v = Math.log10(B(l, TT)); if (!isFinite(v)) continue; const p = [f.X(l), f.Y(Math.max(-3, v))]; st ? ctx.lineTo(...p) : ctx.moveTo(...p); st = true; } ctx.stroke(); };
+      for (const TT of [1000, 2000, 3000]) cur(TT, rgba(tok('--muted'), 0.6), 1.2);
+      cur(T, tok('--hole'), 2.6);
+      const lm = 2898 / T; ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(f.X(lm), f.Y(Math.log10(B(lm, T))), 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--hole'); ctx.fillText(`λ_max = ${nf(lm, 2)} µm`, f.bx + f.bw, 16);
+      ctx.textAlign = 'left'; ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.fillText('sichtbar', f.X(0.42), f.by + 14);
+    }
+  });
+  it.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

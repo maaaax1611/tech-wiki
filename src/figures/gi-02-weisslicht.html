@@ -1,0 +1,35 @@
+<!-- title: Gitter mit weißem Licht
+     lib: gi -->
+<figure class="fig">
+<canvas aria-label="Oben das farbige Bild auf einem Schirm hinter einem Gitter, unten die Intensitätsverläufe für drei Wellenlängen. Bei weißem Licht ist das Maximum nullter Ordnung weiß, die höheren Ordnungen sind zu Spektren aufgefächert, rot außen." class="c-gi2" id="cv-gi2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi2-s">Lichtquelle</label></div><select id="gi2-s"><option value="w">weiß (400–700 nm)</option><option value="650">rot, 650 nm</option><option value="532">grün, 532 nm</option><option value="450">blau, 450 nm</option></select></div>
+<div class="ctrl"><div class="lab"><label for="gi2-n">Anzahl Spalte N</label><output id="gi2-n-o"></output></div><input id="gi2-n" max="30" min="2" step="1" type="range" value="10"/></div>
+</div>
+<figcaption><b>Abb.</b> Gitter mit 500 Linien/mm. Wie weit eine Ordnung abgelenkt wird, hängt nach \(\sin\theta_m = m\lambda/a\) von der Wellenlänge ab: Rot wird stärker gebeugt als Blau. Weißes Licht ist eine Überlagerung vieler Wellenlängen. In der 0. Ordnung fallen alle zusammen und ergeben einen weißen Streifen, ab der 1. Ordnung entsteht ein Spektrum, höhere Ordnungen überlappen.</figcaption>
+</figure>
+<script>
+/* ---------- Gitter mit Weißlicht ---------- */
+(() => {
+  const c = $('#cv-gi2'), is = $('#gi2-s'), inn = $('#gi2-n'), A = 2000, S = 0.95; // a in nm, sinθ-Bereich ±S
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), N = +inn.value, src = is.value; $('#gi2-n-o').textContent = N;
+      const wls = src === 'w' ? Array.from({ length: 31 }, (_, i) => 400 + 10 * i) : [+src];
+      const I = (s, l) => sinc(Math.PI * 0.3 * A * s / l) ** 2 * gfac(A * s / l, N);
+      const x0 = 46, x1 = w - 12, bw = x1 - x0, sh = h * 0.32, P = Math.round(bw);
+      const col = new Float32Array(3 * (P + 1)); let mx = 0;
+      for (let i = 0; i <= P; i++) { const s = -S + 2 * S * i / P; for (const l of wls) { const v = I(s, l), [r, g, b] = wl2rgb(l); col[3 * i] += v * r; col[3 * i + 1] += v * g; col[3 * i + 2] += v * b; } mx = Math.max(mx, col[3 * i], col[3 * i + 1], col[3 * i + 2]); }
+      ctx.fillStyle = '#000'; ctx.fillRect(x0, 8, bw, sh);
+      for (let i = 0; i <= P; i++) { const k = 1.6 / mx, q = v => Math.round(255 * Math.min(1, Math.pow(v * k, 0.7))); ctx.fillStyle = `rgb(${q(col[3 * i])},${q(col[3 * i + 1])},${q(col[3 * i + 2])})`; ctx.fillRect(x0 + i, 8, 1.2, sh); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText('Schirm', x0 - 6, 8 + sh / 2 + 4);
+      const f = frame(ctx, 0, sh + 14, w, h - sh - 14, { x0: -S, x1: S, y0: 0, y1: 1.08, xt: [-0.8, -0.4, 0, 0.4, 0.8], xf: v => nf(v, 1), yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'sin θ', yl: 'Intensität', l: 46, t: 6 });
+      clipBox(ctx, f);
+      const show = src === 'w' ? [450, 550, 650] : [+src];
+      for (const l of show) { ctx.strokeStyle = wlcss(l, 0.95); ctx.lineWidth = 1.8; ctx.beginPath(); for (let i = 0; i <= P * 2; i++) { const s = -S + 2 * S * i / (2 * P), p = [f.X(s), f.Y(I(s, l))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.restore();
+    }
+  });
+  is.addEventListener('change', () => m.draw()); inn.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
