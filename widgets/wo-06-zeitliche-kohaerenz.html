@@ -1,18 +1,43 @@
-<!-- title: Wellenzüge und zeitliche Kohärenz
-     lib: wo -->
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellenzüge und zeitliche Kohärenz</title>
+<!-- Erzeugt von build.py aus src/figures/wo-06-zeitliche-kohaerenz.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/wo.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
 <figure class="fig">
-<canvas aria-label="Ein Lichtstrahl aus Wellenzügen mit zufälligen Phasensprüngen und eine um den Gangunterschied verschobene Kopie. Ein Balken zeigt, wo beide zum selben Wellenzug gehören. Darunter der Interferenzkontrast als Funktion des Gangunterschieds." class="c-wo2" id="cv-wo2" role="img"></canvas>
+<canvas aria-label="Ein Lichtstrahl aus Wellenzügen mit zufälligen Phasensprüngen und eine um den Gangunterschied verschobene Kopie. Ein Balken zeigt, wo beide zum selben Wellenzug gehören. Darunter der Interferenzkontrast als Funktion des Gangunterschieds." class="c-wo6" id="cv-wo6" role="img"></canvas>
 <div class="ctrls">
-<div class="ctrl"><div class="lab"><label for="wo2-b">Bandbreite Δλ/λ</label><output id="wo2-b-o"></output></div><input id="wo2-b" max="6" min="0" step="1" type="range" value="2"/></div>
-<div class="ctrl"><div class="lab"><label for="wo2-s">Gangunterschied Δs</label><output id="wo2-s-o"></output></div><input id="wo2-s" max="20" min="0" step="0.1" type="range" value="3"/></div>
-<button class="btn" id="wo2-play" type="button">Pause</button>
+<div class="ctrl"><div class="lab"><label for="wo6-b">Bandbreite Δλ/λ</label><output id="wo6-b-o"></output></div><input id="wo6-b" max="6" min="0" step="1" type="range" value="2"/></div>
+<div class="ctrl"><div class="lab"><label for="wo6-s">Gangunterschied Δs</label><output id="wo6-s-o"></output></div><input id="wo6-s" max="20" min="0" step="0.1" type="range" value="3"/></div>
+<button class="btn" id="wo6-play" type="button">Pause</button>
 </div>
-<figcaption><b>Abb.</b> Zeitliche Kohärenz wie im Michelson-Interferometer: Ein Strahl wird geteilt, ein Teil läuft den Umweg Δs. Licht besteht aus Wellenzügen (gestrichelt: Abriss mit neuer, zufälliger Phase), im Mittel $l_c \approx \lambda^2/\Delta\lambda$ lang. Nur wo beide Teilstrahlen aus demselben Wellenzug stammen, ist die Phasenbeziehung fest. Dieser Anteil bestimmt den Interferenzkontrast, der mit Δs abfällt. Bei Δλ = 0 (idealer Sinus) gibt es keine Abrisse und der Kontrast bleibt 1.</figcaption>
+<figcaption><b>Abb. 6</b> Zeitliche Kohärenz wie im Michelson-Interferometer: Ein Strahl wird geteilt, ein Teil läuft den Umweg Δs. Licht besteht aus Wellenzügen (gestrichelt: Abriss mit neuer, zufälliger Phase), im Mittel $l_c \approx \lambda^2/\Delta\lambda$ lang. Nur wo beide Teilstrahlen aus demselben Wellenzug stammen, ist die Phasenbeziehung fest. Dieser Anteil bestimmt den Interferenzkontrast, der mit Δs abfällt. Bei Δλ = 0 (idealer Sinus) gibt es keine Abrisse und der Kontrast bleibt 1.</figcaption>
 </figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/wo.js"></script>
 <script>
 /* ---------- Zeitliche Kohärenz ---------- */
 (() => {
-  const c = $('#cv-wo2'), ib = $('#wo2-b'), is = $('#wo2-s');
+  const c = $('#cv-wo6'), ib = $('#wo6-b'), is = $('#wo6-s');
   const BW = [0.5, 0.25, 0.125, 0.06, 0.03, 0.015, 0], V = 1.5;
   let t = 0, B = [], TH = [0];
   function gen() { // Wellenzüge mit exponentiell verteilter Länge, Mittel l_c (in λ)
@@ -25,8 +50,8 @@
     step(dt) { t += dt; if (t > 3900) { t = 0; gen(); } },
     draw() {
       const { ctx, w, h } = fit(c), bw = BW[+ib.value], lc = bw ? 1 / bw : Infinity, ds = +is.value, narrow = w < 560;
-      $('#wo2-b-o').textContent = bw ? `${nf(bw, bw < 0.2 ? 3 : 2)} · l_c ≈ ${nf(lc, 0)} λ` : '0 · l_c = ∞';
-      $('#wo2-s-o').textContent = `${nf(ds, 1)} λ`;
+      $('#wo6-b-o').textContent = bw ? `${nf(bw, bw < 0.2 ? 3 : 2)} · l_c ≈ ${nf(lc, 0)} λ` : '0 · l_c = ∞';
+      $('#wo6-s-o').textContent = `${nf(ds, 1)} λ`;
       const x0 = 70, x1 = w - 12, Wl = narrow ? 12 : 22, sc = (x1 - x0) / Wl, A = Math.min(h * 0.06, 26);
       const r1 = h * 0.1, r2 = h * 0.27, rb = h * 0.39, k = 2 * Math.PI, sh = V * t;
       const wave = (cy, off, col, lab) => {
@@ -70,6 +95,8 @@
     }
   });
   ib.addEventListener('input', () => { gen(); m.draw(); }); is.addEventListener('input', () => m.draw());
-  playBtn($('#wo2-play'), m); gen(); m.draw();
+  playBtn($('#wo6-play'), m); gen(); m.draw();
 })();
 </script>
+</body>
+</html>

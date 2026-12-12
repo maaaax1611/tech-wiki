@@ -1,0 +1,42 @@
+<!-- title: Überlagerung und Schwebung
+     lib: wo -->
+<figure class="fig">
+<canvas aria-label="Zwei Wellen und ihre Summe. Bei gleicher Wellenlänge entsteht eine Welle derselben Wellenlänge, bei unterschiedlichen Wellenlängen eine Schwebung mit gestrichelter Einhüllender." class="c-wo4" id="cv-wo4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo4-r">Verhältnis λ₁/λ₂</label><output id="wo4-r-o"></output></div><input id="wo4-r" max="1.5" min="1" step="0.01" type="range" value="1.2"/></div>
+<div class="ctrl"><div class="lab"><label for="wo4-p">Phasendifferenz Δφ</label><output id="wo4-p-o"></output></div><input id="wo4-p" max="2" min="0" step="0.01" type="range" value="0"/></div>
+<button class="btn" id="wo4-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb.</b> Superposition: Die Summe zweier Lösungen der Wellengleichung ist wieder eine Lösung. Bei λ₁ = λ₂ hängt das Ergebnis nur von Δφ ab: Verstärkung bei Δφ = 0, Auslöschung bei Δφ = π, sonst eine phasenverschobene Welle. Bei λ₁ ≠ λ₂ entsteht eine <b>Schwebung</b>: Die Amplitude schwankt periodisch (gestrichelt die Einhüllende), mit der Schwebungswellenlänge $\lambda_S = \lambda_1\lambda_2/|\lambda_1 - \lambda_2|$.</figcaption>
+</figure>
+<script>
+/* ---------- Schwebung ---------- */
+(() => {
+  const c = $('#cv-wo4'), ir = $('#wo4-r'), ip = $('#wo4-p'); let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), r = +ir.value, d = +ip.value * Math.PI;
+      $('#wo4-r-o').textContent = nf(r, 2); $('#wo4-p-o').textContent = `${nf(+ip.value, 2)} π`;
+      const x0 = 70, x1 = w - 12, u = (h - 16) / 4.6, A = u * 0.42, L2 = Math.max(26, (x1 - x0) / 14), L1 = L2 * r;
+      const k1 = 2 * Math.PI / L1, k2 = 2 * Math.PI / L2, sp = 60, ph = (k, x) => k * (x - x0 - sp * t);
+      const rows = [[8 + u * 0.55, x => Math.cos(ph(k1, x)), tok('--elec'), 'ψ₁'], [8 + u * 1.65, x => Math.cos(ph(k2, x) - d), tok('--hole'), 'ψ₂'], [8 + u * 3.4, x => Math.cos(ph(k1, x)) + Math.cos(ph(k2, x) - d), tok('--fg'), 'ψ₁ + ψ₂']];
+      ctx.font = `13px ${DISP}`; ctx.textAlign = 'right';
+      for (const [cy, fn, col, lab] of rows) {
+        ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = lab.length > 2 ? 2.2 : 1.8; ctx.beginPath();
+        for (let x = x0; x <= x1; x += 1.5) { const y = cy - A * fn(x); x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+        ctx.fillStyle = col; ctx.fillText(lab, x0 - 8, cy + 4);
+      }
+      if (r > 1.001) { // Einhüllende 2|cos((Δk·x − Δφ)/2)|
+        const cy = rows[2][0]; ctx.setLineDash([5, 4]); ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 1.4;
+        for (const sg of [1, -1]) { ctx.beginPath(); for (let x = x0; x <= x1; x += 2) { const e = 2 * Math.abs(Math.cos((ph(k1, x) - ph(k2, x) + d) / 2)), y = cy - sg * A * e; x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); }
+        ctx.setLineDash([]);
+      }
+      ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right';
+      ctx.fillText(r > 1.001 ? `λ_S = ${nf(r / (r - 1), 1)} λ₂` : (Math.abs(Math.cos(d / 2)) > 0.99 ? 'Verstärkung' : Math.abs(Math.cos(d / 2)) < 0.01 ? 'Auslöschung' : `Amplitude ${nf(2 * Math.abs(Math.cos(d / 2)), 2)}`), x1, h - 4);
+    }
+  });
+  [ir, ip].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#wo4-play'), m); m.draw();
+})();
+</script>

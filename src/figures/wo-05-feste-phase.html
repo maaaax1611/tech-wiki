@@ -1,18 +1,18 @@
 <!-- title: Feste und zufällige Phasenbeziehung
      lib: wo -->
 <figure class="fig">
-<canvas aria-label="Zwei Wellen und ihre Summe, daneben der zeitliche Verlauf der Intensität. Bei fester Phasendifferenz bleibt die Intensität konstant, bei zufälligen Phasensprüngen springt sie und mittelt sich auf die Summe der Einzelintensitäten." class="c-wo1" id="cv-wo1" role="img"></canvas>
+<canvas aria-label="Zwei Wellen und ihre Summe, daneben der zeitliche Verlauf der Intensität. Bei fester Phasendifferenz bleibt die Intensität konstant, bei zufälligen Phasensprüngen springt sie und mittelt sich auf die Summe der Einzelintensitäten." class="c-wo5" id="cv-wo5" role="img"></canvas>
 <div class="ctrls">
-<div class="ctrl"><div class="lab"><label for="wo1-p">Phasendifferenz Δφ</label><output id="wo1-p-o"></output></div><input id="wo1-p" max="2" min="0" step="0.01" type="range" value="0.3"/></div>
-<label class="chk"><input id="wo1-r" type="checkbox"/> Phase springt zufällig</label>
-<button class="btn" id="wo1-play" type="button">Pause</button>
+<div class="ctrl"><div class="lab"><label for="wo5-p">Phasendifferenz Δφ</label><output id="wo5-p-o"></output></div><input id="wo5-p" max="2" min="0" step="0.01" type="range" value="0.3"/></div>
+<label class="chk"><input id="wo5-r" type="checkbox"/> Phase springt zufällig</label>
+<button class="btn" id="wo5-play" type="button">Pause</button>
 </div>
 <figcaption><b>Abb.</b> Interferenz zweier Wellen gleicher Amplitude ($I_1 = I_2 = I_0$). Bei fester Phasendifferenz bleibt die Intensität $I = 2I_0(1+\cos\Delta\varphi)$ zeitlich konstant, je nach Δφ zwischen 0 und $4I_0$. Springt die Phase zufällig, springt auch die Intensität, und im Mittel bleibt nur $I_1 + I_2 = 2I_0$: Die Interferenz ist verschwunden.</figcaption>
 </figure>
 <script>
 /* ---------- Feste und zufällige Phase ---------- */
 (() => {
-  const c = $('#cv-wo1'), ip = $('#wo1-p'), ir = $('#wo1-r'), T = 8;
+  const c = $('#cv-wo5'), ip = $('#wo5-p'), ir = $('#wo5-r'), T = 8;
   let t = 0, ph = 0, dphi = +ip.value * Math.PI, next = 0; const hist = [];
   const cur = () => ir.checked ? dphi : +ip.value * Math.PI;
   const m = reg({ el: c, anim: true, playing: !reduceMotion,
@@ -23,7 +23,7 @@
     },
     draw() {
       const { ctx, w, h } = fit(c), d = cur(), narrow = w < 560;
-      $('#wo1-p-o').textContent = ir.checked ? 'zufällig' : `${nf(+ip.value, 2)} π`;
+      $('#wo5-p-o').textContent = ir.checked ? 'zufällig' : `${nf(+ip.value, 2)} π`;
       // Wellen
       const wx0 = 56, wx1 = narrow ? w - 12 : w * 0.6, wy0 = 8, wy1 = narrow ? h * 0.56 : h - 8;
       const u = (wy1 - wy0) / 4.6, A = u * 0.42, k = 2 * Math.PI / Math.max(60, (wx1 - wx0) / 3.2);
@@ -57,6 +57,6 @@
   });
   ip.addEventListener('input', () => m.draw());
   ir.addEventListener('change', () => { ip.disabled = ir.checked; hist.length = 0; next = 0; m.draw(); });
-  playBtn($('#wo1-play'), m); m.draw();
+  playBtn($('#wo5-play'), m); m.draw();
 })();
 </script>

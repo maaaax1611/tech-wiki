@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zeitliche und räumliche Kohärenz: vier Fälle</title>
-<!-- Erzeugt von build.py aus src/figures/wo-04-vier-faelle.html. Nicht von Hand bearbeiten. -->
+<!-- Erzeugt von build.py aus src/figures/wo-08-vier-faelle.html. Nicht von Hand bearbeiten. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -23,11 +23,11 @@ window.MathJax = {
 <body>
 <main class="widget">
 <figure class="fig">
-<canvas aria-label="Vier Felder mit nach rechts laufenden Wellenfronten: zeitlich und räumlich kohärent mit gleichmäßigen Fronten, zeitlich inkohärent mit Phasensprüngen entlang der Ausbreitung, räumlich inkohärent mit zerrissenen Fronten quer dazu, und beides kombiniert." class="c-wo4" id="cv-wo4" role="img"></canvas>
+<canvas aria-label="Vier Felder mit nach rechts laufenden Wellenfronten: zeitlich und räumlich kohärent mit gleichmäßigen Fronten, zeitlich inkohärent mit Phasensprüngen entlang der Ausbreitung, räumlich inkohärent mit zerrissenen Fronten quer dazu, und beides kombiniert." class="c-wo8" id="cv-wo8" role="img"></canvas>
 <div class="ctrls">
-<button class="btn" id="wo4-play" type="button">Pause</button>
+<button class="btn" id="wo8-play" type="button">Pause</button>
 </div>
-<figcaption><b>Abb. 4</b> Momentaufnahme des Feldes einer nach rechts laufenden Welle, Wellenberge farbig. <b>Zeitlich inkohärent</b>: Entlang der Ausbreitung reißen die Wellenzüge ab und setzen mit neuer Phase fort, die Fronten haben keinen festen Abstand mehr. <b>Räumlich inkohärent</b>: Quer zur Ausbreitung schwankt die Phase, die Fronten sind nicht mehr gerade, und das Muster ändert sich ständig. Nach Gmelch, <i>Durchblick in Optik</i> (2019).</figcaption>
+<figcaption><b>Abb. 8</b> Momentaufnahme des Feldes einer nach rechts laufenden Welle, Wellenberge farbig. <b>Zeitlich inkohärent</b>: Entlang der Ausbreitung reißen die Wellenzüge ab und setzen mit neuer Phase fort, die Fronten haben keinen festen Abstand mehr. <b>Räumlich inkohärent</b>: Quer zur Ausbreitung schwankt die Phase, die Fronten sind nicht mehr gerade, und das Muster ändert sich ständig. Nach Gmelch, <i>Durchblick in Optik</i> (2019).</figcaption>
 </figure>
 </main>
 <script src="../assets/ui.js"></script>
@@ -35,7 +35,7 @@ window.MathJax = {
 <script>
 /* ---------- Vier Fälle ---------- */
 (() => {
-  const c = $('#cv-wo4'), GX = 150, GY = 84, XL = 9, YL = 5, LT = 1.6, LS = 3, V = 1.2;
+  const c = $('#cv-wo8'), GX = 150, GY = 84, XL = 9, YL = 5, LT = 1.6, LS = 3, V = 1.2;
   const hs = n => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
   const bnd = j => LT * (j + 0.8 * (hs(j * 3.1 + 0.7) - 0.5));
   function thT(u) { let j = Math.floor(u / LT); if (u < bnd(j)) j--; else if (u >= bnd(j + 1)) j++; return Math.PI * (0.75 * j + 0.5 * hs(j * 7.3 + 2.1)); } // Sprünge zwischen π/4 und 5π/4
@@ -79,7 +79,7 @@ window.MathJax = {
       ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText('Ausbreitung →', w - 2, h - 4);
     }
   });
-  playBtn($('#wo4-play'), m); m.draw();
+  playBtn($('#wo8-play'), m); m.draw();
 })();
 </script>
 </body>

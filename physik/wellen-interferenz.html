@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellen und Interferenz</title>
+<!-- Erzeugt von build.py aus src/pages/physik/wellen-interferenz.md. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/wo.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" aria-label="Inhalt">
+    <div class="eyebrow">Inhalt</div>
+    <ol>
+      <li><a href="#ueberblick"><span class="n">0</span><span>Überblick</span></a></li>
+      <li class="lv">Wellen</li>
+      <li><a href="#welle"><span class="n">1</span><span>Wellenbewegung</span></a></li>
+      <li><a href="#raum"><span class="n">2</span><span>Wellen im Raum</span></a></li>
+      <li><a href="#em"><span class="n">3</span><span>Licht als EM-Welle</span></a></li>
+      <li class="lv">Überlagerung</li>
+      <li><a href="#superposition"><span class="n">4</span><span>Superposition</span></a></li>
+      <li><a href="#kohaerenz"><span class="n">5</span><span>Kohärenz</span></a></li>
+      <li><a href="#zeitlich"><span class="n">6</span><span>Zeitlich</span></a></li>
+      <li><a href="#oertlich"><span class="n">7</span><span>Räumlich</span></a></li>
+      <li><a href="#vier-faelle"><span class="n">8</span><span>Vier Fälle</span></a></li>
+    </ol>
+  </nav>
+  <main>
+    <header id="ueberblick">
+      <p class="backlink"><a href="../index.html">← Wiki</a> · <a href="../index.html#physik">Physik</a></p>
+      <div class="topbar"><div class="eyebrow">Physik · Optik</div>
+        <div class="theme" role="group" aria-label="Darstellung"><button type="button" data-t="light">Hell</button><button type="button" data-t="dark">Dunkel</button><button type="button" data-t="system">System</button></div></div>
+      <h1>Wellen und Interferenz</h1>
+      <p class="lede">Die geometrische Optik behandelt Licht als Strahlen. Das funktioniert, solange Linsen, Blenden und Objekte groß gegen die Wellenlänge sind. Werden Strukturen so klein wie λ, treten Beugung und Interferenz auf, und man braucht das Wellenmodell. Diese Seite legt die Grundlagen: Wellen beschreiben, überlagern und verstehen, wann Licht überhaupt interferieren kann.</p>
+    </header>
+    <details class="toc-mobile"><summary><span class="lab">Inhalt</span><span class="cur"></span></summary><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#welle"><span class="n">1</span><span>Wellenbewegung</span></a></li><li><a href="#raum"><span class="n">2</span><span>Wellen im Raum</span></a></li><li><a href="#em"><span class="n">3</span><span>Licht als EM-Welle</span></a></li><li><a href="#superposition"><span class="n">4</span><span>Superposition</span></a></li><li><a href="#kohaerenz"><span class="n">5</span><span>Kohärenz</span></a></li><li><a href="#zeitlich"><span class="n">6</span><span>Zeitlich</span></a></li><li><a href="#oertlich"><span class="n">7</span><span>Räumlich</span></a></li><li><a href="#vier-faelle"><span class="n">8</span><span>Vier Fälle</span></a></li></ol></details>
+<section id="welle">
+<div class="step"><b>1</b><span class="eyebrow">Wellen</span></div>
+<h2>Wellenbewegung</h2>
+<p>Eine Welle ist eine sich ausbreitende Störung, ohne dass dabei Materie transportiert wird. Schwingt die Störung senkrecht zur Ausbreitung, heißt die Welle <strong>transversal</strong> (Licht, Wasserwellen), schwingt sie in Ausbreitungsrichtung, <strong>longitudinal</strong> (Schall).</p>
+<p>Läuft eine Störung <span class="arithmatex">\(f(x)\)</span> unverändert mit der Geschwindigkeit <span class="arithmatex">\(v\)</span> in x-Richtung, gilt allgemein <span class="arithmatex">\(\psi(x,t) = f(x - vt)\)</span>. Jede solche Funktion löst die eindimensionale <strong>Wellengleichung</strong>:</p>
+<div class="eq">\[
+\frac{\partial^2\psi}{\partial x^2} = \frac{1}{v^2}\,\frac{\partial^2\psi}{\partial t^2}
+\]</div>
+<h3>Harmonische Welle</h3>
+<p>Der wichtigste Spezialfall ist die Sinuswelle, periodisch in Ort und Zeit:</p>
+<div class="eq">\[
+\psi(x,t) = A\sin(kx - \omega t + \varepsilon)
+\]</div>
+<dl class="sym">
+<dt>A</dt><dd>Amplitude</dd>
+<dt>k</dt><dd>Wellenzahl, $k = 2\pi/\lambda$ (λ: Wellenlänge, räumliche Periode)</dd>
+<dt>ω</dt><dd>Kreisfrequenz, $\omega = 2\pi\nu = 2\pi/\tau$ (ν: Frequenz, τ: Periode)</dd>
+<dt>ε</dt><dd>Anfangsphase</dd>
+</dl>
+<p>Das Argument <span class="arithmatex">\(\varphi = kx - \omega t + \varepsilon\)</span> ist die <strong>Phase</strong>. Ein Punkt fester Phase, etwa ein Wellenberg, bewegt sich mit der <strong>Phasengeschwindigkeit</strong>:</p>
+<div class="eq">\[
+v = \frac{\omega}{k} = \nu\lambda
+\]</div>
+<figure class="fig">
+<canvas aria-label="Oben eine Momentaufnahme einer harmonischen Welle mit markierter Wellenlänge und einem mitlaufenden Wellenberg, unten die Schwingung an einem festen Ort über der Zeit mit markierter Periode." class="c-wo1" id="cv-wo1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo1-l">Wellenlänge λ</label><output id="wo1-l-o"></output></div><input id="wo1-l" max="2" min="0.5" step="0.05" type="range" value="1.2"/></div>
+<div class="ctrl"><div class="lab"><label for="wo1-f">Frequenz ν</label><output id="wo1-f-o"></output></div><input id="wo1-f" max="1" min="0.2" step="0.05" type="range" value="0.5"/></div>
+<div class="ctrl"><div class="lab"><label for="wo1-e">Anfangsphase ε</label><output id="wo1-e-o"></output></div><input id="wo1-e" max="2" min="0" step="0.05" type="range" value="0"/></div>
+<button class="btn" id="wo1-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 1</b> Harmonische Welle $\psi(x,t) = A\sin(kx - \omega t + \varepsilon)$. Oben: Momentaufnahme über dem Ort, die Wellenlänge λ ist die räumliche Periode. Der rote Wellenberg wandert mit der Phasengeschwindigkeit $v = \nu\lambda = \omega/k$. Unten: Schwingung am festen Ort $x_0$ (blau) über der Zeit, die Periode ist $\tau = 1/\nu$.</figcaption>
+</figure>
+<p>Oft rechnet man mit der komplexen Schreibweise <span class="arithmatex">\(\psi = A\,e^{i(\omega t - kx + \varepsilon)}\)</span>. Real- und Imaginärteil sind Kosinus bzw. Sinus, beide beschreiben eine harmonische Welle, und Exponentialfunktionen lassen sich leichter addieren und ableiten.</p>
+</section>
+<section id="raum">
+<div class="step"><b>2</b><span class="eyebrow">Wellen</span></div>
+<h2>Wellen im Raum</h2>
+<p>In drei Dimensionen ersetzt der Laplace-Operator die zweite Ortsableitung:</p>
+<div class="eq">\[
+\nabla^2\psi = \frac{\partial^2\psi}{\partial x^2} + \frac{\partial^2\psi}{\partial y^2} + \frac{\partial^2\psi}{\partial z^2} = \frac{1}{v^2}\,\frac{\partial^2\psi}{\partial t^2}
+\]</div>
+<p>Zwei typische Lösungen:</p>
+<ul class="tight">
+<li><strong>Ebene Welle</strong> <span class="arithmatex">\(\psi = A\,e^{i(\vec k\cdot\vec r - \omega t)}\)</span>: Der Wellenvektor <span class="arithmatex">\(\vec k\)</span> zeigt in Ausbreitungsrichtung, <span class="arithmatex">\(|\vec k| = 2\pi/\lambda\)</span>.</li>
+<li><strong>Kugelwelle</strong> <span class="arithmatex">\(\psi = \frac{A}{r}\,e^{i(kr - \omega t)}\)</span>: geht von einer Punktquelle aus, die Amplitude fällt mit <span class="arithmatex">\(1/r\)</span>.</li>
+</ul>
+<p>Flächen gleicher Phase heißen <strong>Wellenfronten</strong>. Weit weg von der Quelle sieht ein kleines Stück einer Kugelwelle aus wie eine ebene Welle.</p>
+<figure class="fig">
+<canvas aria-label="Feld einer Welle in einer Ebene, farbig nach Vorzeichen: entweder gerade, parallele Wellenfronten mit Wellenvektor-Pfeil oder kreisförmige Fronten um eine Punktquelle, deren Amplitude nach außen abnimmt." class="c-wo2" id="cv-wo2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo2-t">Wellentyp</label></div><select id="wo2-t"><option value="p">Ebene Welle</option><option value="s">Kugelwelle</option></select></div>
+<div class="ctrl"><div class="lab"><label for="wo2-a">Richtung von k</label><output id="wo2-a-o"></output></div><input id="wo2-a" max="180" min="-180" step="5" type="range" value="20"/></div>
+<button class="btn" id="wo2-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 2</b> Schnitt durch zwei Lösungen der 3D-Wellengleichung, Wellenberge blau, Täler rot. <b>Ebene Welle</b> $\psi = A\,e^{i(\vec k\cdot\vec r - \omega t)}$: Die Wellenfronten (Flächen gleicher Phase) sind Ebenen senkrecht zum Wellenvektor $\vec k$. <b>Kugelwelle</b> $\psi = \frac{A}{r}\,e^{i(kr - \omega t)}$: Die Fronten sind Kugeln um die Quelle, die Amplitude fällt mit $1/r$, weil sich die Energie auf eine wachsende Fläche verteilt.</figcaption>
+</figure>
+</section>
+<section id="em">
+<div class="step"><b>3</b><span class="eyebrow">Wellen</span></div>
+<h2>Licht als elektromagnetische Welle</h2>
+<p>Aus den Maxwell-Gleichungen folgt für einen nichtleitenden Stoff je eine Wellengleichung für das elektrische und das magnetische Feld:</p>
+<div class="eq">\[
+\nabla^2\vec E = \mu\varepsilon\,\frac{\partial^2\vec E}{\partial t^2}, \qquad \nabla^2\vec B = \mu\varepsilon\,\frac{\partial^2\vec B}{\partial t^2}
+\]</div>
+<p>Der Vergleich mit der allgemeinen Wellengleichung liefert die Geschwindigkeit <span class="arithmatex">\(v = 1/\sqrt{\mu\varepsilon}\)</span>. E und B stehen immer senkrecht aufeinander und auf der Ausbreitungsrichtung (siehe <a href="../grundlagen/e-technik.html#maxwell">E-Technik, EM-Welle</a>).</p>
+<div class="eq">\[
+c_0 = \frac{1}{\sqrt{\mu_0\varepsilon_0}} = 299\,792\,458\ \mathrm{m/s}, \qquad c = \frac{c_0}{n}, \qquad \lambda = \frac{\lambda_0}{n}
+\]</div>
+<dl class="sym">
+<dt>c₀, λ₀</dt><dd>Lichtgeschwindigkeit und Wellenlänge im Vakuum</dd>
+<dt>n</dt><dd>Brechungsindex des Mediums</dd>
+<dt>μ₀, ε₀</dt><dd>magnetische und elektrische Feldkonstante</dd>
+</dl>
+<figure class="fig">
+<canvas aria-label="Eine Welle läuft aus dem Vakuum in ein Medium mit Brechungsindex n. Im Medium ist die Wellenlänge um den Faktor n kürzer und die Welle langsamer, die Frequenz bleibt gleich." class="c-wo3" id="cv-wo3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo3-n">Brechungsindex n</label><output id="wo3-n-o"></output></div><input id="wo3-n" max="2.5" min="1" step="0.01" type="range" value="1.5"/></div>
+<button class="btn" id="wo3-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 3</b> Licht trifft senkrecht auf ein Medium (Reflexion vernachlässigt). Die Frequenz bleibt gleich, aber Geschwindigkeit und Wellenlänge sinken um den Faktor n: $c = c_0/n$, $\lambda = \lambda_0/n$. Beide Punkte markieren einen Wellenberg und laufen mit der jeweiligen Phasengeschwindigkeit. Werte: Wasser 1,33, Glas ca. 1,5, Diamant 2,42.</figcaption>
+</figure>
+</section>
+<section id="superposition">
+<div class="step"><b>4</b><span class="eyebrow">Überlagerung</span></div>
+<h2>Superposition</h2>
+<p>Sind <span class="arithmatex">\(\psi_1\)</span> und <span class="arithmatex">\(\psi_2\)</span> Lösungen der Wellengleichung, ist auch <span class="arithmatex">\(\psi_1 + \psi_2\)</span> eine Lösung. Treffen Wellen am selben Ort zusammen, addieren sich ihre Felder: Das ist <strong>Interferenz</strong>.</p>
+<p>Bei gleicher Wellenlänge entscheidet die Phasendifferenz Δφ: konstruktive Interferenz (Verstärkung) bei Δφ = 0, ±2π, …, destruktive Interferenz (Auslöschung) bei Δφ = ±π, ±3π, …. Bei verschiedenen Wellenlängen entsteht eine <strong>Schwebung</strong>.</p>
+<figure class="fig">
+<canvas aria-label="Zwei Wellen und ihre Summe. Bei gleicher Wellenlänge entsteht eine Welle derselben Wellenlänge, bei unterschiedlichen Wellenlängen eine Schwebung mit gestrichelter Einhüllender." class="c-wo4" id="cv-wo4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo4-r">Verhältnis λ₁/λ₂</label><output id="wo4-r-o"></output></div><input id="wo4-r" max="1.5" min="1" step="0.01" type="range" value="1.2"/></div>
+<div class="ctrl"><div class="lab"><label for="wo4-p">Phasendifferenz Δφ</label><output id="wo4-p-o"></output></div><input id="wo4-p" max="2" min="0" step="0.01" type="range" value="0"/></div>
+<button class="btn" id="wo4-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 4</b> Superposition: Die Summe zweier Lösungen der Wellengleichung ist wieder eine Lösung. Bei λ₁ = λ₂ hängt das Ergebnis nur von Δφ ab: Verstärkung bei Δφ = 0, Auslöschung bei Δφ = π, sonst eine phasenverschobene Welle. Bei λ₁ ≠ λ₂ entsteht eine <b>Schwebung</b>: Die Amplitude schwankt periodisch (gestrichelt die Einhüllende), mit der Schwebungswellenlänge $\lambda_S = \lambda_1\lambda_2/|\lambda_1 - \lambda_2|$.</figcaption>
+</figure>
+<p>Gemessen wird nicht das Feld, sondern die Intensität. Für zwei Wellen gleicher Wellenlänge gilt:</p>
+<div class="eq">\[
+I = I_1 + I_2 + 2\sqrt{I_1 I_2}\,\cos\Delta\varphi
+\]</div>
+<p>Bei gleichen Amplituden (<span class="arithmatex">\(I_1 = I_2 = I_0\)</span>) wird daraus <span class="arithmatex">\(I = 4I_0\cos^2(\Delta\varphi/2)\)</span>, also <span class="arithmatex">\(I_{max} = 4I_0\)</span> und <span class="arithmatex">\(I_{min} = 0\)</span>. Doppelte Amplitude ergibt vierfache Intensität.</p>
+<div class="note">
+<p>Als Gangunterschied ausgedrückt: zwischen −λ/4 und λ/4 überwiegt Verstärkung, zwischen λ/4 und 3λ/4 Abschwächung, und so weiter periodisch.</p>
+</div>
+</section>
+<section id="kohaerenz">
+<div class="step"><b>5</b><span class="eyebrow">Überlagerung</span></div>
+<h2>Kohärenz</h2>
+<p>Das Interferenzmuster ist nur sichtbar, wenn Δφ über die Messzeit konstant bleibt. Springt die Phase zufällig, mittelt sich der Kosinus-Term zu null und es bleibt <span class="arithmatex">\(I_1 + I_2\)</span>.</p>
+<div class="merke">
+<div class="eyebrow">Merke</div>
+<p><strong>Kohärenz</strong> heißt: Zwischen zwei Wellen besteht eine feste Phasenbeziehung. Sie ist die Voraussetzung für Interferenz.</p>
+</div>
+<figure class="fig">
+<canvas aria-label="Zwei Wellen und ihre Summe, daneben der zeitliche Verlauf der Intensität. Bei fester Phasendifferenz bleibt die Intensität konstant, bei zufälligen Phasensprüngen springt sie und mittelt sich auf die Summe der Einzelintensitäten." class="c-wo5" id="cv-wo5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo5-p">Phasendifferenz Δφ</label><output id="wo5-p-o"></output></div><input id="wo5-p" max="2" min="0" step="0.01" type="range" value="0.3"/></div>
+<label class="chk"><input id="wo5-r" type="checkbox"/> Phase springt zufällig</label>
+<button class="btn" id="wo5-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 5</b> Interferenz zweier Wellen gleicher Amplitude ($I_1 = I_2 = I_0$). Bei fester Phasendifferenz bleibt die Intensität $I = 2I_0(1+\cos\Delta\varphi)$ zeitlich konstant, je nach Δφ zwischen 0 und $4I_0$. Springt die Phase zufällig, springt auch die Intensität, und im Mittel bleibt nur $I_1 + I_2 = 2I_0$: Die Interferenz ist verschwunden.</figcaption>
+</figure>
+<p>Die Phasenbeziehung kann auf zwei Arten verloren gehen: entlang der Ausbreitung (zeitlich) oder quer dazu (räumlich).</p>
+</section>
+<section id="zeitlich">
+<div class="step"><b>6</b><span class="eyebrow">Überlagerung</span></div>
+<h2>Zeitliche Kohärenz</h2>
+<p>Reales Licht ist kein unendlich langer Sinus. Es besteht aus einzelnen <strong>Wellenzügen</strong>, die nach der <strong>Kohärenzzeit</strong> <span class="arithmatex">\(\tau_c\)</span> abreißen und mit zufälliger neuer Phase weiterlaufen. Die Länge eines Wellenzugs ist die <strong>Kohärenzlänge</strong>:</p>
+<div class="eq">\[
+l_c = c\,\tau_c \approx \frac{\lambda^2}{\Delta\lambda}
+\]</div>
+<dl class="sym">
+<dt>l<sub>c</sub></dt><dd>Kohärenzlänge</dd>
+<dt>τ<sub>c</sub></dt><dd>Kohärenzzeit</dd>
+<dt>Δλ</dt><dd>spektrale Breite des Lichts</dd>
+</dl>
+<p>Zeitliche Kohärenz fragt also: Interferiert eine Welle mit einer zeitlich verzögerten Kopie von sich selbst? Das passiert, solange der Gangunterschied kleiner als <span class="arithmatex">\(l_c\)</span> ist. Je schmalbandiger das Licht, desto länger ist <span class="arithmatex">\(l_c\)</span>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lichtquelle</th>
+<th>Kohärenzlänge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sonnenlicht</td>
+<td>wenige µm</td>
+</tr>
+<tr>
+<td>thermische Lichtquellen</td>
+<td>bis ca. 500 mm</td>
+</tr>
+<tr>
+<td>Laser</td>
+<td>mehrere km</td>
+</tr>
+</tbody>
+</table></div>
+<p>Interferometrische Messungen brauchen deshalb meist einen Laser.</p>
+<figure class="fig">
+<canvas aria-label="Ein Lichtstrahl aus Wellenzügen mit zufälligen Phasensprüngen und eine um den Gangunterschied verschobene Kopie. Ein Balken zeigt, wo beide zum selben Wellenzug gehören. Darunter der Interferenzkontrast als Funktion des Gangunterschieds." class="c-wo6" id="cv-wo6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo6-b">Bandbreite Δλ/λ</label><output id="wo6-b-o"></output></div><input id="wo6-b" max="6" min="0" step="1" type="range" value="2"/></div>
+<div class="ctrl"><div class="lab"><label for="wo6-s">Gangunterschied Δs</label><output id="wo6-s-o"></output></div><input id="wo6-s" max="20" min="0" step="0.1" type="range" value="3"/></div>
+<button class="btn" id="wo6-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 6</b> Zeitliche Kohärenz wie im Michelson-Interferometer: Ein Strahl wird geteilt, ein Teil läuft den Umweg Δs. Licht besteht aus Wellenzügen (gestrichelt: Abriss mit neuer, zufälliger Phase), im Mittel $l_c \approx \lambda^2/\Delta\lambda$ lang. Nur wo beide Teilstrahlen aus demselben Wellenzug stammen, ist die Phasenbeziehung fest. Dieser Anteil bestimmt den Interferenzkontrast, der mit Δs abfällt. Bei Δλ = 0 (idealer Sinus) gibt es keine Abrisse und der Kontrast bleibt 1.</figcaption>
+</figure>
+<div class="note">
+<p>Auch ein periodisches, nicht sinusförmiges Signal ist zeitlich kohärent: Seine Frequenzanteile haben feste Phasen zueinander, die Übereinstimmung mit der verzögerten Kopie kehrt jede Periode wieder. Entscheidend ist nicht die Signalform, sondern ob die Phase zufällig springt.</p>
+</div>
+</section>
+<section id="oertlich">
+<div class="step"><b>7</b><span class="eyebrow">Überlagerung</span></div>
+<h2>Räumliche Kohärenz</h2>
+<p>Räumliche (örtliche) Kohärenz fragt: Haben zwei nebeneinanderliegende Punkte einer Wellenfront zur selben Zeit eine feste Phasenbeziehung?</p>
+<p>Das hängt an der <strong>Größe der Quelle</strong>. Eine ausgedehnte Quelle besteht aus vielen unabhängigen Strahlern, jeder liefert eine leicht verkippte Wellenfront. Am Doppelspalt erzeugt jeder Strahler ein eigenes, verschobenes Streifenmuster, und die Summe verwäscht. Die Streifen bleiben sichtbar, solange der Spaltabstand kleiner ist als die <strong>Querkohärenzlänge</strong>:</p>
+<div class="eq">\[
+d_c \approx \frac{\lambda R}{D}
+\]</div>
+<dl class="sym">
+<dt>d<sub>c</sub></dt><dd>Querkohärenzlänge</dd>
+<dt>R</dt><dd>Abstand zur Quelle</dd>
+<dt>D</dt><dd>Durchmesser der Quelle</dd>
+</dl>
+<p>Kleine oder weit entfernte Quellen sind also räumlich kohärent, etwa ein Stern trotz thermischer Strahlung. Eine Lochblende vor der Lampe macht das Licht räumlich kohärenter, kostet aber Intensität.</p>
+<figure class="fig">
+<canvas aria-label="Doppelspalt mit ausgedehnter Lichtquelle. Jeder Quellpunkt erzeugt ein eigenes, seitlich verschobenes Streifenmuster. Ihre Summe auf dem Schirm verliert umso mehr Kontrast, je größer die Quelle oder der Spaltabstand ist." class="c-wo7" id="cv-wo7" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo7-D">Quellgröße D</label><output id="wo7-D-o"></output></div><input id="wo7-D" max="2" min="0" step="0.02" type="range" value="0.3"/></div>
+<div class="ctrl"><div class="lab"><label for="wo7-d">Spaltabstand d</label><output id="wo7-d-o"></output></div><input id="wo7-d" max="2" min="0.1" step="0.02" type="range" value="0.5"/></div>
+</div>
+<figcaption><b>Abb. 7</b> Räumliche Kohärenz am Doppelspalt (λ = 500 nm, Quelle–Spalt R = 1 m, Spalt–Schirm L = 1 m; Skizze nicht maßstäblich). Jeder Punkt der Quelle ist ein unabhängiger Strahler und erzeugt ein eigenes Streifenmuster (farbig), je nach Lage seitlich verschoben. Auf dem Schirm addieren sich ihre Intensitäten (dicke Linie). Klare Streifen gibt es nur, solange der Spaltabstand kleiner als die Querkohärenzlänge $d_c \approx \lambda R / D$ ist.</figcaption>
+</figure>
+</section>
+<section id="vier-faelle">
+<div class="step"><b>8</b><span class="eyebrow">Überlagerung</span></div>
+<h2>Vier Fälle</h2>
+<p>Beide Arten sind unabhängig voneinander. Ein Laser ist zeitlich und räumlich kohärent, eine Glühlampe weder noch. Eine Weißlichtquelle hinter einer Lochblende ist räumlich, aber nicht zeitlich kohärent; eine ausgedehnte Spektrallampe mit Filter umgekehrt.</p>
+<figure class="fig">
+<canvas aria-label="Vier Felder mit nach rechts laufenden Wellenfronten: zeitlich und räumlich kohärent mit gleichmäßigen Fronten, zeitlich inkohärent mit Phasensprüngen entlang der Ausbreitung, räumlich inkohärent mit zerrissenen Fronten quer dazu, und beides kombiniert." class="c-wo8" id="cv-wo8" role="img"></canvas>
+<div class="ctrls">
+<button class="btn" id="wo8-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 8</b> Momentaufnahme des Feldes einer nach rechts laufenden Welle, Wellenberge farbig. <b>Zeitlich inkohärent</b>: Entlang der Ausbreitung reißen die Wellenzüge ab und setzen mit neuer Phase fort, die Fronten haben keinen festen Abstand mehr. <b>Räumlich inkohärent</b>: Quer zur Ausbreitung schwankt die Phase, die Fronten sind nicht mehr gerade, und das Muster ändert sich ständig. Nach Gmelch, <i>Durchblick in Optik</i> (2019).</figcaption>
+</figure>
+<div class="merke">
+<div class="eyebrow">Merke</div>
+<p><strong>Zeitlich</strong> hängt an der spektralen Breite Δλ, <strong>räumlich</strong> an der Größe der Quelle.</p>
+</div>
+</section>
+    <footer>Alle Abbildungen sind didaktische Modelle. Inhalt nach der Vorlesung Photonik (FAU, Lehrstuhl für Photonische Technologien), Kapitel Wellenoptik.</footer>
+  </main>
+</div>
+<script src="../assets/ui.js"></script>
+<script src="../assets/wo.js"></script>
+<script>
+/* ---------- Harmonische Welle ---------- */
+(() => {
+  const c = $('#cv-wo1'), il = $('#wo1-l'), iv = $('#wo1-f'), ie = $('#wo1-e'), X = 4, X0 = 1.5, TW = 4;
+  let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), L = +il.value, nu = +iv.value, eps = +ie.value * Math.PI, k = 2 * Math.PI / L, om = 2 * Math.PI * nu;
+      $('#wo1-l-o').textContent = `${nf(L, 2)} m`; $('#wo1-f-o').textContent = `${nf(nu, 2)} Hz`; $('#wo1-e-o').textContent = `${nf(+ie.value, 2)} π`;
+      const psi = (x, tt) => Math.sin(k * x - om * tt + eps);
+      // Ort
+      const f1 = frame(ctx, 0, 0, w, h * 0.55, { x0: 0, x1: X, y0: -1.5, y1: 1.5, xt: [0, 1, 2, 3, 4], yt: [-1, 0, 1], xl: 'Ort x (m)', yl: 'ψ(x, t)', l: 46, t: 8 });
+      clipBox(ctx, f1);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let x = 0; x <= X; x += X / 400) { const p = [f1.X(x), f1.Y(psi(x, t))]; x ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      // Wellenberge: kx - ωt + ε = π/2 + 2πn
+      const xc0 = ((((Math.PI / 2 - eps + om * t) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / k;
+      const xc = xc0 < 0.3 ? xc0 + L : xc0;
+      if (xc + L <= X) { // λ-Klammer zwischen zwei Bergen
+        const y = f1.Y(1.25); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1; ctx.beginPath();
+        ctx.moveTo(f1.X(xc), y + 4); ctx.lineTo(f1.X(xc), y - 4); ctx.moveTo(f1.X(xc), y); ctx.lineTo(f1.X(xc + L), y); ctx.moveTo(f1.X(xc + L), y + 4); ctx.lineTo(f1.X(xc + L), y - 4); ctx.stroke();
+        ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('λ', f1.X(xc + L / 2), y - 5);
+      }
+      ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(f1.X(xc), f1.Y(1), 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('v →', f1.X(xc) + 8, f1.Y(1) + 14);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f1.X(X0), f1.by); ctx.lineTo(f1.X(X0), f1.by + f1.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tok('--elec'); ctx.beginPath(); ctx.arc(f1.X(X0), f1.Y(psi(X0, t)), 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = tok('--elec'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('x₀', f1.X(X0), f1.by + f1.bh + 15);
+      // Zeit
+      const f2 = frame(ctx, 0, h * 0.57, w, h * 0.43, { x0: -TW, x1: 0, y0: -1.5, y1: 1.5, xt: [-4, -3, -2, -1, 0], yt: [-1, 0, 1], xl: 'Zeit relativ zu jetzt (s)', yl: 'ψ(x₀, t)', l: 46, t: 24 });
+      clipBox(ctx, f2);
+      ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 2; ctx.beginPath();
+      for (let s = -TW; s <= 0; s += TW / 300) { const p = [f2.X(s), f2.Y(psi(X0, t + s))]; s > -TW ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      const T = 1 / nu, t0 = (k * X0 + eps - Math.PI / 2) / om, tl = t0 + T * Math.floor((t - t0) / T); // letztes Maximum bei x₀
+      const a = tl - t - T >= -TW ? tl - t - T : null;
+      ctx.restore();
+      if (a !== null) { const y = f2.Y(-1.3); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 1; ctx.beginPath();
+        ctx.moveTo(f2.X(a), y + 4); ctx.lineTo(f2.X(a), y - 4); ctx.moveTo(f2.X(a), y); ctx.lineTo(f2.X(a + T), y); ctx.moveTo(f2.X(a + T), y + 4); ctx.lineTo(f2.X(a + T), y - 4); ctx.stroke();
+        ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('τ', f2.X(a + T / 2), y - 5); }
+      ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right';
+      ctx.fillText(`k = ${nf(k, 2)} 1/m   ω = ${nf(om, 2)} 1/s   v = ${nf(nu * L, 2)} m/s`, f2.bx + f2.bw, h * 0.57 + 16);
+    }
+  });
+  [il, iv, ie].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#wo1-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Ebene Welle und Kugelwelle ---------- */
+(() => {
+  const c = $('#cv-wo2'), it = $('#wo2-t'), ia = $('#wo2-a');
+  const off = document.createElement('canvas'), octx = off.getContext('2d'); let img = null, t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), sph = it.value === 's', ang = +ia.value * Math.PI / 180;
+      ia.disabled = sph; $('#wo2-a-o').textContent = sph ? '–' : `${nf(+ia.value)}°`;
+      const GX = Math.min(220, Math.round(w / 3)), GY = Math.max(40, Math.round(GX * h / w));
+      if (off.width !== GX || off.height !== GY) { off.width = GX; off.height = GY; img = octx.createImageData(GX, GY); }
+      const s0 = rgb(tok('--surface')), sp = rgb(tok('--elec')), sn = rgb(tok('--hole'));
+      const L = 10 / GX, kx = Math.cos(ang), ky = -Math.sin(ang), ph = 2 * Math.PI * 0.6 * t, cx = GX * 0.2, cy = GY / 2;
+      for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
+        let v;
+        if (sph) { const r = Math.hypot(x - cx, y - cy) * L; v = Math.min(1, 0.45 / Math.max(r, 0.05)) * Math.cos(2 * Math.PI * r - ph); }
+        else { const px = (x - GX / 2) * L, py = (y - GY / 2) * L; v = Math.cos(2 * Math.PI * (kx * px + ky * py) - ph); }
+        const q = Math.min(1, Math.abs(v)), tg = v > 0 ? sp : sn, o = 4 * (y * GX + x);
+        img.data[o] = s0[0] + (tg[0] - s0[0]) * q; img.data[o + 1] = s0[1] + (tg[1] - s0[1]) * q; img.data[o + 2] = s0[2] + (tg[2] - s0[2]) * q; img.data[o + 3] = 255;
+      }
+      octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, w, h);
+      ctx.strokeStyle = tok('--rule'); ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+      ctx.fillStyle = tok('--fg'); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.5; ctx.font = `600 15px ${DISP}`;
+      if (sph) { const x = cx / GX * w, y = cy / GY * h; ctx.beginPath(); ctx.arc(x, y, 5, 0, 2 * Math.PI); ctx.fill(); ctx.textAlign = 'left'; ctx.fillText('Quelle', x + 10, y - 10); }
+      else {
+        const x0 = w / 2, y0 = h / 2, len = Math.min(w, h) * 0.3, x1 = x0 + kx * len, y1 = y0 + ky * len, a = Math.atan2(ky, kx);
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x1 + 4 * Math.cos(a), y1 + 4 * Math.sin(a)); ctx.lineTo(x1 - 12 * Math.cos(a - 0.4), y1 - 12 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 12 * Math.cos(a + 0.4), y1 - 12 * Math.sin(a + 0.4)); ctx.fill();
+        ctx.textAlign = 'center'; ctx.fillText('k', x1 + 16 * Math.cos(a), y1 + 16 * Math.sin(a) + 5);
+      }
+    }
+  });
+  it.addEventListener('change', () => m.draw()); ia.addEventListener('input', () => m.draw()); playBtn($('#wo2-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Licht im Medium ---------- */
+(() => {
+  const c = $('#cv-wo3'), inn = $('#wo3-n'), L0 = 1, XB = 4, X = 10; let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt * 0.5; },
+    draw() {
+      const { ctx, w, h } = fit(c), n = +inn.value, k0 = 2 * Math.PI / L0, om = k0; // c₀ = 1 Einheit pro Zeiteinheit
+      $('#wo3-n-o').textContent = nf(n, 2);
+      const x0 = 12, x1 = w - 12, sx = x => x0 + x / X * (x1 - x0), cy = h * 0.5, A = h * 0.22;
+      const phase = x => (x < XB ? k0 * x : k0 * XB + n * k0 * (x - XB)) - om * t;
+      ctx.fillStyle = rgba(tok('--accent'), 0.12); ctx.fillRect(sx(XB), 8, x1 - sx(XB), h - 16);
+      ctx.strokeStyle = tok('--rule'); ctx.beginPath(); ctx.moveTo(sx(XB), 8); ctx.lineTo(sx(XB), h - 8); ctx.stroke();
+      ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke();
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let x = 0; x <= X; x += X / 600) { const p = [sx(x), cy - A * Math.cos(phase(x))]; x ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.lineWidth = 1;
+      // je ein Wellenberg pro Bereich: phase = 2πm
+      const crest = (lo, hi) => { const m0 = Math.ceil(-om * t / (2 * Math.PI)); for (let mm = m0; mm < m0 + 80; mm++) { const p = 2 * Math.PI * mm + om * t; const x = p < k0 * XB ? p / k0 : XB + (p - k0 * XB) / (n * k0); if (x >= lo && x < hi) return x; } return null; };
+      const cA = crest(0.3, 0.3 + L0), cB = crest(XB + 0.3, XB + 0.3 + L0 / n);
+      ctx.fillStyle = tok('--hole');
+      for (const xc of [cA, cB]) if (xc !== null) { ctx.beginPath(); ctx.arc(sx(xc), cy - A, 5, 0, 2 * Math.PI); ctx.fill(); }
+      const brk = (xa, len, lab) => { const y = cy + A + 18; ctx.strokeStyle = tok('--fg'); ctx.beginPath(); ctx.moveTo(sx(xa), y - 4); ctx.lineTo(sx(xa), y + 4); ctx.moveTo(sx(xa), y); ctx.lineTo(sx(xa + len), y); ctx.moveTo(sx(xa + len), y - 4); ctx.lineTo(sx(xa + len), y + 4); ctx.stroke();
+        ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText(lab, sx(xa + len / 2), y + 18); };
+      brk(1, L0, 'λ₀'); brk(XB + 1, L0 / n, 'λ = λ₀/n');
+      ctx.font = `13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--muted');
+      ctx.fillText('Vakuum, n = 1', x0 + 4, 24); ctx.fillText(`Medium, n = ${nf(n, 2)}`, sx(XB) + 8, 24);
+      ctx.font = `12.5px ${MONO}`; ctx.fillStyle = tok('--fg');
+      ctx.fillText('c₀', x0 + 4, 42); ctx.fillText(`c = c₀/n = ${nf(1 / n, 2)} c₀`, sx(XB) + 8, 42);
+    }
+  });
+  inn.addEventListener('input', () => m.draw()); playBtn($('#wo3-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Schwebung ---------- */
+(() => {
+  const c = $('#cv-wo4'), ir = $('#wo4-r'), ip = $('#wo4-p'); let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), r = +ir.value, d = +ip.value * Math.PI;
+      $('#wo4-r-o').textContent = nf(r, 2); $('#wo4-p-o').textContent = `${nf(+ip.value, 2)} π`;
+      const x0 = 70, x1 = w - 12, u = (h - 16) / 4.6, A = u * 0.42, L2 = Math.max(26, (x1 - x0) / 14), L1 = L2 * r;
+      const k1 = 2 * Math.PI / L1, k2 = 2 * Math.PI / L2, sp = 60, ph = (k, x) => k * (x - x0 - sp * t);
+      const rows = [[8 + u * 0.55, x => Math.cos(ph(k1, x)), tok('--elec'), 'ψ₁'], [8 + u * 1.65, x => Math.cos(ph(k2, x) - d), tok('--hole'), 'ψ₂'], [8 + u * 3.4, x => Math.cos(ph(k1, x)) + Math.cos(ph(k2, x) - d), tok('--fg'), 'ψ₁ + ψ₂']];
+      ctx.font = `13px ${DISP}`; ctx.textAlign = 'right';
+      for (const [cy, fn, col, lab] of rows) {
+        ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = lab.length > 2 ? 2.2 : 1.8; ctx.beginPath();
+        for (let x = x0; x <= x1; x += 1.5) { const y = cy - A * fn(x); x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+        ctx.fillStyle = col; ctx.fillText(lab, x0 - 8, cy + 4);
+      }
+      if (r > 1.001) { // Einhüllende 2|cos((Δk·x − Δφ)/2)|
+        const cy = rows[2][0]; ctx.setLineDash([5, 4]); ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 1.4;
+        for (const sg of [1, -1]) { ctx.beginPath(); for (let x = x0; x <= x1; x += 2) { const e = 2 * Math.abs(Math.cos((ph(k1, x) - ph(k2, x) + d) / 2)), y = cy - sg * A * e; x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); }
+        ctx.setLineDash([]);
+      }
+      ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right';
+      ctx.fillText(r > 1.001 ? `λ_S = ${nf(r / (r - 1), 1)} λ₂` : (Math.abs(Math.cos(d / 2)) > 0.99 ? 'Verstärkung' : Math.abs(Math.cos(d / 2)) < 0.01 ? 'Auslöschung' : `Amplitude ${nf(2 * Math.abs(Math.cos(d / 2)), 2)}`), x1, h - 4);
+    }
+  });
+  [ir, ip].forEach(i => i.addEventListener('input', () => m.draw())); playBtn($('#wo4-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Feste und zufällige Phase ---------- */
+(() => {
+  const c = $('#cv-wo5'), ip = $('#wo5-p'), ir = $('#wo5-r'), T = 8;
+  let t = 0, ph = 0, dphi = +ip.value * Math.PI, next = 0; const hist = [];
+  const cur = () => ir.checked ? dphi : +ip.value * Math.PI;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) {
+      t += dt; ph += dt * 3;
+      if (ir.checked) { if (t >= next) { dphi = Math.random() * 2 * Math.PI; next = t + 0.15 + Math.random() * 0.35; } }
+      hist.push([t, 2 + 2 * Math.cos(cur())]); while (hist.length && hist[0][0] < t - T) hist.shift();
+    },
+    draw() {
+      const { ctx, w, h } = fit(c), d = cur(), narrow = w < 560;
+      $('#wo5-p-o').textContent = ir.checked ? 'zufällig' : `${nf(+ip.value, 2)} π`;
+      // Wellen
+      const wx0 = 56, wx1 = narrow ? w - 12 : w * 0.6, wy0 = 8, wy1 = narrow ? h * 0.56 : h - 8;
+      const u = (wy1 - wy0) / 4.6, A = u * 0.42, k = 2 * Math.PI / Math.max(60, (wx1 - wx0) / 3.2);
+      const rows = [[wy0 + u * 0.55, 1, 0, tok('--elec'), 'ψ₁'], [wy0 + u * 1.65, 1, d, tok('--hole'), 'ψ₂'], [wy0 + u * 3.4, 0, 0, tok('--fg'), 'ψ₁ + ψ₂']];
+      ctx.font = `13px ${DISP}`; ctx.textAlign = 'right';
+      for (const [cy, single, off, col, lab] of rows) {
+        ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(wx0, cy); ctx.lineTo(wx1, cy); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = single ? 1.8 : 2.4; ctx.beginPath();
+        for (let x = wx0; x <= wx1; x += 1.5) {
+          const p = k * (x - wx0) - ph, v = single ? Math.cos(p - off) : Math.cos(p) + Math.cos(p - d);
+          const y = cy - A * v; x === wx0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.fillStyle = col; ctx.fillText(lab, wx0 - 8, cy + 4);
+      }
+      // Intensität über der Zeit
+      const px = narrow ? 0 : w * 0.6 + 12, py = narrow ? h * 0.58 : 0, pw = narrow ? w : w - px, ph2 = narrow ? h - py : h;
+      const f = frame(ctx, px, py, pw, ph2, { x0: -T, x1: 0, y0: 0, y1: 4.3, xt: [-8, -6, -4, -2, 0], yt: [0, 2, 4], yf: v => v ? `${v} I₀` : '0', xl: 'Zeit (s)', l: 46, t: 10 });
+      clipBox(ctx, f);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(f.bx, f.Y(2)); ctx.lineTo(f.bx + f.bw, f.Y(2)); ctx.stroke(); ctx.setLineDash([]);
+      if (hist.length > 1) {
+        ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 1.8; ctx.beginPath();
+        hist.forEach(([ht, I], i) => { const x = f.X(ht - t), y = f.Y(I); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+        const mean = hist.reduce((s, p) => s + p[1], 0) / hist.length;
+        ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.bx, f.Y(mean)); ctx.lineTo(f.bx + f.bw, f.Y(mean)); ctx.stroke();
+        ctx.fillStyle = tok('--bin2'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left';
+        ctx.fillText(`Mittel ${nf(mean, 2)} I₀`, f.bx + 6, mean > 3.4 ? f.Y(mean) + 15 : f.Y(mean) - 6);
+      }
+      ctx.restore();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText('I₁ + I₂', f.bx + f.bw - 4, f.Y(2) + 14);
+    }
+  });
+  ip.addEventListener('input', () => m.draw());
+  ir.addEventListener('change', () => { ip.disabled = ir.checked; hist.length = 0; next = 0; m.draw(); });
+  playBtn($('#wo5-play'), m); m.draw();
+})();
+</script>
+<script>
+/* ---------- Zeitliche Kohärenz ---------- */
+(() => {
+  const c = $('#cv-wo6'), ib = $('#wo6-b'), is = $('#wo6-s');
+  const BW = [0.5, 0.25, 0.125, 0.06, 0.03, 0.015, 0], V = 1.5;
+  let t = 0, B = [], TH = [0];
+  function gen() { // Wellenzüge mit exponentiell verteilter Länge, Mittel l_c (in λ)
+    const bw = BW[+ib.value]; B = []; TH = [Math.random() * 2 * Math.PI]; if (!bw) return;
+    const lc = 1 / bw; let u = -V * 4000 - 60;
+    while (u < 80) { u += -lc * Math.log(1 - Math.random()); B.push(u); TH.push(Math.random() * 2 * Math.PI); }
+  }
+  const seg = u => { let lo = 0, hi = B.length; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m] <= u) lo = m + 1; else hi = m; } return lo; };
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; if (t > 3900) { t = 0; gen(); } },
+    draw() {
+      const { ctx, w, h } = fit(c), bw = BW[+ib.value], lc = bw ? 1 / bw : Infinity, ds = +is.value, narrow = w < 560;
+      $('#wo6-b-o').textContent = bw ? `${nf(bw, bw < 0.2 ? 3 : 2)} · l_c ≈ ${nf(lc, 0)} λ` : '0 · l_c = ∞';
+      $('#wo6-s-o').textContent = `${nf(ds, 1)} λ`;
+      const x0 = 70, x1 = w - 12, Wl = narrow ? 12 : 22, sc = (x1 - x0) / Wl, A = Math.min(h * 0.06, 26);
+      const r1 = h * 0.1, r2 = h * 0.27, rb = h * 0.39, k = 2 * Math.PI, sh = V * t;
+      const wave = (cy, off, col, lab) => {
+        ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.beginPath(); let prev = -1;
+        for (let x = x0; x <= x1; x += 1.5) {
+          const u = (x - x0) / sc - sh - off, i = seg(u), y = cy - A * Math.cos(k * u + TH[i]);
+          (x === x0 || i !== prev) ? ctx.moveTo(x, y) : ctx.lineTo(x, y); prev = i;
+        }
+        ctx.stroke();
+        ctx.setLineDash([3, 3]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; // Abrisse
+        const ua = -sh - off, ub = Wl - sh - off;
+        for (let i = seg(ua); i < B.length && B[i] < ub; i++) { const x = x0 + (B[i] + sh + off) * sc; ctx.beginPath(); ctx.moveTo(x, cy - A - 6); ctx.lineTo(x, cy + A + 6); ctx.stroke(); }
+        ctx.setLineDash([]);
+        ctx.fillStyle = col; ctx.font = `12px ${DISP}`; ctx.textAlign = 'right';
+        lab.forEach((s, j) => ctx.fillText(s, x0 - 8, cy + 4 + (j - (lab.length - 1) / 2) * 14));
+      };
+      wave(r1, 0, tok('--elec'), ['Strahl 1']);
+      wave(r2, ds, tok('--hole'), ['Strahl 2', `(+${nf(ds, 1)} λ)`]);
+      // Phasenbeziehung: gleicher Wellenzug?
+      const bh = Math.max(8, h * 0.035); let same = 0, n = 0;
+      for (let x = x0; x < x1; x += 2) {
+        const u = (x - x0) / sc - sh, ok = seg(u) === seg(u - ds); same += ok; n++;
+        ctx.fillStyle = ok ? tok('--accent') : rgba(tok('--muted'), 0.25); ctx.fillRect(x, rb - bh / 2, 2.2, bh);
+      }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right';
+      ctx.fillText('Phase', x0 - 8, rb - 2); ctx.fillText('fest?', x0 - 8, rb + 12);
+      ctx.textAlign = 'left'; ctx.fillStyle = tok('--accent'); ctx.fillText(`fest: ${nf(100 * same / n, 0)} % im Bild`, x0, rb + bh / 2 + 16);
+      // Kontrast über Gangunterschied
+      const f = frame(ctx, 0, h * 0.5, w, h * 0.5, { x0: 0, x1: 20, y0: 0, y1: 1.08, xt: [0, 5, 10, 15, 20], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Gangunterschied Δs (in λ)', yl: 'Kontrast V', l: 70, t: 6 });
+      clipBox(ctx, f);
+      if (isFinite(lc) && lc <= 20) { ctx.setLineDash([4, 4]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(f.X(lc), f.by); ctx.lineTo(f.X(lc), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = tok('--muted'); ctx.textAlign = 'left'; ctx.fillText('l_c', f.X(lc) + 4, f.by + 12); }
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let s = 0; s <= 20; s += 0.05) { const y = f.Y(Math.exp(-s / lc)); s ? ctx.lineTo(f.X(s), y) : ctx.moveTo(f.X(s), y); } ctx.stroke();
+      const vv = Math.exp(-ds / lc);
+      ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(f.X(ds), f.Y(vv), 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = tok('--fg'); ctx.font = `13px ${DISP}`; ctx.textAlign = 'right';
+      ctx.fillText(`V = ${nf(vv, 2)}`, f.bx + f.bw - 4, f.by + 14);
+    }
+  });
+  ib.addEventListener('input', () => { gen(); m.draw(); }); is.addEventListener('input', () => m.draw());
+  playBtn($('#wo6-play'), m); gen(); m.draw();
+})();
+</script>
+<script>
+/* ---------- Räumliche Kohärenz ---------- */
+(() => {
+  const c = $('#cv-wo7'), iD = $('#wo7-D'), id = $('#wo7-d'), LAM = 5e-4, R = 1000, L = 1000, N = 61, YM = 3;
+  const PC = ['--bin0', '--bin1', '--bin2', '--bin3', '--accent'];
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), D = +iD.value, d = +id.value, narrow = w < 560;
+      $('#wo7-D-o').textContent = `${nf(D, 2)} mm`; $('#wo7-d-o').textContent = `${nf(d, 2)} mm`;
+      const pts = [-0.5, -0.25, 0, 0.25, 0.5].map(q => q * D);
+      // Skizze
+      const gx0 = 16, gx1 = narrow ? w - 16 : w * 0.42, gy0 = 22, gy1 = narrow ? h * 0.42 : h - 30, cy = (gy0 + gy1) / 2, gh = gy1 - gy0;
+      const sx = gx0 + 14, wx = gx0 + (gx1 - gx0) * 0.5, scx = gx1 - 6, srcH = D / 2 * gh * 0.42, slit = (0.08 + d / 2 * 0.36) * gh;
+      const ys = [cy - slit / 2, cy + slit / 2];
+      ctx.lineWidth = 1;
+      pts.forEach((p, i) => { const y = cy + (D ? p / D : 0) * 2 * srcH; ctx.strokeStyle = rgba(tok(PC[i]), 0.55);
+        for (const yy of ys) { ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(wx, yy); ctx.stroke(); } });
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 4; // Quelle
+      ctx.beginPath(); ctx.moveTo(sx, cy - srcH - 1); ctx.lineTo(sx, cy + srcH + 1); ctx.stroke();
+      pts.forEach((p, i) => { ctx.fillStyle = tok(PC[i]); ctx.beginPath(); ctx.arc(sx, cy + (D ? p / D : 0) * 2 * srcH, 3.5, 0, 2 * Math.PI); ctx.fill(); });
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 3; ctx.beginPath(); // Spaltblende
+      ctx.moveTo(wx, gy0); ctx.lineTo(wx, ys[0] - 4); ctx.moveTo(wx, ys[0] + 4); ctx.lineTo(wx, ys[1] - 4); ctx.moveTo(wx, ys[1] + 4); ctx.lineTo(wx, gy1); ctx.stroke();
+      ctx.lineWidth = 1; ctx.strokeStyle = rgba(tok('--muted'), 0.5);
+      for (const yy of ys) { ctx.beginPath(); ctx.moveTo(wx, yy); ctx.lineTo(scx, cy); ctx.stroke(); }
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(scx, gy0); ctx.lineTo(scx, gy1); ctx.stroke(); ctx.lineWidth = 1;
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'center';
+      ctx.fillText('Quelle D', sx + 10, gy1 + 16); ctx.fillText('Spalt d', wx, gy1 + 16); ctx.fillText('Schirm', scx - 10, gy1 + 16);
+      ctx.fillText('R', (sx + wx) / 2, gy0 - 6); ctx.fillText('L', (wx + scx) / 2, gy0 - 6);
+      // Schirmbild
+      const px = narrow ? 0 : w * 0.45, py = narrow ? h * 0.48 : 0, f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h,
+        { x0: -YM, x1: YM, y0: 0, y1: 2.15, xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 1, 2], xl: 'Ort auf dem Schirm (mm)', yl: 'Intensität', l: 46, t: narrow ? 50 : 34 });
+      const I = (y, s) => 1 + Math.cos(2 * Math.PI * d * (y / L + s / R) / LAM);
+      clipBox(ctx, f);
+      pts.forEach((p, i) => { ctx.strokeStyle = rgba(tok(PC[i]), 0.6); ctx.lineWidth = 1.2; ctx.beginPath();
+        for (let x = f.bx; x <= f.bx + f.bw; x += 1) { const y = -YM + (x - f.bx) / f.bw * 2 * YM, v = f.Y(I(y, p)); x === f.bx ? ctx.moveTo(x, v) : ctx.lineTo(x, v); } ctx.stroke(); });
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let x = f.bx; x <= f.bx + f.bw; x += 1) {
+        const y = -YM + (x - f.bx) / f.bw * 2 * YM; let s = 0;
+        for (let j = 0; j < N; j++) s += I(y, D ? (j / (N - 1) - 0.5) * D : 0);
+        const v = f.Y(s / N); x === f.bx ? ctx.moveTo(x, v) : ctx.lineTo(x, v);
+      }
+      ctx.stroke(); ctx.restore();
+      const a = Math.PI * d * D / (LAM * R), V = a ? Math.abs(Math.sin(a) / a) : 1, dc = D ? LAM * R / D : Infinity;
+      ctx.font = `13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(`Kontrast V = ${nf(V, 2)}`, f.bx, f.by - (narrow ? 30 : 12));
+      ctx.textAlign = narrow ? 'left' : 'right'; ctx.fillStyle = d < dc ? tok('--accent') : tok('--hole');
+      ctx.fillText(`d_c ≈ λR/D = ${isFinite(dc) ? nf(dc, 2) + ' mm' : '∞'}  →  d ${d < dc ? '<' : '>'} d_c`, narrow ? f.bx : f.bx + f.bw, f.by - 12);
+    }
+  });
+  iD.addEventListener('input', () => m.draw()); id.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Vier Fälle ---------- */
+(() => {
+  const c = $('#cv-wo8'), GX = 150, GY = 84, XL = 9, YL = 5, LT = 1.6, LS = 3, V = 1.2;
+  const hs = n => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+  const bnd = j => LT * (j + 0.8 * (hs(j * 3.1 + 0.7) - 0.5));
+  function thT(u) { let j = Math.floor(u / LT); if (u < bnd(j)) j--; else if (u >= bnd(j + 1)) j++; return Math.PI * (0.75 * j + 0.5 * hs(j * 7.3 + 2.1)); } // Sprünge zwischen π/4 und 5π/4
+  const cache = new Map();
+  function S(j) { // Phasenprofil quer zur Ausbreitung für Abschnitt j
+    let a = cache.get(j); if (a) return a;
+    if (cache.size > 400) cache.clear();
+    a = new Float32Array(GY);
+    for (let m = 1; m <= 5; m++) { const amp = 3.2 / m, p = 2 * Math.PI * hs(j * 11.7 + m * 5.3); for (let y = 0; y < GY; y++) a[y] += amp * Math.sin(2 * Math.PI * m * y / GY * 1.3 + p); }
+    cache.set(j, a); return a;
+  }
+  // je Feld eine eigene Hilfsfläche: Browser zeichnen drawImage teils verzögert, eine gemeinsame Fläche würde vom nächsten Feld überschrieben
+  const offs = [0, 1, 2, 3].map(() => { const o = document.createElement('canvas'); o.width = GX; o.height = GY; const x = o.getContext('2d'); return { o, x, img: x.createImageData(GX, GY) }; });
+  let t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; if (t > 2000) t = 0; },
+    draw() {
+      const { ctx, w, h } = fit(c), narrow = w < 560, gap = 12, lab = 36;
+      const pw = (w - gap) / 2, ph = (h - gap - 2 * lab - 18) / 2;
+      const s0 = rgb(tok('--surface')), s1 = rgb(tok('--elec'));
+      const cases = [[0, 0], [1, 0], [0, 1], [1, 1]]; // [zeitlich inkohärent, räumlich inkohärent]
+      cases.forEach(([ti, si], n) => {
+        const { o: off, x: octx, img } = offs[n];
+        const px = (n % 2) * (pw + gap), py = Math.floor(n / 2) * (ph + gap + lab) + lab;
+        for (let gx = 0; gx < GX; gx++) {
+          const u = gx / GX * XL - V * t, tp = ti ? thT(u) : 0;
+          let sj, sf, a0, a1;
+          if (si) { const q = u / LS; sj = Math.floor(q); sf = q - sj; sf = sf * sf * (3 - 2 * sf); a0 = S(sj); a1 = S(sj + 1); }
+          for (let gy = 0; gy < GY; gy++) {
+            const sp = si ? (1 - sf) * a0[gy] + sf * a1[gy] : 0;
+            const v = (1 + Math.cos(2 * Math.PI * u + tp + sp)) / 2, q = Math.pow(v, 1.6), o = 4 * (gy * GX + gx);
+            img.data[o] = s0[0] + (s1[0] - s0[0]) * q; img.data[o + 1] = s0[1] + (s1[1] - s0[1]) * q; img.data[o + 2] = s0[2] + (s1[2] - s0[2]) * q; img.data[o + 3] = 255;
+          }
+        }
+        octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, px, py, pw, ph);
+        ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+        ctx.font = `600 ${narrow ? 12 : 13}px ${DISP}`; ctx.textAlign = 'left';
+        ctx.fillStyle = ti ? tok('--hole') : tok('--fg'); ctx.fillText(`zeitlich ${ti ? 'inkohärent' : 'kohärent'}`, px, py - 20);
+        ctx.fillStyle = si ? tok('--hole') : tok('--fg'); ctx.fillText(`räumlich ${si ? 'inkohärent' : 'kohärent'}`, px, py - 6);
+      });
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText('Ausbreitung →', w - 2, h - 4);
+    }
+  });
+  playBtn($('#wo8-play'), m); m.draw();
+})();
+</script>
+</body>
+</html>

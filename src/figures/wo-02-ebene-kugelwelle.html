@@ -1,0 +1,47 @@
+<!-- title: Ebene Welle und Kugelwelle
+     lib: wo -->
+<figure class="fig">
+<canvas aria-label="Feld einer Welle in einer Ebene, farbig nach Vorzeichen: entweder gerade, parallele Wellenfronten mit Wellenvektor-Pfeil oder kreisförmige Fronten um eine Punktquelle, deren Amplitude nach außen abnimmt." class="c-wo2" id="cv-wo2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="wo2-t">Wellentyp</label></div><select id="wo2-t"><option value="p">Ebene Welle</option><option value="s">Kugelwelle</option></select></div>
+<div class="ctrl"><div class="lab"><label for="wo2-a">Richtung von k</label><output id="wo2-a-o"></output></div><input id="wo2-a" max="180" min="-180" step="5" type="range" value="20"/></div>
+<button class="btn" id="wo2-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb.</b> Schnitt durch zwei Lösungen der 3D-Wellengleichung, Wellenberge blau, Täler rot. <b>Ebene Welle</b> $\psi = A\,e^{i(\vec k\cdot\vec r - \omega t)}$: Die Wellenfronten (Flächen gleicher Phase) sind Ebenen senkrecht zum Wellenvektor $\vec k$. <b>Kugelwelle</b> $\psi = \frac{A}{r}\,e^{i(kr - \omega t)}$: Die Fronten sind Kugeln um die Quelle, die Amplitude fällt mit $1/r$, weil sich die Energie auf eine wachsende Fläche verteilt.</figcaption>
+</figure>
+<script>
+/* ---------- Ebene Welle und Kugelwelle ---------- */
+(() => {
+  const c = $('#cv-wo2'), it = $('#wo2-t'), ia = $('#wo2-a');
+  const off = document.createElement('canvas'), octx = off.getContext('2d'); let img = null, t = 0;
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt; },
+    draw() {
+      const { ctx, w, h } = fit(c), sph = it.value === 's', ang = +ia.value * Math.PI / 180;
+      ia.disabled = sph; $('#wo2-a-o').textContent = sph ? '–' : `${nf(+ia.value)}°`;
+      const GX = Math.min(220, Math.round(w / 3)), GY = Math.max(40, Math.round(GX * h / w));
+      if (off.width !== GX || off.height !== GY) { off.width = GX; off.height = GY; img = octx.createImageData(GX, GY); }
+      const s0 = rgb(tok('--surface')), sp = rgb(tok('--elec')), sn = rgb(tok('--hole'));
+      const L = 10 / GX, kx = Math.cos(ang), ky = -Math.sin(ang), ph = 2 * Math.PI * 0.6 * t, cx = GX * 0.2, cy = GY / 2;
+      for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
+        let v;
+        if (sph) { const r = Math.hypot(x - cx, y - cy) * L; v = Math.min(1, 0.45 / Math.max(r, 0.05)) * Math.cos(2 * Math.PI * r - ph); }
+        else { const px = (x - GX / 2) * L, py = (y - GY / 2) * L; v = Math.cos(2 * Math.PI * (kx * px + ky * py) - ph); }
+        const q = Math.min(1, Math.abs(v)), tg = v > 0 ? sp : sn, o = 4 * (y * GX + x);
+        img.data[o] = s0[0] + (tg[0] - s0[0]) * q; img.data[o + 1] = s0[1] + (tg[1] - s0[1]) * q; img.data[o + 2] = s0[2] + (tg[2] - s0[2]) * q; img.data[o + 3] = 255;
+      }
+      octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, w, h);
+      ctx.strokeStyle = tok('--rule'); ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+      ctx.fillStyle = tok('--fg'); ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.5; ctx.font = `600 15px ${DISP}`;
+      if (sph) { const x = cx / GX * w, y = cy / GY * h; ctx.beginPath(); ctx.arc(x, y, 5, 0, 2 * Math.PI); ctx.fill(); ctx.textAlign = 'left'; ctx.fillText('Quelle', x + 10, y - 10); }
+      else {
+        const x0 = w / 2, y0 = h / 2, len = Math.min(w, h) * 0.3, x1 = x0 + kx * len, y1 = y0 + ky * len, a = Math.atan2(ky, kx);
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x1 + 4 * Math.cos(a), y1 + 4 * Math.sin(a)); ctx.lineTo(x1 - 12 * Math.cos(a - 0.4), y1 - 12 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 12 * Math.cos(a + 0.4), y1 - 12 * Math.sin(a + 0.4)); ctx.fill();
+        ctx.textAlign = 'center'; ctx.fillText('k', x1 + 16 * Math.cos(a), y1 + 16 * Math.sin(a) + 5);
+      }
+    }
+  });
+  it.addEventListener('change', () => m.draw()); ia.addEventListener('input', () => m.draw()); playBtn($('#wo2-play'), m); m.draw();
+})();
+</script>

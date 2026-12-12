@@ -1,5 +1,5 @@
 'use strict';
-/* Hilfsfunktionen der Seite physik/wellenoptik. */
+/* Hilfsfunktionen der Seite physik/wellen-interferenz. */
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
 const tok = n => getComputedStyle(root).getPropertyValue(n).trim();
