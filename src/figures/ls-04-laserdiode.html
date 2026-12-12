@@ -1,0 +1,47 @@
+<!-- title: Laserdiode: von der LED zum Laser
+     lib: ls -->
+<figure class="fig">
+<canvas aria-label="Links das Bänderschema eines pn-Übergangs mit Elektronen und Löchern, rechts oben die Kennlinie Lichtleistung über Strom mit Schwellstrom, rechts unten das Emissionsspektrum: unterhalb der Schwelle breit und schwach, oberhalb schmal und intensiv." class="c-ls4" id="cv-ls4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls4-i">Strom in Durchlassrichtung</label><output id="ls4-i-o"></output></div><input id="ls4-i" max="80" min="0" step="0.5" type="range" value="15"/></div>
+</div>
+<figcaption><b>Abb.</b> Laserdiode (Modellwerte, 808 nm). Ohne Spannung trennt die Raumladungszone Elektronen (n-Seite) und Löcher (p-Seite). Bei kleiner Durchlassspannung rekombinieren sie in der aktiven Zone spontan: schwaches, breitbandiges Licht wie bei einer LED. Ab dem <b>Schwellstrom</b> ist die Zone invertiert, die polierten Endflächen wirken als Resonator, die Leistung steigt steil an und das Spektrum wird schmal: Laserbetrieb.</figcaption>
+</figure>
+<script>
+/* ---------- Laserdiode ---------- */
+(() => {
+  const c = $('#cv-ls4'), ii = $('#ls4-i'), ITH = 30, IMAX = 80; // mA; Steigung oberhalb der Schwelle 0,9 mW/mA
+  const P = I => I < ITH ? 0.004 * I : 0.004 * ITH + 0.9 * (I - ITH);
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), I = +ii.value, narrow = w < 560, las = I > ITH; $('#ls4-i-o').textContent = `${nf(I, 1)} mA`;
+      // Bänderschema
+      const sw = narrow ? w : w * 0.42, sh = narrow ? h * 0.42 : h, x0 = 14, x1 = sw - 10, xm = (x0 + x1) / 2, Eg = sh * 0.28, step = sh * 0.22 * (1 - Math.min(1, I / ITH) * 0.95), cy = sh * 0.55;
+      const band = (yoff) => { ctx.beginPath(); for (let x = x0; x <= x1; x += 2) { const s = Math.tanh((x - xm) / 16), y = cy + yoff + step / 2 * s; x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); };
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; band(-Eg / 2); band(Eg / 2);
+      ctx.fillStyle = rgba(tok('--bin1'), 0.15 + 0.3 * Math.min(1, I / ITH)); ctx.fillRect(xm - 14, cy - Eg / 2 - step / 2 - 6, 28, Eg + step + 12);
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('p-dotiert', x0 + (xm - x0) / 2, 16); ctx.fillText('n-dotiert', xm + (x1 - xm) / 2, 16); ctx.fillText('aktive Zone', xm, cy + Eg / 2 + step / 2 + 22);
+      ctx.textAlign = 'left'; ctx.fillText('Leitungsband', x0, cy - Eg / 2 - step / 2 - 10); ctx.fillText('Valenzband', x0, cy + Eg / 2 + step / 2 + 36);
+      const ne = 5 + Math.round(Math.min(1, I / ITH) * 6);
+      for (let k = 0; k < 9; k++) { const xe = xm + 18 + k * (x1 - xm - 26) / 8, s = Math.tanh((xe - xm) / 16); ctx.fillStyle = tok('--elec'); ctx.beginPath(); ctx.arc(xe, cy - Eg / 2 + step / 2 * s - 5, 3.5, 0, 2 * Math.PI); ctx.fill();
+        const xh = xm - 18 - k * (xm - x0 - 26) / 8, sh_ = Math.tanh((xh - xm) / 16); ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(xh, cy + Eg / 2 + step / 2 * sh_ + 5, 3.5, 0, 2 * Math.PI); ctx.stroke(); }
+      if (I > 1) for (let k = 0; k < Math.min(ne, 4); k++) { const x = xm - 6 + k * 4; arrow(ctx, x, cy - Eg / 2 + 2, x, cy + Eg / 2 - 2, rgba(tok('--hole'), 0.6), 1.2, 5); }
+      // Kennlinie
+      const px = narrow ? 0 : sw + 10, py = narrow ? sh + 4 : 0, pw = narrow ? w : w - px, ph = narrow ? h - py : h;
+      const f = frame(ctx, px, py, pw, ph * 0.52, { x0: 0, x1: IMAX, y0: 0, y1: 50, xt: [0, 20, 40, 60, 80], yt: [0, 25, 50], xl: 'Strom (mA)', yl: 'Leistung (mW)', l: 46, t: 24 });
+      clipBox(ctx, f); ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2.2; ctx.beginPath(); for (let i = 0; i <= 200; i++) { const x = IMAX * i / 200, q = [f.X(x), f.Y(P(x))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke();
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(f.X(ITH), f.by); ctx.lineTo(f.X(ITH), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(f.X(I), f.Y(P(I)), 5, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('I_th', f.X(ITH), py + 18);
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = las ? tok('--accent') : tok('--elec'); ctx.fillText(las ? 'Laserbetrieb' : I > 0.5 ? 'LED-Betrieb' : 'aus', f.bx, py + 14);
+      ctx.font = `12px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`${nf(P(I), P(I) < 1 ? 2 : 1)} mW`, f.bx + f.bw, py + 14);
+      // Spektrum
+      const g = frame(ctx, px, py + ph * 0.52, pw, ph * 0.48, { x0: 770, x1: 850, y0: 0, y1: 1.1, xt: [780, 800, 820, 840], yt: [0, 1], yf: v => nf(v, 0), xl: 'Wellenlänge (nm)', yl: 'Spektrum', l: 46, t: 8 });
+      clipBox(ctx, g); const spont = Math.min(I, ITH) / ITH, peak = las ? 1 : 0;
+      ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i <= 400; i++) { const l = 770 + 80 * i / 400, v = 0.12 * spont * Math.exp(-(((l - 805) / 12) ** 2)) + peak * Math.min(1, 0.25 + (I - ITH) / 30) * Math.exp(-(((l - 808) / 0.6) ** 2)), q = [g.X(l), g.Y(v)]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke(); ctx.restore();
+    }
+  });
+  ii.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dauerstrich, Pulsbetrieb und Güteschaltung</title>
+<!-- Erzeugt von build.py aus src/figures/ls-06-gueteschaltung.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/ls.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Zeitverläufe von Pumpleistung, Besetzungsinversion und Ausgangsleistung für einen Dauerstrichlaser, einen blitzlampengepumpten Pulslaser und einen gütegeschalteten Laser, der einen kurzen Riesenpuls aussendet." class="c-ls6" id="cv-ls6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="ls6-m">Betriebsart</label></div><select id="ls6-m"><option value="cw">Dauerstrich (cw)</option><option value="pulse">gepulst gepumpt</option><option value="q" selected>Güteschaltung (Q-Switch)</option></select></div>
+</div>
+<figcaption><b>Abb. 6</b> Normierte Ratengleichungen. <b>Dauerstrich:</b> Pumpen und Emission laufen kontinuierlich. <b>Gepulst gepumpt</b> (Blitzlampe): Der Laser emittiert, solange gepumpt wird, typisch ms bis µs, mit anfänglichem Einschwingen. <b>Güteschaltung:</b> Ein Schalter im Resonator hält die Verluste zunächst hoch, sodass trotz Pumpen keine Laseremission einsetzt und sich eine große Inversion aufbaut. Schaltet man die Verluste ab, wird die gespeicherte Energie in einem kurzen Riesenpuls frei, typisch 1 bis 500 ns.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/ls.js"></script>
+<script>
+/* ---------- Güteschaltung ---------- */
+(() => {
+  const c = $('#cv-ls6'), im = $('#ls6-m'), T = 40, DT = 0.0005;
+  function sim(mode) { // N: Inversion, F: Photonen; Pumpe P(t), Verluste g(t)
+    let N = 0, F = 1e-6; const out = [];
+    for (let t = 0; t <= T; t += DT) {
+      const P = mode === 'cw' ? (t > 2 ? 1.2 : 0) : (t > 4 && t < 24 ? 1.2 : 0);
+      const g = mode === 'q' ? (t < 20 ? 30 : 0.5) : 0.5;
+      const dN = P - 0.05 * N - 2 * N * F, dF = (2 * N - g) * F * 4 + 1e-6 * N;
+      N = Math.max(0, N + dN * DT); F = Math.max(0, F + dF * DT);
+      if (Math.round(t / DT) % 40 === 0) out.push([t, P, N, F * 0.5 * (mode === 'q' && t < 20 ? 0 : 1)]);
+    }
+    return out;
+  }
+  const cache = {};
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), mode = im.value, d = cache[mode] || (cache[mode] = sim(mode));
+      const mxF = Math.max(...d.map(p => p[3])), mxN = Math.max(...d.map(p => p[2]));
+      const rows = [['Pumpen', 1, tok('--bin2'), 1.5], ['Inversion', 2, tok('--bin1'), mxN * 1.1], ['Ausgangsleistung', 3, tok('--hole'), mxF * 1.1]];
+      const rh = (h - 30) / 3;
+      rows.forEach(([lab, j, col, ym], i) => {
+        const f = frame(ctx, 0, i * rh, w, rh + (i === 2 ? 30 : 0), { x0: 0, x1: T, y0: 0, y1: ym, xt: i === 2 ? [0, 10, 20, 30, 40] : [], yt: [], xl: i === 2 ? 'Zeit (willk. Einheiten)' : '', l: 110, t: 6, b: i === 2 ? 36 : 6 });
+        clipBox(ctx, f); ctx.fillStyle = rgba(col, 0.15); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.X(0), f.Y(0));
+        for (const p of d) ctx.lineTo(f.X(p[0]), f.Y(Math.min(ym, p[j]))); ctx.lineTo(f.X(T), f.Y(0)); ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (mode === 'q') { ctx.setLineDash([4, 3]); ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(20), f.by); ctx.lineTo(f.X(20), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]); }
+        ctx.restore(); ctx.fillStyle = col; ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText(lab, f.bx - 8, f.by + f.bh / 2 + 4);
+      });
+      if (mode === 'q') { ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Güteschalter öffnet', 110 + (w - 110 - 12) / 2, 14); }
+    }
+  });
+  im.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

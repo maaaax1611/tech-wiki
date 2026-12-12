@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absorption, spontane und stimulierte Emission</title>
+<!-- Erzeugt von build.py aus src/figures/ls-01-emission.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/ls.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Drei Felder mit je zwei Energieniveaus eines Atoms. Absorption: Ein Photon wird verschluckt, das Elektron springt nach oben. Spontane Emission: Das Elektron fällt von selbst zurück und sendet ein Photon in zufällige Richtung. Stimulierte Emission: Ein ankommendes Photon löst ein zweites, identisches Photon aus." class="c-ls1" id="cv-ls1" role="img"></canvas>
+<div class="ctrls">
+<button class="btn" id="ls1-play" type="button">Pause</button>
+</div>
+<figcaption><b>Abb. 1</b> Die drei Wechselwirkungen von Licht mit einem Atom, das zwei Energieniveaus W₁ und W₂ hat. Die Photonenenergie passt jeweils zur Energiedifferenz, \(h\nu = W_2 - W_1\). Bei der <b>stimulierten Emission</b> hat das zusätzliche Photon dieselbe Richtung, Energie, Phase und Polarisation wie das auslösende. Darauf beruht der Laser.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/ls.js"></script>
+<script>
+/* ---------- Absorption und Emission ---------- */
+(() => {
+  const c = $('#cv-ls1'); let t = 0, cyc = -1, dir = 0;
+  const photon = (ctx, x, y, ang, col) => { // Wellenpaket entlang ang
+    const L = 34, ux = Math.cos(ang), uy = Math.sin(ang); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath();
+    for (let s = -L / 2; s <= L / 2; s += 1) { const a = 5 * Math.sin(s / 3) * Math.cos(Math.PI * s / L), px = x + ux * s - uy * a, py = y + uy * s + ux * a; s > -L / 2 ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+    const ex = x + ux * (L / 2 + 6), ey = y + uy * (L / 2 + 6); arrow(ctx, x + ux * L / 2, y + uy * L / 2, ex, ey, col, 2, 6); };
+  const m = reg({ el: c, anim: true, playing: !reduceMotion,
+    step(dt) { t += dt * 0.32; },
+    draw() {
+      const { ctx, w, h } = fit(c), narrow = w < 560, tau = t % 1, n = Math.floor(t);
+      if (n !== cyc) { cyc = n; dir = -Math.PI * (0.15 + 0.7 * Math.random()) * (Math.random() < 0.5 ? 1 : -1); }
+      const col = tok('--hole'), panels = [['Absorption', 'abs'], ['spontane Emission', 'spo'], ['stimulierte Emission', 'sti']];
+      panels.forEach(([lab, k], i) => {
+        const pw = narrow ? w : w / 3, ph = narrow ? h / 3 : h, px = narrow ? 0 : i * pw, py = narrow ? i * ph : 0;
+        const ax = px + pw / 2, y2 = py + ph * 0.38, y1 = py + ph * 0.72, lx0 = ax - pw * 0.16, lx1 = ax + pw * 0.16;
+        ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; for (const y of [y1, y2]) { ctx.beginPath(); ctx.moveTo(lx0, y); ctx.lineTo(lx1, y); ctx.stroke(); }
+        ctx.fillStyle = tok('--muted'); ctx.font = `12px ${MONO}`; ctx.textAlign = 'left'; ctx.fillText('W₂', lx1 + 6, y2 + 4); ctx.fillText('W₁', lx1 + 6, y1 + 4);
+        ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'center'; ctx.fillStyle = tok('--fg'); ctx.fillText(lab, ax, py + 18);
+        if (i > 0 && !narrow) { ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px, 26); ctx.lineTo(px, h - 6); ctx.stroke(); }
+        if (i > 0 && narrow) { ctx.strokeStyle = tok('--rule'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(8, py); ctx.lineTo(w - 8, py); ctx.stroke(); }
+        const T0 = 0.45, inX = (q) => px + 24 + (ax - 30 - px - 24) * q, ym = (y1 + y2) / 2;
+        let up;
+        if (k === 'abs') { up = tau > T0; if (!up) photon(ctx, inX(tau / T0), ym, 0, col); }
+        else if (k === 'spo') { up = tau < T0; if (!up) { const d = (tau - T0) / (1 - T0) * pw * 0.42; photon(ctx, ax + Math.cos(dir) * d, ym + Math.sin(dir) * d, dir, col); } }
+        else { up = tau < T0; if (tau < T0) photon(ctx, inX(tau / T0), ym, 0, col); else { const d = (tau - T0) / (1 - T0) * pw * 0.4; photon(ctx, ax + d - 10, ym - 9, 0, col); photon(ctx, ax + d - 10, ym + 9, 0, col); } }
+        ctx.fillStyle = tok('--accent'); ctx.beginPath(); ctx.arc(ax, up ? y2 : y1, 6, 0, 2 * Math.PI); ctx.fill();
+      });
+    }
+  });
+  playBtn($('#ls1-play'), m); m.draw();
+})();
+</script>
+</body>
+</html>
