@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prismen- und Gitterspektrograph</title>
+<!-- Erzeugt von build.py aus src/figures/gi-06-spektrograph.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/gi.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Weißes Licht wird von einem Prisma oder einem Gitter in seine Farben zerlegt und fällt auf einen Detektor. Beim Prisma wird Blau stärker abgelenkt und das Spektrum ist ungleichmäßig gestaucht, beim Gitter wird Rot stärker abgelenkt und es entstehen mehrere Ordnungen." class="c-gi6" id="cv-gi6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi6-t">dispersives Element</label></div><select id="gi6-t"><option value="p">Prisma (BK7, 60°)</option><option value="g">Gitter (600 Linien/mm)</option></select></div>
+</div>
+<figcaption><b>Abb. 6</b> Prismenspektrograph: Die Dispersion \(n(\lambda)\) bricht kurze Wellenlängen stärker, Blau wird am meisten abgelenkt. Die Zuordnung ist eindeutig, aber die Auflösung gering und die Skala ungleichmäßig (Winkel hier 15-fach überhöht). Gitterspektrograph: \(\sin\theta = m\lambda/a\) lenkt Rot am stärksten ab, die Skala ist fast linear und die Auflösung hoch, dafür gibt es mehrere Ordnungen. Mit Austrittsspalt statt Zeilensensor wird daraus ein Monochromator.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/gi.js"></script>
+<script>
+/* ---------- Spektrograph ---------- */
+(() => {
+  const c = $('#cv-gi6'), it = $('#gi6-t'), WL = [400, 450, 500, 550, 600, 650, 700];
+  const nBK7 = l => 1.5046 + 4200 / (l * l); // Cauchy, l in nm
+  function prismDev(l) { const A = Math.PI / 3, t1 = Math.asin(nBK7(550) * Math.sin(A / 2)), t1p = Math.asin(Math.sin(t1) / nBK7(l)), t2 = Math.asin(nBK7(l) * Math.sin(A - t1p)); return t1 + t2 - A; }
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), pr = it.value === 'p', cx = w * 0.38, cy = h * (pr ? 0.3 : 0.55), R = Math.min(w * 0.55, h * 0.85);
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(12, cy); ctx.lineTo(cx, cy); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText('weißes Licht', 14, cy - 8);
+      const rays = []; // [λ, Winkel nach oben/unten relativ zur Einfallsrichtung]
+      if (pr) { const d0 = prismDev(550); for (const l of WL) rays.push([l, (d0 + 15 * (prismDev(l) - d0)) * 0.55, 1]); }
+      else { for (const mm of [1, -1]) for (const l of WL) rays.push([l, -mm * Math.asin(mm * l / (1e6 / 600) * mm), mm]); }
+      if (pr) { const s = Math.min(70, h * 0.3); ctx.fillStyle = rgba(tok('--elec'), 0.15); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx - s / 2, cy + s * 0.35); ctx.lineTo(cx + s / 2, cy + s * 0.35); ctx.lineTo(cx, cy - s * 0.52); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      else { ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy - 40); ctx.lineTo(cx, cy + 40); ctx.stroke(); for (let y = -38; y <= 38; y += 5) { ctx.beginPath(); ctx.moveTo(cx - 3, cy + y); ctx.lineTo(cx + 3, cy + y); ctx.stroke(); }
+        ctx.strokeStyle = rgba(tok('--fg'), 0.85); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R, cy); ctx.stroke(); ctx.fillStyle = tok('--muted'); ctx.fillText('0. Ordnung (weiß)', cx + R * 0.55, cy - 6); }
+      ctx.lineWidth = 2;
+      for (const [l, a] of rays) { ctx.strokeStyle = wlcss(l, 0.9); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a)); ctx.stroke(); }
+      // Detektorbögen mit Skalen
+      ctx.font = `11px ${MONO}`; ctx.textAlign = 'left';
+      const groups = pr ? [1] : [1, -1];
+      for (const g of groups) { const rs = rays.filter(r => r[2] === g); const a0 = rs[0][1], a1 = rs[rs.length - 1][1];
+        ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, R + 6, Math.min(a0, a1) - 0.03, Math.max(a0, a1) + 0.03); ctx.stroke();
+        for (const [l, a] of rs) { ctx.fillStyle = wlcss(l); ctx.beginPath(); ctx.arc(cx + (R + 6) * Math.cos(a), cy + (R + 6) * Math.sin(a), 3.5, 0, 2 * Math.PI); ctx.fill();
+          if (l % 100 === 0) { ctx.fillStyle = tok('--fg'); ctx.fillText(String(l), cx + (R + 16) * Math.cos(a), cy + (R + 16) * Math.sin(a) + 4); } } }
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'right'; ctx.fillText(pr ? 'Blau am stärksten abgelenkt' : 'Rot am stärksten abgelenkt, ±1. Ordnung', w - 8, 16);
+    }
+  });
+  it.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planck-Spektrum und Temperatur</title>
+<!-- Erzeugt von build.py aus src/figures/gi-08-planck.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/gi.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Spektrale Strahldichte eines schwarzen Körpers über der Wellenlänge in logarithmischer Darstellung für eine wählbare Temperatur, mit markiertem Maximum und sichtbarem Bereich." class="c-gi8" id="cv-gi8" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi8-t">Temperatur T</label><output id="gi8-t-o"></output></div><input id="gi8-t" max="3500" min="800" step="10" type="range" value="1800"/></div>
+</div>
+<figcaption><b>Abb. 8</b> Planck-Spektrum eines schwarzen Strahlers. Mit steigender Temperatur wächst die Strahlung bei allen Wellenlängen, und das Maximum wandert nach dem Wienschen Verschiebungsgesetz \(\lambda_{max} = 2898\ \mu\mathrm{m\,K}/T\) zu kürzeren Wellenlängen. Weil die Form des Spektrums nur von T abhängt, kann man aus einem gemessenen Spektrum die Temperatur bestimmen, etwa per Hyperspektralkamera am Schmelzbad beim Laserschweißen. Grau: 1000, 2000 und 3000 K zum Vergleich.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/gi.js"></script>
+<script>
+/* ---------- Planck ---------- */
+(() => {
+  const c = $('#cv-gi8'), it = $('#gi8-t'), H = 6.626e-34, C = 2.998e8, K = 1.381e-23;
+  const B = (lum, T) => { const l = lum * 1e-6; return 2 * H * C * C / l ** 5 / (Math.exp(H * C / (l * K * T)) - 1) * 1e-6; }; // W/(m² µm sr)
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), T = +it.value; $('#gi8-t-o').textContent = `${nf(T)} K`;
+      const f = frame(ctx, 0, 0, w, h, { x0: 0.2, x1: 4, y0: -2, y1: 6.3, xt: [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4], xf: v => nf(v, 1), yt: [-2, 0, 2, 4, 6], yf: v => `10${['⁻²', '⁰', '²', '⁴', '⁶'][(v + 2) / 2]}`, xl: 'Wellenlänge (µm)', yl: 'W/(m²·µm·sr)', l: 52, t: 24 });
+      clipBox(ctx, f);
+      for (let l = 0.4; l < 0.7; l += 0.005) { ctx.fillStyle = wlcss(l * 1000, 0.25); ctx.fillRect(f.X(l), f.by, f.X(l + 0.005) - f.X(l) + 0.5, f.bh); }
+      const cur = (TT, col, wd) => { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); let st = false; for (let i = 0; i <= 400; i++) { const l = 0.2 + 3.8 * i / 400, v = Math.log10(B(l, TT)); if (!isFinite(v)) continue; const p = [f.X(l), f.Y(Math.max(-3, v))]; st ? ctx.lineTo(...p) : ctx.moveTo(...p); st = true; } ctx.stroke(); };
+      for (const TT of [1000, 2000, 3000]) cur(TT, rgba(tok('--muted'), 0.6), 1.2);
+      cur(T, tok('--hole'), 2.6);
+      const lm = 2898 / T; ctx.fillStyle = tok('--hole'); ctx.beginPath(); ctx.arc(f.X(lm), f.Y(Math.log10(B(lm, T))), 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--hole'); ctx.fillText(`λ_max = ${nf(lm, 2)} µm`, f.bx + f.bw, 16);
+      ctx.textAlign = 'left'; ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.fillText('sichtbar', f.X(0.42), f.by + 14);
+    }
+  });
+  it.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

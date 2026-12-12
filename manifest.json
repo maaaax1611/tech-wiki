@@ -938,7 +938,44 @@
     "Bragg",
     "Hyperspektral"
    ],
-   "status": "geplant"
+   "sections": [
+    {
+     "id": "mehrfachspalt",
+     "n": "1",
+     "t": "Mehrfachspalt",
+     "a": false
+    },
+    {
+     "id": "gitter",
+     "n": "2",
+     "t": "Gitter",
+     "a": false
+    },
+    {
+     "id": "bragg",
+     "n": "3",
+     "t": "Bragg und Blaze",
+     "a": false
+    },
+    {
+     "id": "interferometrie",
+     "n": "4",
+     "t": "Interferometrie",
+     "a": false
+    },
+    {
+     "id": "spektrograph",
+     "n": "5",
+     "t": "Spektrographen",
+     "a": false
+    },
+    {
+     "id": "hsi",
+     "n": "6",
+     "t": "Hyperspektral",
+     "a": false
+    }
+   ]
   },
   {
    "id": "polarisation",
@@ -2011,6 +2048,62 @@
    "slug": "bg-08-numerische-apertur",
    "page": "beugung-aufloesung",
    "title": "Numerische Apertur, Auflösung und Schärfentiefe",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "gi-01-mehrfachspalt",
+   "page": "gitter-interferometrie",
+   "title": "Beugung am Mehrfachspalt",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "gi-02-weisslicht",
+   "page": "gitter-interferometrie",
+   "title": "Gitter mit weißem Licht",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "gi-03-aufloesungsvermoegen",
+   "page": "gitter-interferometrie",
+   "title": "Spektrales Auflösungsvermögen eines Gitters",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "gi-04-faser-bragg",
+   "page": "gitter-interferometrie",
+   "title": "Faser-Bragg-Gitter als Sensor",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "gi-05-michelson",
+   "page": "gitter-interferometrie",
+   "title": "Michelson-Interferometer",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "gi-06-spektrograph",
+   "page": "gitter-interferometrie",
+   "title": "Prismen- und Gitterspektrograph",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "gi-07-hyperspektral",
+   "page": "gitter-interferometrie",
+   "title": "Hyperspektraler Datenwürfel",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "gi-08-planck",
+   "page": "gitter-interferometrie",
+   "title": "Planck-Spektrum und Temperatur",
    "interactive": true,
    "height": 640
   },

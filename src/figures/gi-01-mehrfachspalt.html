@@ -1,0 +1,33 @@
+<!-- title: Beugung am Mehrfachspalt
+     lib: gi -->
+<figure class="fig">
+<canvas aria-label="Intensitätsverteilung hinter N Spalten über dem Beugungswinkel. Mit wachsendem N werden die Hauptmaxima schmaler und schärfer, dazwischen liegen N minus 2 schwache Nebenmaxima. Gestrichelt die Einhüllende des Einzelspalts." class="c-gi1" id="cv-gi1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi1-n">Anzahl Spalte N</label><output id="gi1-n-o"></output></div><input id="gi1-n" max="16" min="1" step="1" type="range" value="2"/></div>
+<div class="ctrl"><div class="lab"><label for="gi1-b">Spaltbreite b / Abstand a</label><output id="gi1-b-o"></output></div><input id="gi1-b" max="1" min="0.1" step="0.01" type="range" value="0.3"/></div>
+</div>
+<figcaption><b>Abb.</b> N Spalte der Breite b im Abstand a. Hauptmaxima liegen bei \(a\sin\theta = m\lambda\), unabhängig von N. Mit mehr Spalten werden sie schmaler, dazwischen entstehen N − 2 schwache Nebenmaxima. Die Einhüllende (gestrichelt) ist das Beugungsbild eines einzelnen Spalts; wo sie null wird, fehlen Hauptmaxima.</figcaption>
+</figure>
+<script>
+/* ---------- Mehrfachspalt ---------- */
+(() => {
+  const c = $('#cv-gi1'), inn = $('#gi1-n'), ib = $('#gi1-b'), U = 3.5;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), N = +inn.value, r = +ib.value;
+      $('#gi1-n-o').textContent = N; $('#gi1-b-o').textContent = nf(r, 2);
+      const f = frame(ctx, 0, 0, w, h, { x0: -U, x1: U, y0: 0, y1: 1.08, xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'a · sin θ / λ  (Ordnung m)', yl: 'Intensität', l: 46, t: 24 });
+      clipBox(ctx, f);
+      const env = u => sinc(Math.PI * r * u) ** 2, P = Math.max(800, Math.round(f.bw * 3));
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = tok('--bin2'); ctx.lineWidth = 1.4; ctx.beginPath();
+      for (let i = 0; i <= 400; i++) { const u = -U + 2 * U * i / 400, p = [f.X(u), f.Y(env(u))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i <= P; i++) { const u = -U + 2 * U * i / P, p = [f.X(u), f.Y(env(u) * gfac(u, N))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = tok('--fg'); ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right';
+      ctx.fillText(N === 1 ? 'Einzelspalt' : `${N - 2} Nebenmaxima je Ordnung`, f.bx + f.bw, 16);
+    }
+  });
+  [inn, ib].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>

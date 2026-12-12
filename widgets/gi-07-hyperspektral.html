@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperspektraler Datenwürfel</title>
+<!-- Erzeugt von build.py aus src/figures/gi-07-hyperspektral.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/gi.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Links eine Szene als Bild bei einer wählbaren Wellenlänge, rechts das Spektrum des angetippten Bildpunkts im Vergleich zu den Referenzspektren von Pflanze, zwei Kunststoffen, Holz und Förderband." class="c-gi7" id="cv-gi7" role="img" tabindex="0"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi7-l">Wellenlänge</label><output id="gi7-l-o"></output></div><input id="gi7-l" max="1000" min="400" step="5" type="range" value="550"/></div>
+<button class="btn" id="gi7-play" type="button">Zeilen-Scan</button>
+</div>
+<figcaption><b>Abb. 7</b> Hyperspektrale Bildgebung: Zu jedem Bildpunkt wird ein ganzes Spektrum aufgenommen, das Ergebnis ist ein Datenwürfel (x, y, λ). Meist scannt man die Szene Zeile für Zeile und bildet das Spektrum jeder Zeile über ein Gitter auf einen Flächensensor ab (Zeilen-Scan). Links eine Schicht des Würfels, rechts das Spektrum am gewählten Punkt (antippen). Bei 550 nm sehen die beiden Kunststoffe gleich aus, im nahen Infrarot unterscheiden sie sich, etwa für die Sortierung beim Recycling. Spektren vereinfacht.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/gi.js"></script>
+<script>
+/* ---------- Hyperspektral ---------- */
+(() => {
+  const c = $('#cv-gi7'), il = $('#gi7-l'), GX = 60, GY = 40, NB = 61; // 400…1000 nm in 10-nm-Schritten
+  const g = (l, mu, s) => Math.exp(-(((l - mu) / s) ** 2) / 2), sig = (l, mu, s) => 1 / (1 + Math.exp(-(l - mu) / s));
+  const MAT = [
+    ['Förderband', '--muted', l => 0.16 + 0.02 * g(l, 700, 200)],
+    ['Pflanze', '--bin1', l => 0.05 + 0.08 * g(l, 550, 35) + 0.5 * sig(l, 715, 12) - 0.04 * g(l, 670, 15)],
+    ['Kunststoff A', '--elec', l => 0.62 - 0.25 * g(l, 930, 18) - 0.12 * g(l, 760, 14)],
+    ['Kunststoff B', '--hole', l => 0.62 - 0.28 * g(l, 860, 22) - 0.05 * g(l, 420, 30)],
+    ['Holz', '--bin2', l => 0.12 + 0.45 * sig(l, 600, 90) - 0.06 * g(l, 980, 30)]];
+  const map = new Uint8Array(GX * GY), noise = new Float32Array(GX * GY);
+  for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) { let k = 0;
+    if (Math.hypot(x - 12, y - 12) < 8) k = 1; else if (x > 26 && x < 40 && y > 5 && y < 18) k = 2; else if (x > 44 && x < 56 && y > 6 && y < 20) k = 3;
+    else if (Math.hypot((x - 30) / 1.6, y - 30) < 6) k = 4; else if (Math.hypot(x - 10, y - 32) < 5) k = 2; else if (x > 44 && x < 56 && y > 26 && y < 36) k = 3;
+    map[y * GX + x] = k; noise[y * GX + x] = 1 + 0.06 * gauss(); }
+  const off = document.createElement('canvas'); off.width = GX; off.height = GY; const octx = off.getContext('2d'), img = octx.createImageData(GX, GY);
+  let sel = [13, 12], scan = GY, layout = null;
+  const m = reg({ el: c, anim: true, playing: false,
+    step(dt) { scan += dt * 14; if (scan > GY + 6) scan = 0; },
+    draw() {
+      const { ctx, w, h } = fit(c), L = +il.value, narrow = w < 560; $('#gi7-l-o').textContent = `${L} nm`;
+      const s0 = rgb(tok('--surface')), s1 = rgb(tok('--fg'));
+      for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) { const o = y * GX + x; const v = y < scan ? Math.min(1, MAT[map[o]][2](L) * noise[o] / 0.7) : 0; heat(img, 4 * o, y < scan ? v : 0.04, s0, s1); }
+      octx.putImageData(img, 0, 0);
+      const iw = narrow ? w - 8 : w * 0.46, ih = iw * GY / GX, ix = 4, iy = 22; layout = { ix, iy, iw, ih };
+      ctx.imageSmoothingEnabled = false; ctx.drawImage(off, ix, iy, iw, ih); ctx.strokeStyle = tok('--rule'); ctx.strokeRect(ix + 0.5, iy + 0.5, iw - 1, ih - 1);
+      if (scan < GY) { const y = iy + scan / GY * ih; ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ix, y); ctx.lineTo(ix + iw, y); ctx.stroke(); ctx.lineWidth = 1; }
+      const [sx, sy] = sel, px_ = ix + (sx + 0.5) / GX * iw, py_ = iy + (sy + 0.5) / GY * ih;
+      ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 2; ctx.strokeRect(px_ - 5, py_ - 5, 10, 10); ctx.lineWidth = 1;
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.textAlign = 'left'; ctx.fillText(`Bild bei ${L} nm`, ix, 14);
+      // Spektren
+      const qx = narrow ? 0 : ix + iw + 12, qy = narrow ? iy + ih + 6 : 0;
+      const f = frame(ctx, qx, qy, narrow ? w : w - qx, narrow ? h - qy : h, { x0: 400, x1: 1000, y0: 0, y1: 0.8, xt: [400, 600, 800, 1000], yt: [0, 0.2, 0.4, 0.6, 0.8], yf: v => nf(v, 1), xl: 'Wellenlänge (nm)', yl: 'Reflexionsgrad', l: 46, t: 24 });
+      clipBox(ctx, f);
+      for (let l = 400; l < 700; l += 5) { ctx.fillStyle = wlcss(l, 0.12); ctx.fillRect(f.X(l), f.by + f.bh - 6, f.X(l + 5) - f.X(l) + 0.5, 6); }
+      for (const [, col, fn] of MAT) { ctx.strokeStyle = rgba(tok(col), 0.45); ctx.lineWidth = 1.2; ctx.beginPath(); for (let i = 0; i < NB; i++) { const l = 400 + 10 * i, p = [f.X(l), f.Y(fn(l))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      const k = map[sy * GX + sx], nz = noise[sy * GX + sx];
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 2.4; ctx.beginPath(); for (let i = 0; i < NB; i++) { const l = 400 + 10 * i, p = [f.X(l), f.Y(MAT[k][2](l) * nz)]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.X(L), f.by); ctx.lineTo(f.X(L), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = tok(MAT[k][1]); ctx.fillText(`Punkt: ${MAT[k][0]}`, f.bx, qy + 14);
+    }
+  });
+  c.addEventListener('pointerdown', e => { if (!layout) return; const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, { ix, iy, iw, ih } = layout;
+    if (x >= ix && x < ix + iw && y >= iy && y < iy + ih) { sel = [Math.floor((x - ix) / iw * GX), Math.floor((y - iy) / ih * GY)]; m.draw(); } });
+  il.addEventListener('input', () => m.draw());
+  $('#gi7-play').addEventListener('click', () => { scan = 0; m.playing = true; });
+  const st = m.step; m.step = dt => { st(dt); if (scan >= GY + 5) { scan = GY; m.playing = false; } };
+  m.draw();
+})();
+</script>
+</body>
+</html>

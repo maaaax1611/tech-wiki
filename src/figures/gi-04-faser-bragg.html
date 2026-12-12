@@ -1,0 +1,44 @@
+<!-- title: Faser-Bragg-Gitter als Sensor
+     lib: gi -->
+<figure class="fig">
+<canvas aria-label="Oben eine Glasfaser mit periodisch moduliertem Brechungsindex, unten das reflektierte und das durchgelassene Spektrum. Dehnung oder Erwärmung verschiebt die reflektierte Bragg-Wellenlänge." class="c-gi4" id="cv-gi4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi4-e">Dehnung ε</label><output id="gi4-e-o"></output></div><input id="gi4-e" max="3000" min="0" step="10" type="range" value="0"/></div>
+<div class="ctrl"><div class="lab"><label for="gi4-t">Temperaturänderung ΔT</label><output id="gi4-t-o"></output></div><input id="gi4-t" max="100" min="-40" step="1" type="range" value="0"/></div>
+</div>
+<figcaption><b>Abb.</b> Faser-Bragg-Gitter (2 mm lang, Kernindex 1,447). Die Teilreflexionen an den periodischen Brechzahländerungen addieren sich nur für die <b>Bragg-Wellenlänge</b> \(\lambda_B = 2\,n\,\Lambda\) konstruktiv; dieses Licht wird reflektiert (blau), der Rest läuft durch (grau). Dehnung und Temperatur ändern Λ und n, die Linie wandert: etwa 1,2 pm pro µε und 10 pm pro Kelvin bei 1550 nm.</figcaption>
+</figure>
+<script>
+/* ---------- Faser-Bragg-Gitter ---------- */
+(() => {
+  const c = $('#cv-gi4'), ie = $('#gi4-e'), it = $('#gi4-t'), N0 = 1.447, LB0 = 1550, LEN = 2e-3, KL = 1.6;
+  function R(l, lb) { // gleichmäßiges Gitter, gekoppelte Moden
+    const k = KL / LEN, d = 2 * Math.PI * N0 * (1 / (l * 1e-9) - 1 / (lb * 1e-9));
+    if (Math.abs(d) < k) { const s = Math.sqrt(k * k - d * d), sh = Math.sinh(s * LEN), ch = Math.cosh(s * LEN); return k * k * sh * sh / (s * s * ch * ch + d * d * sh * sh); }
+    const q = Math.sqrt(d * d - k * k), sn = Math.sin(q * LEN), cs = Math.cos(q * LEN); return k * k * sn * sn / (d * d - k * k * cs * cs + 1e-30);
+  }
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), eps = +ie.value, dT = +it.value; $('#gi4-e-o').textContent = `${nf(eps)} µε`; $('#gi4-t-o').textContent = `${dT > 0 ? '+' : ''}${dT} K`;
+      const lb = LB0 * (1 + 0.78e-6 * eps + 6.7e-6 * dT), Lam = lb / (2 * N0);
+      // Faser
+      const fy = 30, fh = Math.min(36, h * 0.14), x0 = 50, x1 = w - 14, gx0 = x0 + (x1 - x0) * 0.32, gx1 = x0 + (x1 - x0) * 0.68, per = 7 * (1 + 0.78e-6 * eps * 60);
+      ctx.fillStyle = rgba(tok('--muted'), 0.2); ctx.fillRect(x0, fy, x1 - x0, fh);
+      ctx.fillStyle = rgba(tok('--elec'), 0.18); ctx.fillRect(x0, fy + fh * 0.3, x1 - x0, fh * 0.4);
+      ctx.fillStyle = rgba(tok('--accent'), 0.55); for (let x = gx0; x < gx1; x += per) ctx.fillRect(x, fy + fh * 0.3, per * 0.45, fh * 0.4);
+      ctx.font = `12px ${DISP}`; ctx.textAlign = 'center'; ctx.fillStyle = tok('--muted'); ctx.fillText(`Gitter, Λ = ${nf(Lam, 1)} nm`, (gx0 + gx1) / 2, fy - 6);
+      const arrow = (xa, xb, y, col, lab) => { ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xa, y); ctx.lineTo(xb, y); ctx.stroke(); const s = Math.sign(xb - xa); ctx.beginPath(); ctx.moveTo(xb, y); ctx.lineTo(xb - 8 * s, y - 4); ctx.lineTo(xb - 8 * s, y + 4); ctx.fill(); ctx.textAlign = 'center'; ctx.fillText(lab, (xa + xb) / 2, y + 14); };
+      arrow(x0 + 4, gx0 - 10, fy + fh + 12, tok('--fg'), 'Breitband ein'); arrow(gx0 - 10, x0 + 20, fy + fh + 30, tok('--accent'), 'reflektiert'); arrow(gx1 + 10, x1 - 4, fy + fh + 12, tok('--muted'), 'durchgelassen');
+      // Spektrum
+      const top = fy + fh + 46, L0 = 1546, L1 = 1556;
+      const f = frame(ctx, 0, top, w, h - top, { x0: L0, x1: L1, y0: 0, y1: 1.08, xt: [1546, 1548, 1550, 1552, 1554, 1556], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Wellenlänge (nm)', yl: 'Anteil', l: 46, t: 20 });
+      clipBox(ctx, f); const P = Math.round(f.bw * 2);
+      for (const [fn, col] of [[l => 1 - R(l, lb), tok('--muted')], [l => R(l, lb), tok('--accent')]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i <= P; i++) { const l = L0 + (L1 - L0) * i / P, p = [f.X(l), f.Y(fn(l))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = tok('--hole'); ctx.beginPath(); ctx.moveTo(f.X(LB0), f.by); ctx.lineTo(f.X(LB0), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = tok('--fg'); ctx.fillText(`λ_B = ${nf(lb, 2)} nm  (Δ = ${nf((lb - LB0) * 1000, 0)} pm)`, f.bx + f.bw, top + 14);
+    }
+  });
+  [ie, it].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>

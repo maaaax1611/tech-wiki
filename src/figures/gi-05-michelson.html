@@ -1,0 +1,55 @@
+<!-- title: Michelson-Interferometer
+     lib: gi -->
+<figure class="fig">
+<canvas aria-label="Links der Aufbau eines Michelson-Interferometers mit Laser, Strahlteiler, festem Referenzspiegel, verschiebbarem Messspiegel und Schirm mit Streifenmuster. Rechts die Signale zweier Detektoren über der Spiegelverschiebung und ein Streifenzähler." class="c-gi5" id="cv-gi5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="gi5-d">Spiegelverschiebung d</label><output id="gi5-d-o"></output></div><input id="gi5-d" max="1000" min="0" step="1" type="range" value="0"/></div>
+<button class="btn" id="gi5-play" type="button">Abspielen</button>
+</div>
+<figcaption><b>Abb.</b> Michelson-Interferometer mit HeNe-Laser (λ = 633 nm). Verschiebt man den Messspiegel um d, verlängert sich der Weg im Messarm um 2d. Bei d = λ/4 = 158 nm wechselt das Signal von hell nach dunkel, je λ/2 = 316 nm Verschiebung läuft ein Streifen durch. Der Referenzspiegel ist leicht verkippt, auf dem Schirm entstehen parallele Streifen. Zwei Detektoren im Abstand einer Viertel-Streifenbreite liefern um 90° versetzte Signale; welches vorauseilt, verrät die Bewegungsrichtung.</figcaption>
+</figure>
+<script>
+/* ---------- Michelson ---------- */
+(() => {
+  const c = $('#cv-gi5'), id = $('#gi5-d'), LAM = 633; let t = 0, prev = 0, dir = 0;
+  const m = reg({ el: c, anim: true, playing: false,
+    step(dt) { t += dt; id.value = Math.round(500 * (1 - Math.cos(0.35 * t))); },
+    draw() {
+      const { ctx, w, h } = fit(c), d = +id.value, narrow = w < 560, ph = 4 * Math.PI * d / LAM;
+      if (d !== prev) { dir = Math.sign(d - prev); prev = d; }
+      $('#gi5-d-o').textContent = `${nf(d)} nm`;
+      // Aufbau
+      const sw = narrow ? w : w * 0.48, sh = narrow ? h * 0.5 : h, cx = sw * 0.45, cy = sh * 0.5, Lm = Math.min(sw * 0.38, sh * 0.36), off = d / 1000 * Lm * 0.25;
+      ctx.lineWidth = 3; ctx.strokeStyle = rgba(tok('--hole'), 0.55);
+      ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(cx + Lm + off, cy); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - Lm); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + Lm * 0.8); ctx.stroke();
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(4, cy - 10, 26, 20); ctx.fillStyle = tok('--surface'); ctx.font = `600 10px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Laser', 17, cy + 4);
+      ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 14, cy + 14); ctx.lineTo(cx + 14, cy - 14); ctx.stroke();
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx - 18, cy - Lm - 2); ctx.lineTo(cx + 18, cy - Lm + 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + Lm + off, cy - 18); ctx.lineTo(cx + Lm + off, cy + 18); ctx.stroke();
+      ctx.lineWidth = 1; ctx.strokeStyle = tok('--muted'); ctx.beginPath(); ctx.moveTo(cx + Lm, cy + 24); ctx.lineTo(cx + Lm + off, cy + 24); ctx.stroke();
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center';
+      ctx.fillText('Referenzspiegel (fest)', cx, cy - Lm - 10); ctx.fillText('Messspiegel', cx + Lm, cy + 40); ctx.fillText('Strahlteiler', cx - 34, cy - 16);
+      // Schirm mit Streifen
+      const sy = cy + Lm * 0.8, swd = Math.min(sw * 0.7, 180), sx0 = cx - swd / 2, shh = 16;
+      for (let x = 0; x < swd; x++) { const v = 0.5 + 0.5 * Math.cos(ph - 2 * Math.PI * x / (swd / 3)); ctx.fillStyle = rgba(tok('--hole'), 0.1 + 0.85 * v); ctx.fillRect(sx0 + x, sy, 1.2, shh); }
+      ctx.strokeStyle = tok('--rule'); ctx.strokeRect(sx0, sy, swd, shh);
+      const dx1 = sx0 + swd / 2, dx2 = dx1 + swd / 12; // Viertel-Streifen
+      for (const [x, lab] of [[dx1, 'D1'], [dx2, 'D2']]) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.moveTo(x, sy + shh + 2); ctx.lineTo(x - 4, sy + shh + 9); ctx.lineTo(x + 4, sy + shh + 9); ctx.fill(); ctx.font = `10px ${MONO}`; ctx.fillText(lab, x + (lab === 'D1' ? -8 : 8), sy + shh + 19); }
+      ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.fillText('Schirm', sx0 - 22, sy + 12);
+      // Signale
+      const px = narrow ? 0 : sw + 8, py = narrow ? sh + 4 : 0;
+      const f = frame(ctx, px, py, narrow ? w : w - px, narrow ? h - py : h, { x0: 0, x1: 1000, y0: 0, y1: 1.15, xt: [0, 250, 500, 750, 1000], yt: [0, 0.5, 1], yf: v => nf(v, 1), xl: 'Spiegelverschiebung d (nm)', yl: 'Signal', l: 44, t: 44 });
+      clipBox(ctx, f);
+      const s1 = x => 0.5 + 0.5 * Math.cos(4 * Math.PI * x / LAM), s2 = x => 0.5 + 0.5 * Math.cos(4 * Math.PI * x / LAM - Math.PI / 2);
+      for (const [fn, col] of [[s1, tok('--accent')], [s2, tok('--bin2')]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i <= 400; i++) { const x = 1000 * i / 400, p = [f.X(x), f.Y(fn(x))]; i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.strokeStyle = tok('--hole'); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(f.X(d), f.by); ctx.lineTo(f.X(d), f.by + f.bh); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left';
+      ctx.fillStyle = tok('--accent'); ctx.fillText('D1', f.bx, py + 14); ctx.fillStyle = tok('--bin2'); ctx.fillText('D2', f.bx + 30, py + 14);
+      ctx.fillStyle = tok('--fg'); ctx.textAlign = 'right'; ctx.fillText(`Gangunterschied 2d = ${nf(2 * d)} nm`, f.bx + f.bw, py + 14);
+      ctx.fillText(`Streifen: ${Math.floor(2 * d / LAM)}   Richtung: ${dir > 0 ? 'vor →' : dir < 0 ? '← zurück' : '–'}`, f.bx + f.bw, py + 32);
+    }
+  });
+  id.addEventListener('input', () => m.draw()); playBtn($('#gi5-play'), m); m.draw();
+})();
+</script>
