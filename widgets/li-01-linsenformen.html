@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linsenformen und Linsenschleiferformel</title>
+<!-- Erzeugt von build.py aus src/figures/li-01-linsenformen.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/li.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Querschnitt einer Linse, deren beide Flächenkrümmungen und Brechungsindex einstellbar sind. Parallel einfallende Strahlen werden in den Brennpunkt gebündelt oder zerstreut; Linsentyp und Brennweite werden angezeigt." class="c-li1" id="cv-li1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li1-a">Krümmung Fläche 1 (1/R₁)</label><output id="li1-a-o"></output></div><input id="li1-a" max="0.04" min="-0.04" step="0.0005" type="range" value="0.02"/></div>
+<div class="ctrl"><div class="lab"><label for="li1-b">Krümmung Fläche 2 (1/R₂)</label><output id="li1-b-o"></output></div><input id="li1-b" max="0.04" min="-0.04" step="0.0005" type="range" value="-0.02"/></div>
+<div class="ctrl"><div class="lab"><label for="li1-n">Brechungsindex n</label><output id="li1-n-o"></output></div><input id="li1-n" max="2" min="1.3" step="0.01" type="range" value="1.5"/></div>
+</div>
+<figcaption><b>Abb. 1</b> Dünne Linse nach der Linsenschleiferformel \(\frac{1}{f} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)\), gültig für achsnahe Strahlen. Vorzeichen: R &gt; 0, wenn die Fläche zum Licht hin gewölbt ist (Krümmungsmittelpunkt rechts), R &lt; 0, wenn sie vom Licht weg gewölbt ist, R = ∞ für eine Ebene (Krümmung 0). Licht kommt von links. Sammellinsen (f &gt; 0) sind in der Mitte dicker als am Rand, Zerstreuungslinsen (f &lt; 0) dünner; die gestrichelten Rückverlängerungen treffen sich im virtuellen Brennpunkt.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/li.js"></script>
+<script>
+/* ---------- Linsenformen ---------- */
+(() => {
+  const c = $('#cv-li1'), ia = $('#li1-a'), ib = $('#li1-b'), inn = $('#li1-n'), H = 30; // halbe Öffnung in mm
+  const sag = (cv, y) => { if (Math.abs(cv) < 1e-6) return 0; const q = 1 - cv * cv * y * y; return q <= 0 ? Math.sign(cv) / Math.abs(cv) : cv * y * y / (1 + Math.sqrt(q)); };
+  function name(c1, c2, f) { const z1 = Math.abs(c1) < 1e-4, z2 = Math.abs(c2) < 1e-4;
+    if (z1 && z2) return 'planparallele Platte'; if (z1 || z2) return f > 0 ? 'plankonvex' : 'plankonkav';
+    if (c1 > 0 && c2 < 0) return 'bikonvex'; if (c1 < 0 && c2 > 0) return 'bikonkav'; return f > 0 ? 'positiver Meniskus (konkav-konvex)' : 'negativer Meniskus (konvex-konkav)'; }
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), c1 = +ia.value, c2 = +ib.value, n = +inn.value;
+      const R = cv => Math.abs(cv) < 1e-4 ? '∞' : `${nf(1 / cv, 0)} mm`; $('#li1-a-o').textContent = `R₁ = ${R(c1)}`; $('#li1-b-o').textContent = `R₂ = ${R(c2)}`; $('#li1-n-o').textContent = nf(n, 2);
+      const P = (n - 1) * (c1 - c2), f = Math.abs(P) < 1e-7 ? Infinity : 1 / P;
+      const sc = Math.min(h * 0.4 / H, w / 300), cx = w * 0.35, cy = h * 0.55, X = x => cx + x * sc, Y = y => cy - y * sc;
+      const t = Math.max(2, 2 + sag(c1, H) - sag(c2, H)), v1 = -t / 2, v2 = t / 2;
+      ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      ctx.fillStyle = rgba(tok('--elec'), 0.22); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath();
+      for (let y = -H; y <= H; y += 0.5) ctx.lineTo(X(v1 + sag(c1, y)), Y(y)); for (let y = H; y >= -H; y -= 0.5) ctx.lineTo(X(v2 + sag(c2, y)), Y(y)); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Strahlen (dünne Linse, paraxial)
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+      for (const y of [-24, -16, -8, 8, 16, 24]) { ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(X(0), Y(y));
+        const s = isFinite(f) ? -y / f : 0, L = (w - X(0)) / sc; ctx.lineTo(X(L), Y(y + s * L)); ctx.stroke();
+        if (isFinite(f) && f < 0) { ctx.setLineDash([4, 3]); ctx.strokeStyle = rgba(tok('--hole'), 0.5); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(0), Y(y)); ctx.lineTo(X(f), Y(0)); ctx.stroke(); ctx.setLineDash([]); } }
+      ctx.restore();
+      if (isFinite(f) && X(f) > 0 && X(f) < w) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(X(f), cy, 4, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(f > 0 ? "F'" : 'F (virtuell)', X(f), cy + 18); }
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = isFinite(f) ? (f > 0 ? tok('--accent') : tok('--hole')) : tok('--muted');
+      ctx.fillText(`${name(c1, c2, f)}: ${isFinite(f) ? (f > 0 ? 'Sammellinse' : 'Zerstreuungslinse') : 'keine Brechkraft'}`, 10, 18);
+      ctx.font = `12.5px ${MONO}`; ctx.fillStyle = tok('--fg'); ctx.fillText(isFinite(f) ? `f = ${nf(f, 1)} mm   D = ${nf(1000 / f, 1)} dpt` : 'f = ∞', 10, 36);
+    }
+  });
+  [ia, ib, inn].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+</body>
+</html>

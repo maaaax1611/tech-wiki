@@ -846,15 +846,55 @@
    "group": "optik",
    "path": "physik/linsen-abbildung.html",
    "title": "Linsen und Abbildung",
-   "desc": "Linsen und Spiegel, Abbildungsgleichung, Linsensysteme, Abbildungsfehler.",
+   "desc": "Linsenschleiferformel, Linsenformen, Hohlspiegel, Bildkonstruktion und Abbildungsgleichung, Linsensysteme, Abbildungsfehler.",
    "tags": [
     "Optik",
     "Linse",
     "Abbildung",
     "Brennweite",
-    "Aberration"
+    "Brechkraft",
+    "Hohlspiegel",
+    "Aberration",
+    "Achromat"
    ],
-   "status": "geplant"
+   "sections": [
+    {
+     "id": "linsen",
+     "n": "1",
+     "t": "Linsen",
+     "a": false
+    },
+    {
+     "id": "spiegel",
+     "n": "2",
+     "t": "Spiegel",
+     "a": false
+    },
+    {
+     "id": "abbildung",
+     "n": "3",
+     "t": "Abbildung",
+     "a": false
+    },
+    {
+     "id": "systeme",
+     "n": "4",
+     "t": "Linsensysteme",
+     "a": false
+    },
+    {
+     "id": "fehler",
+     "n": "5",
+     "t": "Abbildungsfehler",
+     "a": false
+    },
+    {
+     "id": "formeln",
+     "n": "6",
+     "t": "Formeln",
+     "a": false
+    }
+   ]
   },
   {
    "id": "instrumente",
@@ -2383,6 +2423,62 @@
    "slug": "ls-08-frequenzverdopplung",
    "page": "laser",
    "title": "Frequenzverdopplung",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "li-01-linsenformen",
+   "page": "linsen-abbildung",
+   "title": "Linsenformen und Linsenschleiferformel",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "li-02-hohlspiegel",
+   "page": "linsen-abbildung",
+   "title": "Hohlspiegel",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "li-03-abbildung",
+   "page": "linsen-abbildung",
+   "title": "Bildkonstruktion an der dünnen Linse",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "li-08-strahlensatz",
+   "page": "linsen-abbildung",
+   "title": "Herleitung der Abbildungsgleichung mit dem Strahlensatz",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "li-04-linsensystem",
+   "page": "linsen-abbildung",
+   "title": "System aus zwei dünnen Linsen",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "li-05-sphaerische-aberration",
+   "page": "linsen-abbildung",
+   "title": "Sphärische Aberration",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "li-07-abbildungsfehler",
+   "page": "linsen-abbildung",
+   "title": "Weitere Abbildungsfehler",
+   "interactive": true,
+   "height": 640
+  },
+  {
+   "slug": "li-06-chromatische-aberration",
+   "page": "linsen-abbildung",
+   "title": "Chromatische Aberration und Achromat",
    "interactive": true,
    "height": 640
   },

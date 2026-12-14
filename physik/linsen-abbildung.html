@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linsen und Abbildung</title>
+<!-- Erzeugt von build.py aus src/pages/physik/linsen-abbildung.md. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/li.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" aria-label="Inhalt">
+    <div class="eyebrow">Inhalt</div>
+    <ol>
+      <li><a href="#ueberblick"><span class="n">0</span><span>Überblick</span></a></li>
+      <li class="lv">Optische Elemente</li>
+      <li><a href="#linsen"><span class="n">1</span><span>Linsen</span></a></li>
+      <li><a href="#spiegel"><span class="n">2</span><span>Spiegel</span></a></li>
+      <li class="lv">Abbildung</li>
+      <li><a href="#abbildung"><span class="n">3</span><span>Abbildung</span></a></li>
+      <li><a href="#systeme"><span class="n">4</span><span>Linsensysteme</span></a></li>
+      <li class="lv">Abbildungsfehler</li>
+      <li><a href="#fehler"><span class="n">5</span><span>Abbildungsfehler</span></a></li>
+      <li class="lv">Übersicht</li>
+      <li><a href="#formeln"><span class="n">6</span><span>Formeln</span></a></li>
+    </ol>
+  </nav>
+  <main>
+    <header id="ueberblick">
+      <p class="backlink"><a href="../index.html">← Wiki</a> · <a href="../index.html#physik">Physik</a></p>
+      <div class="topbar"><div class="eyebrow">Physik · Optik</div>
+        <div class="theme" role="group" aria-label="Darstellung"><button type="button" data-t="light">Hell</button><button type="button" data-t="dark">Dunkel</button><button type="button" data-t="system">System</button></div></div>
+      <h1>Linsen und Abbildung</h1>
+      <p class="lede">Linsen und gekrümmte Spiegel bilden Gegenstände ab: Strahlen, die von einem Gegenstandspunkt ausgehen, werden wieder in einem Bildpunkt vereinigt. Diese Seite baut auf der Brechung auf (siehe <a href="strahlenoptik.html">Strahlenoptik</a>) und behandelt Linsen, Spiegel, die Abbildungsgesetze, Linsensysteme und Abbildungsfehler. Die Instrumente, die daraus entstehen, folgen auf der nächsten Seite.</p>
+    </header>
+    <details class="toc-mobile"><summary><span class="lab">Inhalt</span><span class="cur"></span></summary><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#linsen"><span class="n">1</span><span>Linsen</span></a></li><li><a href="#spiegel"><span class="n">2</span><span>Spiegel</span></a></li><li><a href="#abbildung"><span class="n">3</span><span>Abbildung</span></a></li><li><a href="#systeme"><span class="n">4</span><span>Linsensysteme</span></a></li><li><a href="#fehler"><span class="n">5</span><span>Abbildungsfehler</span></a></li><li><a href="#formeln"><span class="n">6</span><span>Formeln</span></a></li></ol></details>
+<section id="linsen">
+<div class="step"><b>1</b><span class="eyebrow">Optische Elemente</span></div>
+<h2>Linsen</h2>
+<p>Linsen gibt es in vielen Formen mit sehr unterschiedlichen Flächenkrümmungen. Zur Vereinfachung betrachtet man eine <strong>dünne Linse</strong>: Die seitliche Lage eines Strahls ändert sich innerhalb der Linse kaum. Für achsnahe (<strong>paraxiale</strong>) Strahlen, deren Abstand zur Achse klein gegen die Krümmungsradien ist, ergibt sich die <strong>Linsenschleiferformel</strong>:</p>
+<div class="eq">\[
+\frac{1}{f} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)
+\]</div>
+<dl class="sym">
+<dt>f</dt><dd>Brennweite: Parallele Strahlen treffen sich im Brennpunkt F im Abstand f</dd>
+<dt>n</dt><dd>Brechungsindex des Linsenmaterials (Umgebung Luft)</dd>
+<dt>R₁, R₂</dt><dd>Krümmungsradien der ersten und zweiten Fläche</dd>
+</dl>
+<p><strong>Vorzeichen:</strong> R &gt; 0, wenn die Fläche zum Licht hin gewölbt ist (konvex), R &lt; 0, wenn sie vom Licht weg gewölbt ist (konkav), R = ∞ für eine plane Fläche.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bi-Linsen</th>
+<th>Plan-Linsen</th>
+<th>Menisken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sammellinsen (f &gt; 0)</td>
+<td>bikonvex: R₁ &gt; 0, R₂ &lt; 0</td>
+<td>plankonvex: R₁ &gt; 0, R₂ = ∞</td>
+<td>positiver Meniskus: R₂ &gt; R₁ &gt; 0</td>
+</tr>
+<tr>
+<td>Zerstreuungslinsen (f &lt; 0)</td>
+<td>bikonkav: R₁ &lt; 0, R₂ &gt; 0</td>
+<td>plankonkav: R₁ &lt; 0, R₂ = ∞</td>
+<td>negativer Meniskus: R₂ &lt; R₁ &lt; 0</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig">
+<canvas aria-label="Querschnitt einer Linse, deren beide Flächenkrümmungen und Brechungsindex einstellbar sind. Parallel einfallende Strahlen werden in den Brennpunkt gebündelt oder zerstreut; Linsentyp und Brennweite werden angezeigt." class="c-li1" id="cv-li1" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li1-a">Krümmung Fläche 1 (1/R₁)</label><output id="li1-a-o"></output></div><input id="li1-a" max="0.04" min="-0.04" step="0.0005" type="range" value="0.02"/></div>
+<div class="ctrl"><div class="lab"><label for="li1-b">Krümmung Fläche 2 (1/R₂)</label><output id="li1-b-o"></output></div><input id="li1-b" max="0.04" min="-0.04" step="0.0005" type="range" value="-0.02"/></div>
+<div class="ctrl"><div class="lab"><label for="li1-n">Brechungsindex n</label><output id="li1-n-o"></output></div><input id="li1-n" max="2" min="1.3" step="0.01" type="range" value="1.5"/></div>
+</div>
+<figcaption><b>Abb. 1</b> Dünne Linse nach der Linsenschleiferformel \(\frac{1}{f} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)\), gültig für achsnahe Strahlen. Vorzeichen: R &gt; 0, wenn die Fläche zum Licht hin gewölbt ist (Krümmungsmittelpunkt rechts), R &lt; 0, wenn sie vom Licht weg gewölbt ist, R = ∞ für eine Ebene (Krümmung 0). Licht kommt von links. Sammellinsen (f &gt; 0) sind in der Mitte dicker als am Rand, Zerstreuungslinsen (f &lt; 0) dünner; die gestrichelten Rückverlängerungen treffen sich im virtuellen Brennpunkt.</figcaption>
+</figure>
+<p>Für eine symmetrische Linse mit <span class="arithmatex">\(R_1 = -R_2 = r\)</span> wird daraus <span class="arithmatex">\(f = \frac{r}{2(n-1)}\)</span>. Die Brennweite wird also kürzer, wenn man den Kugelradius verkleinert oder den Brechungsindex erhöht.</p>
+</section>
+<section id="spiegel">
+<div class="step"><b>2</b><span class="eyebrow">Optische Elemente</span></div>
+<h2>Spiegel</h2>
+<p><strong>Planspiegel:</strong> Das Reflexionsgesetz auf ein Strahlenbündel angewandt ergibt ein <strong>virtuelles Bild</strong> Q′ hinter dem Spiegel, gleich weit entfernt wie die Quelle Q. Sichtbar wird es nur mit einem zusätzlichen optischen Element, beim Badezimmerspiegel mit dem Auge.</p>
+<p><strong>Hohlspiegel:</strong> Ein gekrümmter Spiegel bündelt Licht wie eine Linse. Für kleine Winkel (Strahlhöhe h ≪ r) gilt <span class="arithmatex">\(\sin\alpha = h/r \approx \alpha\)</span> und <span class="arithmatex">\(\tan 2\alpha = h/f \approx 2\alpha\)</span>, also</p>
+<div class="eq">\[
+f = \frac{r}{2}
+\]</div>
+<p>Ein bekanntes, ungewolltes Beispiel ist das Londoner Hochhaus „Walkie-Talkie“: Seine konkave Glasfassade bündelte Sonnenlicht so stark, dass Autolack schmolz.</p>
+<figure class="fig">
+<canvas aria-label="Parallele Strahlen treffen auf einen kugelförmigen oder parabolischen Hohlspiegel. Beim Kugelspiegel treffen sich achsnahe Strahlen im Brennpunkt bei r halbe, randnahe Strahlen schneiden die Achse näher am Spiegel. Beim Parabolspiegel treffen sich alle im Brennpunkt." class="c-li2" id="cv-li2" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li2-a">Öffnung (Anteil von r)</label><output id="li2-a-o"></output></div><input id="li2-a" max="0.95" min="0.1" step="0.01" type="range" value="0.7"/></div>
+<div class="ctrl"><div class="lab"><label for="li2-s">Spiegelform</label></div><select id="li2-s"><option value="k">Kugel</option><option value="p">Parabol</option></select></div>
+</div>
+<figcaption><b>Abb. 2</b> Ein Hohlspiegel bündelt parallele Strahlen wie eine Sammellinse. Für kleine Winkel folgt aus dem Reflexionsgesetz \(\sin\alpha = h/r \approx \alpha\) und \(\tan 2\alpha = h/f' \approx 2\alpha\) die Brennweite \(f = r/2\). Beim Kugelspiegel gilt das nur achsnah; Randstrahlen schneiden die Achse näher am Spiegel (sphärische Aberration). Ein Parabolspiegel bündelt alle achsparallelen Strahlen exakt in einem Punkt.</figcaption>
+</figure>
+</section>
+<section id="abbildung">
+<div class="step"><b>3</b><span class="eyebrow">Abbildung</span></div>
+<h2>Abbildung</h2>
+<p><strong>Reelle Bilder</strong> entstehen dort, wo sich die Strahlen tatsächlich schneiden; man kann sie auf einem Schirm auffangen. <strong>Virtuelle Bilder</strong> entstehen, wo sich nur die Rückverlängerungen schneiden; man sieht sie nur mit einem zweiten abbildenden System, etwa dem Auge.</p>
+<p>Parallele Strahlen werden hinter einer dünnen Sammellinse in der <strong>Brennebene</strong> im Abstand f gebündelt. Fallen sie unter dem Winkel α zur Achse ein, treffen sie die Brennebene in der Höhe y mit (paraxial)</p>
+<div class="eq">\[
+\tan\alpha = \frac{y}{f}
+\]</div>
+<h3>Bildkonstruktion</h3>
+<p>Ein Bildpunkt lässt sich mit drei Strahlen konstruieren, zwei genügen:</p>
+<ol class="steps">
+<li>Der <strong>Parallelstrahl</strong> läuft hinter der Linse durch den Brennpunkt F′.</li>
+<li>Der <strong>Mittelpunktstrahl</strong> durch die Linsenmitte bleibt unabgelenkt.</li>
+<li>Der <strong>Brennpunktstrahl</strong> durch den vorderen Brennpunkt F läuft hinter der Linse parallel zur Achse.</li>
+</ol>
+<figure class="fig">
+<canvas aria-label="Eine dünne Linse auf der optischen Achse, links ein Gegenstandspfeil. Drei Konstruktionsstrahlen, Parallelstrahl, Mittelpunktstrahl und Brennpunktstrahl, schneiden sich im Bildpunkt. Je nach Gegenstandsweite entsteht ein reelles, umgekehrtes oder ein virtuelles, aufrechtes Bild." class="c-li3" id="cv-li3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li3-g">Gegenstandsweite g</label><output id="li3-g-o"></output></div><input id="li3-g" max="200" min="10" step="1" type="range" value="90"/></div>
+<div class="ctrl"><div class="lab"><label for="li3-f">Brennweite f</label><output id="li3-f-o"></output></div><input id="li3-f" max="60" min="-60" step="1" type="range" value="40"/></div>
+</div>
+<figcaption><b>Abb. 3</b> Bildkonstruktion mit drei Strahlen: (1) Der <b>Parallelstrahl</b> geht hinter der Linse durch den Brennpunkt F′, (2) der <b>Mittelpunktstrahl</b> läuft ungebrochen, (3) der <b>Brennpunktstrahl</b> durch F verläuft dahinter parallel; zwei reichen. Es gilt die Abbildungsgleichung \(\frac{1}{f} = \frac{1}{g} + \frac{1}{b}\) mit dem Abbildungsmaßstab \(\beta = B/G = -b/g\). Für g &lt; f (oder bei Zerstreuungslinsen) laufen die Strahlen hinter der Linse auseinander, ihre Rückverlängerungen (gestrichelt) ergeben ein virtuelles Bild.</figcaption>
+</figure>
+<h3>Herleitung der Abbildungsgleichung</h3>
+<p>Die Abbildungsgleichung folgt aus zwei Paaren ähnlicher Dreiecke. Beide Paare haben einen gemeinsamen Scheitel, an dem sich zwei Geraden kreuzen; das ist genau die Situation des Strahlensatzes. G und B sind hier Beträge; dass das Bild auf dem Kopf steht, drückt später das Minus in β = −b/g aus.</p>
+<p><strong>Paar 1, am Mittelpunktstrahl.</strong> Der Strahl von der Pfeilspitze durch die Linsenmitte O läuft geradeaus bis zur Bildspitze. Vor der Linse bilden Gegenstand, Achse und Strahl ein rechtwinkliges Dreieck mit den Katheten g (auf der Achse) und G. Hinter der Linse bilden Bild, Achse und Strahl eines mit b und B. Der Scheitel beider Dreiecke ist O, also:</p>
+<div class="eq">\[
+\frac{B}{G} = \frac{b}{g}
+\]</div>
+<p><strong>Paar 2, am Parallelstrahl.</strong> Der Strahl läuft parallel zur Achse in der Höhe G zur Linse und dann durch F′ zur Bildspitze. Zwischen Linse und F′ bildet er mit Linse und Achse ein Dreieck mit den Katheten G (an der Linse) und f. Hinter F′ bildet er mit Achse und Bild eines mit b − f und B. Der Scheitel beider Dreiecke ist F′, also:</p>
+<div class="eq">\[
+\frac{B}{G} = \frac{b-f}{f} = \frac{b}{f} - 1
+\]</div>
+<figure class="fig">
+<canvas aria-label="Bildkonstruktion an einer Sammellinse, in der jeweils ein Paar ähnlicher Dreiecke farbig hervorgehoben ist. Paar 1 liegt am Mittelpunktstrahl mit dem gemeinsamen Scheitel in der Linsenmitte, Paar 2 am Parallelstrahl mit dem gemeinsamen Scheitel im Brennpunkt F′. Die Seitenlängen g, G, b, B, f und b minus f sind beschriftet." class="c-li8" id="cv-li8" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li8-p">Dreieckspaar</label></div><select id="li8-p"><option value="1">1: am Mittelpunktstrahl</option><option value="2">2: am Parallelstrahl</option></select></div>
+<div class="ctrl"><div class="lab"><label for="li8-g">Gegenstandsweite g</label><output id="li8-g-o"></output></div><input id="li8-g" max="160" min="55" step="1" type="range" value="100"/></div>
+</div>
+<figcaption><b>Abb. 4</b> <b>Paar 1:</b> Der Mittelpunktstrahl geht ungebrochen durch die Linsenmitte O. Links bildet er mit Achse und Gegenstand ein rechtwinkliges Dreieck mit den Katheten g und G, rechts mit Achse und Bild eines mit b und B. Beide haben den Scheitel O gemeinsam (Scheitelwinkel), also gilt nach dem Strahlensatz \(B/G = b/g\). <b>Paar 2:</b> Der Parallelstrahl trifft die Linse in der Höhe G und läuft durch F′. Vor F′ bildet er mit Linse und Achse ein Dreieck mit den Katheten f und G, hinter F′ mit Achse und Bild eines mit b − f und B. Gemeinsamer Scheitel ist F′, also \(B/G = (b-f)/f\).</figcaption>
+</figure>
+<p><strong>Gleichsetzen.</strong> Beide Ausdrücke beschreiben dasselbe Verhältnis B/G:</p>
+<div class="eq">\[
+\frac{b}{g} = \frac{b}{f} - 1 \quad \Big| : b \qquad \Rightarrow \qquad \frac{1}{g} = \frac{1}{f} - \frac{1}{b}
+\]</div>
+<p>Umgestellt ergibt das die <strong>Abbildungsgleichung</strong>:</p>
+<div class="eq">\[
+\frac{1}{f} = \frac{1}{g} + \frac{1}{b}
+\]</div>
+<dl class="sym">
+<dt>g, G</dt><dd>Gegenstandsweite und Gegenstandsgröße</dd>
+<dt>b, B</dt><dd>Bildweite und Bildgröße</dd>
+</dl>
+<p>Misst man die Abstände x und x′ von den Brennpunkten statt von der Linse, folgt aus <span class="arithmatex">\(\frac{G}{B} = \frac{x}{f} = \frac{f}{x'}\)</span> die <strong>Newtonsche Abbildungsgleichung</strong>:</p>
+<div class="eq">\[
+x\,x' = f^2
+\]</div>
+<h3>Brechkraft</h3>
+<p>Die <strong>Brechkraft</strong> einer Linse ist der Kehrwert der Brennweite, gemessen in Dioptrien:</p>
+<div class="eq">\[
+D = \frac{1}{f}, \qquad [D] = \frac{1}{\mathrm{m}} = 1\ \mathrm{dpt}
+\]</div>
+<p>Für mehrere dünne Linsen dicht hintereinander addieren sich die Brechkräfte:</p>
+<div class="eq">\[
+D_{ges} = D_1 + D_2 + \dots + D_n \qquad \Leftrightarrow \qquad \frac{1}{f_{ges}} = \frac{1}{f_1} + \frac{1}{f_2} + \dots + \frac{1}{f_n}
+\]</div>
+</section>
+<section id="systeme">
+<div class="step"><b>4</b><span class="eyebrow">Abbildung</span></div>
+<h2>Linsensysteme</h2>
+<p>Den Strahlengang durch zwei Linsen findet man schrittweise: Zuerst konstruiert man das <strong>Zwischenbild</strong> der ersten Linse, es dient dann als Gegenstand für die zweite. Ersetzt man das System durch eine einzige Linse mit derselben Wirkung auf parallele Strahlen, erhält man für zwei dünne Linsen im Abstand d die effektive Brennweite</p>
+<div class="eq">\[
+\frac{1}{f_s} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}
+\]</div>
+<p>Ein Sonderfall: Eine Sammel- und eine Zerstreuungslinse mit gleichem Betrag f im Abstand 0 &lt; d &lt; f ergeben</p>
+<div class="eq">\[
+\frac{1}{f_s} = \frac{1}{f} - \frac{1}{f} + \frac{d}{f^2} = \frac{d}{f^2} &gt; 0
+\]</div>
+<p>also immer eine Sammellinse.</p>
+<figure class="fig">
+<canvas aria-label="Zwei dünne Linsen im einstellbaren Abstand. Parallele Strahlen laufen durch beide Linsen und schneiden sich im Brennpunkt des Systems. Gestrichelt die Ersatzlinse mit derselben effektiven Brennweite." class="c-li4" id="cv-li4" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li4-p">Voreinstellung</label></div><select id="li4-p"><option value="">frei</option><option value="sz">Sammel + Zerstreu</option><option value="kep">Fernrohr</option><option value="touch">d = 0</option></select></div>
+<div class="ctrl"><div class="lab"><label for="li4-1">f₁</label><output id="li4-1-o"></output></div><input id="li4-1" max="150" min="-150" step="1" type="range" value="80"/></div>
+<div class="ctrl"><div class="lab"><label for="li4-2">f₂</label><output id="li4-2-o"></output></div><input id="li4-2" max="150" min="-150" step="1" type="range" value="60"/></div>
+<div class="ctrl"><div class="lab"><label for="li4-d">Abstand d</label><output id="li4-d-o"></output></div><input id="li4-d" max="250" min="0" step="1" type="range" value="40"/></div>
+</div>
+<figcaption><b>Abb. 5</b> Paraxiale Strahlen durch zwei dünne Linsen. Das System wirkt wie eine einzige Linse mit der effektiven Brennweite \(\frac{1}{f_s} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}\); ihre Lage (Hauptebene, gestrichelt) liegt um \(f_s\) vor dem Systembrennpunkt. Für d = 0 addieren sich die Brechkräfte. Eine Sammel- und eine Zerstreuungslinse mit gleichem |f| ergeben für 0 &lt; d &lt; f immer eine Sammellinse, \(f_s = f^2/d\). Für d = f₁ + f₂ verlassen parallele Strahlen das System wieder parallel (Fernrohr, \(f_s = \infty\)).</figcaption>
+</figure>
+</section>
+<section id="fehler">
+<div class="step"><b>5</b><span class="eyebrow">Abbildungsfehler</span></div>
+<h2>Abbildungsfehler</h2>
+<p>Reale Linsen bilden nicht perfekt ab. Man unterscheidet:</p>
+<ul class="tight">
+<li><strong>Monochromatische Fehler</strong>, bei einfarbigem Licht:</li>
+<li>Fehler der Bildschärfe: <strong>sphärische Aberration</strong>, <strong>Koma</strong>, <strong>Astigmatismus</strong></li>
+<li>Fehler der Bildgeometrie: <strong>Verzeichnung</strong>, <strong>Bildfeldwölbung</strong></li>
+<li><strong>Chromatische Aberration</strong>, weil Licht nicht einfarbig ist</li>
+</ul>
+<p>Ursachen sind Strahlen weit außerhalb der Achse, schräg oder asymmetrisch einfallende Bündel und mehrere Wellenlängen.</p>
+<h3>Sphärische Aberration</h3>
+<p>Kugelförmige Flächen haben keinen perfekten Brennpunkt, nicht einmal für achsparallele Strahlen: Randstrahlen werden stärker gebrochen als achsnahe und schneiden die Achse früher. Der Fehler δf ist geometrisch bedingt und lässt sich nicht durch ein anderes Material beseitigen.</p>
+<p>Abhilfe:</p>
+<ul class="tight">
+<li><strong>Blenden</strong>, die Randstrahlen ausblenden (weniger Bildhelligkeit)</li>
+<li><strong>Kombinationen</strong> aus Sammel- und Zerstreuungslinsen</li>
+<li><strong>asphärische Linsen</strong>, etwa aus gegossenem Kunststoff (Acrylglas)</li>
+</ul>
+<figure class="fig">
+<canvas aria-label="Exakter Strahlengang durch eine plankonvexe Linse. Strahlen in verschiedenen Höhen werden unterschiedlich stark gebrochen und schneiden die Achse an verschiedenen Stellen; eine Blende verkleinert den Fehler." class="c-li5" id="cv-li5" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li5-a">Blendenöffnung (Strahlhöhe)</label><output id="li5-a-o"></output></div><input id="li5-a" max="22" min="2" step="0.5" type="range" value="18"/></div>
+<div class="ctrl"><div class="lab"><label for="li5-o">Linse</label></div><select id="li5-o"><option value="c">plankonvex, gewölbte Seite zum Licht</option><option value="p">plankonvex, plane Seite zum Licht</option><option value="a">asphärisch (ideal)</option></select></div>
+</div>
+<figcaption><b>Abb. 6</b> Exakt berechneter Strahlengang (Snellius an jeder Fläche) durch eine plankonvexe Linse aus BK7 mit R = 50 mm. Weil die Fläche kugelförmig ist, werden Randstrahlen stärker gebrochen als achsnahe: Es gibt keinen perfekten Brennpunkt, auch nicht für achsparallele Strahlen. Das liegt an der Geometrie, nicht am Material. Abhilfe: abblenden (weniger Licht), die günstigere Orientierung, Kombinationen aus Sammel- und Zerstreuungslinsen oder asphärische Linsen.</figcaption>
+</figure>
+<h3>Weitere Fehler</h3>
+<ul class="tight">
+<li><strong>Koma:</strong> sphärische Aberration bei schrägem Einfall; der Lichtfleck wird kometenförmig.</li>
+<li><strong>Astigmatismus:</strong> unterschiedliche Brechkraft in x- und y-Richtung. Im Extremfall, einer Zylinderlinse, ist die Brennweite in einer Richtung f, senkrecht dazu ∞; ein Punkt wird zur Linie. Zylinderlinsen dienen umgekehrt als Korrekturgläser für astigmatische Systeme. Auch eine perfekte Kugellinse zeigt Astigmatismus, wenn die Einfallswinkel in x und y stark verschieden sind.</li>
+<li><strong>Bildfeldwölbung:</strong> Durch die sphärische Aberration wird eine Ebene auf eine gekrümmte Fläche abgebildet. Auf einem ebenen Sensor ist das Bild in der Mitte scharf und zum Rand hin unscharf; Abblenden hilft.</li>
+<li><strong>Verzeichnung:</strong> Der Abbildungsmaßstab hängt vom Abstand zur Bildmitte ab, das Bild ist tonnen- oder kissenförmig verzerrt.</li>
+</ul>
+<figure class="fig">
+<canvas aria-label="Darstellung eines wählbaren Abbildungsfehlers: verzerrtes Gitter bei Verzeichnung, kometenförmiger Lichtfleck bei Koma, Lichtfleck an verschiedenen Fokuspositionen bei Astigmatismus, unterschiedlich scharfe Bildpunkte bei Bildfeldwölbung." class="c-li7" id="cv-li7" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li7-m">Fehler</label></div><select id="li7-m"><option value="dist">Verzeichnung</option><option value="feld">Bildfeldwölbung</option><option value="koma">Koma</option><option value="astig">Astigmatismus</option></select></div>
+<div class="ctrl"><div class="lab"><label for="li7-s" id="li7-l">Stärke</label><output id="li7-s-o"></output></div><input id="li7-s" max="1" min="-1" step="0.01" type="range" value="-0.6"/></div>
+</div>
+<figcaption><b>Abb. 7</b> Schematische Darstellungen. <b>Verzeichnung:</b> Der Abbildungsmaßstab ändert sich mit dem Abstand zur Bildmitte, gerade Linien werden tonnen- oder kissenförmig gebogen; das Bild ist scharf, aber geometrisch falsch. <b>Bildfeldwölbung:</b> Eine Ebene wird auf eine gekrümmte Fläche abgebildet, auf einem ebenen Sensor ist nur die Mitte oder ein Ring scharf. <b>Koma:</b> sphärische Aberration bei schrägem Lichteinfall, der Lichtfleck wird kometenförmig. <b>Astigmatismus:</b> unterschiedliche Brechkraft in x- und y-Richtung, statt eines Punkts entstehen zwei zueinander senkrechte Brennlinien.</figcaption>
+</figure>
+<h3>Chromatische Aberration</h3>
+<p>Wegen der Dispersion n(λ) des Linsenmaterials hat jede Farbe eine eigene Brennweite, es gibt keinen gemeinsamen Brennpunkt. Ein <strong>Achromat</strong> behebt das weitgehend: eine gekittete Kombination aus Sammel- und Zerstreuungslinse mit unterschiedlichen Brechungsindizes und Dispersionen, sodass sich die Farbfehler gegenseitig ausgleichen.</p>
+<figure class="fig">
+<canvas aria-label="Oben eine Linse, die blaues, grünes und rotes Licht unterschiedlich stark bricht, mit vergrößertem Ausschnitt um den Brennpunkt. Unten die Brennweite über der Wellenlänge für eine Einzellinse und einen Achromaten." class="c-li6" id="cv-li6" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li6-s">Optik</label></div><select id="li6-s"><option value="e">Einzellinse (BK7)</option><option value="a">Achromat (BK7 + SF10, gekittet)</option></select></div>
+</div>
+<figcaption><b>Abb. 8</b> Wegen der Dispersion n(λ) des Glases hat eine Einzellinse für jede Farbe eine andere Brennweite: Blau wird stärker gebrochen und kommt früher in den Fokus als Rot. Ein <b>Achromat</b> kittet eine Sammellinse aus Kronglas mit einer schwächeren Zerstreuungslinse aus Flintglas (stärkere Dispersion). Die Brechkräfte sind so gewählt, dass Rot (656 nm) und Blau (486 nm) denselben Fokus haben; übrig bleibt ein kleines sekundäres Spektrum. Brennweite 100 mm, Ausschnitt um den Fokus stark vergrößert.</figcaption>
+</figure>
+</section>
+<section id="formeln">
+<div class="step"><b>6</b><span class="eyebrow">Übersicht</span></div>
+<h2>Formeln auf einen Blick</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Größe</th>
+<th>Formel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linsenschleiferformel</td>
+<td><span class="arithmatex">\(\frac{1}{f} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)\)</span></td>
+</tr>
+<tr>
+<td>symmetrische Linse</td>
+<td><span class="arithmatex">\(f = \frac{r}{2(n-1)}\)</span></td>
+</tr>
+<tr>
+<td>Hohlspiegel</td>
+<td><span class="arithmatex">\(f = r/2\)</span></td>
+</tr>
+<tr>
+<td>Abbildungsgleichung</td>
+<td><span class="arithmatex">\(\frac{1}{f} = \frac{1}{g} + \frac{1}{b}\)</span></td>
+</tr>
+<tr>
+<td>Abbildungsmaßstab</td>
+<td><span class="arithmatex">\(\beta = \frac{B}{G} = -\frac{b}{g}\)</span></td>
+</tr>
+<tr>
+<td>Newton</td>
+<td><span class="arithmatex">\(x\,x' = f^2\)</span></td>
+</tr>
+<tr>
+<td>Brechkraft</td>
+<td><span class="arithmatex">\(D = 1/f\)</span>, dicht hintereinander <span class="arithmatex">\(D_{ges} = \sum D_i\)</span></td>
+</tr>
+<tr>
+<td>zwei Linsen im Abstand d</td>
+<td><span class="arithmatex">\(\frac{1}{f_s} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+    <footer>Alle Abbildungen sind didaktische Modelle. Inhalt nach der Vorlesung Photonik (FAU, Lehrstuhl für Photonische Technologien), Kapitel Geometrische Optik (2).</footer>
+  </main>
+</div>
+<script src="../assets/ui.js"></script>
+<script src="../assets/li.js"></script>
+<script>
+/* ---------- Linsenformen ---------- */
+(() => {
+  const c = $('#cv-li1'), ia = $('#li1-a'), ib = $('#li1-b'), inn = $('#li1-n'), H = 30; // halbe Öffnung in mm
+  const sag = (cv, y) => { if (Math.abs(cv) < 1e-6) return 0; const q = 1 - cv * cv * y * y; return q <= 0 ? Math.sign(cv) / Math.abs(cv) : cv * y * y / (1 + Math.sqrt(q)); };
+  function name(c1, c2, f) { const z1 = Math.abs(c1) < 1e-4, z2 = Math.abs(c2) < 1e-4;
+    if (z1 && z2) return 'planparallele Platte'; if (z1 || z2) return f > 0 ? 'plankonvex' : 'plankonkav';
+    if (c1 > 0 && c2 < 0) return 'bikonvex'; if (c1 < 0 && c2 > 0) return 'bikonkav'; return f > 0 ? 'positiver Meniskus (konkav-konvex)' : 'negativer Meniskus (konvex-konkav)'; }
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), c1 = +ia.value, c2 = +ib.value, n = +inn.value;
+      const R = cv => Math.abs(cv) < 1e-4 ? '∞' : `${nf(1 / cv, 0)} mm`; $('#li1-a-o').textContent = `R₁ = ${R(c1)}`; $('#li1-b-o').textContent = `R₂ = ${R(c2)}`; $('#li1-n-o').textContent = nf(n, 2);
+      const P = (n - 1) * (c1 - c2), f = Math.abs(P) < 1e-7 ? Infinity : 1 / P;
+      const sc = Math.min(h * 0.4 / H, w / 300), cx = w * 0.35, cy = h * 0.55, X = x => cx + x * sc, Y = y => cy - y * sc;
+      const t = Math.max(2, 2 + sag(c1, H) - sag(c2, H)), v1 = -t / 2, v2 = t / 2;
+      ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      ctx.fillStyle = rgba(tok('--elec'), 0.22); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath();
+      for (let y = -H; y <= H; y += 0.5) ctx.lineTo(X(v1 + sag(c1, y)), Y(y)); for (let y = H; y >= -H; y -= 0.5) ctx.lineTo(X(v2 + sag(c2, y)), Y(y)); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Strahlen (dünne Linse, paraxial)
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+      for (const y of [-24, -16, -8, 8, 16, 24]) { ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(X(0), Y(y));
+        const s = isFinite(f) ? -y / f : 0, L = (w - X(0)) / sc; ctx.lineTo(X(L), Y(y + s * L)); ctx.stroke();
+        if (isFinite(f) && f < 0) { ctx.setLineDash([4, 3]); ctx.strokeStyle = rgba(tok('--hole'), 0.5); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(0), Y(y)); ctx.lineTo(X(f), Y(0)); ctx.stroke(); ctx.setLineDash([]); } }
+      ctx.restore();
+      if (isFinite(f) && X(f) > 0 && X(f) < w) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(X(f), cy, 4, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(f > 0 ? "F'" : 'F (virtuell)', X(f), cy + 18); }
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = isFinite(f) ? (f > 0 ? tok('--accent') : tok('--hole')) : tok('--muted');
+      ctx.fillText(`${name(c1, c2, f)}: ${isFinite(f) ? (f > 0 ? 'Sammellinse' : 'Zerstreuungslinse') : 'keine Brechkraft'}`, 10, 18);
+      ctx.font = `12.5px ${MONO}`; ctx.fillStyle = tok('--fg'); ctx.fillText(isFinite(f) ? `f = ${nf(f, 1)} mm   D = ${nf(1000 / f, 1)} dpt` : 'f = ∞', 10, 36);
+    }
+  });
+  [ia, ib, inn].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- Hohlspiegel ---------- */
+(() => {
+  const c = $('#cv-li2'), ia = $('#li2-a'), is = $('#li2-s');
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), A = +ia.value, par = is.value === 'p'; $('#li2-a-o').textContent = nf(A, 2);
+      const r = Math.min(h * 0.46, w * 0.75), V = w - 20, cy = h / 2, C = V - r, f = r / 2;
+      ctx.strokeStyle = tok('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      const xs = y => par ? V - y * y / (4 * f) : C + Math.sqrt(Math.max(0, r * r - y * y));
+      ctx.strokeStyle = tok('--fg'); ctx.lineWidth = 3; ctx.beginPath(); for (let y = -r * 0.97; y <= r * 0.97; y += 2) { const p = [xs(y), cy - y]; y > -r * 0.97 ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+      const N = 9; let xmin = Infinity, xmax = -Infinity;
+      for (let i = 0; i < N; i++) { const y = -A * r + 2 * A * r * i / (N - 1); if (Math.abs(y) < 1) continue; const P = [xs(y), cy - y];
+        const nrm = par ? (() => { const g = [1, y / (2 * f)], L = Math.hypot(...g); return [-g[0] / L, g[1] / L]; })() : [(C - P[0]) / r, (cy - P[1]) / r];
+        const d = reflect([1, 0], nrm), q = Math.abs(y) / (A * r);
+        ctx.strokeStyle = rgba(tok('--hole'), 0.4 + 0.6 * q); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, P[1]); ctx.lineTo(...P); const L = (P[0] - (V - 1.7 * f)) / Math.max(1e-6, -d[0]); ctx.lineTo(P[0] + d[0] * L, P[1] + d[1] * L); ctx.stroke();
+        const tx = (cy - P[1]) / d[1]; const xc = P[0] + d[0] * tx; xmin = Math.min(xmin, xc); xmax = Math.max(xmax, xc); }
+      ctx.restore();
+      for (const [x, lab] of [[V - f, 'F'], [C, 'M']]) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(x, cy, 4, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab, x, cy + 18); }
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(par ? 'alle Strahlen treffen sich in F' : `Randstrahlen schneiden die Achse bis ${nf((xmax - (V - f)) / r * 100, 1)} % von r näher am Spiegel als F`, 10, 18);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.fillText('M: Krümmungsmittelpunkt, F: Brennpunkt bei r/2', 10, h - 10);
+    }
+  });
+  ia.addEventListener('input', () => m.draw()); is.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Abbildung ---------- */
+(() => {
+  const c = $('#cv-li3'), ig = $('#li3-g'), iff = $('#li3-f'), G = 20;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), g = +ig.value; let f = +iff.value; if (Math.abs(f) < 5) f = f < 0 ? -5 : 5;
+      $('#li3-g-o').textContent = `${g} mm`; $('#li3-f-o').textContent = `${f} mm`;
+      const b = Math.abs(g - f) < 1e-9 ? Infinity : 1 / (1 / f - 1 / g), B = isFinite(b) ? -G * b / g : NaN;
+      const sc = Math.min(w / 460, h / 90), cx = w * 0.5, cy = h * 0.55, X = x => cx + x * sc, Y = y => cy - y * sc;
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      // Linse
+      ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 2.5; const lh = Math.min(h * 0.44, 46 * sc); ctx.beginPath(); ctx.moveTo(X(0), cy - lh); ctx.lineTo(X(0), cy + lh); ctx.stroke();
+      const tip = (y, up) => { ctx.beginPath(); if (f > 0) { ctx.moveTo(X(0) - 6, y + (up ? 8 : -8)); ctx.lineTo(X(0), y); ctx.lineTo(X(0) + 6, y + (up ? 8 : -8)); } else { ctx.moveTo(X(0) - 6, y + (up ? -8 : 8)); ctx.lineTo(X(0), y); ctx.lineTo(X(0) + 6, y + (up ? -8 : 8)); } ctx.stroke(); };
+      tip(cy - lh, true); tip(cy + lh, false);
+      for (const [x, lab] of [[-f, f > 0 ? 'F' : "F'"], [f, f > 0 ? "F'" : 'F'], [-2 * f, ''], [2 * f, '']]) { if (X(x) < 0 || X(x) > w) continue; ctx.fillStyle = lab ? tok('--fg') : tok('--muted'); ctx.beginPath(); ctx.arc(X(x), cy, lab ? 4 : 2.5, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab || '2f', X(x), cy + 16); }
+      // Gegenstand
+      arrow(ctx, X(-g), Y(0), X(-g), Y(G), tok('--bin2'), 3, 9);
+      const O = [-g, G];
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+      const ray = (pts, col, dashFrom) => { ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke(); };
+      const far = 2000, dashed = (a, bb, col) => { ctx.setLineDash([5, 4]); ctx.strokeStyle = rgba(col, 0.55); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(bb[0]), Y(bb[1])); ctx.stroke(); ctx.setLineDash([]); };
+      const cols = [tok('--hole'), tok('--accent'), tok('--bin1')];
+      // (1) Parallelstrahl: nach der Linse Steigung −G/f
+      const s1 = -G / f; ray([O, [0, G], [far, G + s1 * far]], cols[0]);
+      // (2) Mittelpunktstrahl
+      ray([O, [0, 0], [far, -G / g * far]], cols[1]);
+      // (3) Brennpunktstrahl: zielt auf F (bei −f), trifft Linse bei Höhe y3, dahinter parallel
+      const y3b = -G * f / (g - f); if (isFinite(y3b) && Math.abs(y3b) < 200) ray([O, [0, y3b], [far, y3b]], cols[2]);
+      if (isFinite(b) && b < 0) { dashed([0, G], [b, B], cols[0]); dashed([0, 0], [b, B], cols[1]); if (Math.abs(y3b) < 200) dashed([0, y3b], [b, B], cols[2]); }
+      ctx.restore();
+      if (isFinite(b) && Math.abs(b) < 1000) { ctx.save(); if (b < 0) ctx.globalAlpha = 0.55; arrow(ctx, X(b), Y(0), X(b), Y(B), tok('--elec'), 3, 9); ctx.restore(); }
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left';
+      let kind = 'Bild im Unendlichen (g = f)'; if (isFinite(b)) kind = `${b > 0 ? 'reell' : 'virtuell'}, ${B / G < 0 ? 'umgekehrt' : 'aufrecht'}, ${Math.abs(B / G) > 1 ? 'vergrößert' : 'verkleinert'}`;
+      ctx.fillStyle = isFinite(b) && b > 0 ? tok('--accent') : tok('--hole'); ctx.fillText(kind, 10, 18);
+      ctx.font = `12.5px ${MONO}`; ctx.fillStyle = tok('--fg'); ctx.fillText(isFinite(b) ? `b = ${nf(b, 1)} mm   β = B/G = ${nf(B / G, 2)}` : 'b = ∞', 10, 36);
+    }
+  });
+  [ig, iff].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- Strahlensatz ---------- */
+(() => {
+  const c = $('#cv-li8'), ip = $('#li8-p'), ig = $('#li8-g'), f = 40, G = 22;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), g = +ig.value, pair = ip.value; $('#li8-g-o').textContent = `${g} mm`;
+      const b = 1 / (1 / f - 1 / g), B = G * b / g; // Betrag der Bildgröße, Bild liegt unter der Achse
+      const span = g + b + 30, sc = Math.min((w - 30) / span, (h - 50) / (G + B + 10)), cx = 15 + (g + 12) * sc, cy = 26 + (h - 46 - (G + B) * sc) / 2 + G * sc, X = x => cx + x * sc, Y = y => cy - y * sc;
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(0), Y(G + 6)); ctx.lineTo(X(0), Y(-B - 6)); ctx.stroke();
+      const tri = (pts, col) => { ctx.fillStyle = rgba(col, 0.28); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+      const lab = (x, y, t, col, al = 'center') => { ctx.fillStyle = col; ctx.font = `600 13px ${MONO}`; ctx.textAlign = al; ctx.fillText(t, X(x), Y(y)); };
+      const cA = tok('--accent'), cB = tok('--hole');
+      if (pair === '1') { tri([[-g, 0], [-g, G], [0, 0]], cA); tri([[0, 0], [b, 0], [b, -B]], cB);
+        lab(-g / 2, -4.5, 'g', cA);
+        lab(-g - 2.5, G / 2, 'G', cA, 'right'); lab(b / 2, 2.2, 'b', cB); lab(b + 2.5, -B / 2, 'B', cB, 'left'); lab(0, 3, 'O', tok('--fg')); }
+      else { tri([[0, 0], [0, G], [f, 0]], cA); tri([[f, 0], [b, 0], [b, -B]], cB);
+        lab(f / 2, -4.5, 'f', cA); lab(-2.5, G / 2, 'G', cA, 'right'); lab((f + b) / 2, 2.2, 'b − f', cB); lab(b + 2.5, -B / 2, 'B', cB, 'left'); }
+      // Strahlen
+      ctx.lineWidth = 1.8; ctx.strokeStyle = pair === '1' ? tok('--fg') : rgba(tok('--muted'), 0.6); ctx.beginPath(); ctx.moveTo(X(-g), Y(G)); ctx.lineTo(X(b), Y(-B)); ctx.stroke();
+      ctx.strokeStyle = pair === '2' ? tok('--fg') : rgba(tok('--muted'), 0.6); ctx.beginPath(); ctx.moveTo(X(-g), Y(G)); ctx.lineTo(X(0), Y(G)); ctx.lineTo(X(b), Y(-B)); ctx.stroke();
+      arrow(ctx, X(-g), Y(0), X(-g), Y(G), tok('--bin2'), 3, 9); arrow(ctx, X(b), Y(0), X(b), Y(-B), tok('--elec'), 3, 9);
+      for (const [x, t] of [[-f, 'F'], [f, "F'"]]) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(X(x), cy, 3.5, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(t, X(x), cy + (x > 0 && pair === '2' ? -8 : 16)); }
+      ctx.font = `600 14px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(pair === '1' ? `B/G = b/g   (Scheitel in O)` : `B/G = (b − f)/f   (Scheitel in F′)`, 10, 18);
+      ctx.font = `12px ${MONO}`; ctx.fillStyle = tok('--muted'); ctx.fillText(`g = ${g}, f = ${f}, b = ${nf(b, 1)}, B/G = ${nf(B / G, 2)}`, 10, h - 8);
+    }
+  });
+  ip.addEventListener('change', () => m.draw()); ig.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Linsensystem ---------- */
+(() => {
+  const c = $('#cv-li4'), ip = $('#li4-p'), i1 = $('#li4-1'), i2 = $('#li4-2'), id = $('#li4-d');
+  const fix = v => Math.abs(v) < 10 ? (v < 0 ? -10 : 10) : v;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), f1 = fix(+i1.value), f2 = fix(+i2.value), d = +id.value;
+      $('#li4-1-o').textContent = `${f1} mm`; $('#li4-2-o').textContent = `${f2} mm`; $('#li4-d-o').textContent = `${d} mm`;
+      const P = 1 / f1 + 1 / f2 - d / (f1 * f2), fs = Math.abs(P) < 1e-9 ? Infinity : 1 / P;
+      const span = 420, sc = w / span, x1 = w * 0.22, X = x => x1 + x * sc, cy = h * 0.55, Y = y => cy - y * sc * 1.6, lh = Math.min(h * 0.42, 40 * sc * 1.6);
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      const lens = (x, f, lab) => { ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(x), cy - lh); ctx.lineTo(X(x), cy + lh); ctx.stroke();
+        for (const s of [-1, 1]) { const y = cy + s * lh, k = f > 0 ? -s : s; ctx.beginPath(); ctx.moveTo(X(x) - 6, y + k * 8); ctx.lineTo(X(x), y); ctx.lineTo(X(x) + 6, y + k * 8); ctx.stroke(); }
+        ctx.fillStyle = tok('--muted'); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab, X(x), cy - lh - 8); };
+      lens(0, f1, 'L₁'); lens(d, f2, 'L₂');
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+      let bfp = null;
+      for (const y0 of [-14, -7, 7, 14]) { let y = y0, s = 0; const pts = [[-(x1 / sc), y]]; pts.push([0, y]); s -= y / f1; y = y + s * d; pts.push([d, y]); s -= y / f2; const L = span; pts.push([d + L, y + s * L]);
+        ctx.strokeStyle = tok('--hole'); ctx.lineWidth = 1.7; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke();
+        if (Math.abs(s) > 1e-9) { bfp = d - y / s; if (bfp < d) { ctx.setLineDash([4, 3]); ctx.strokeStyle = rgba(tok('--hole'), 0.45); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(d), Y(y)); ctx.lineTo(X(bfp), Y(0)); ctx.stroke(); ctx.setLineDash([]); } }
+        if (isFinite(fs)) { const hp = bfp - fs; ctx.setLineDash([2, 4]); ctx.strokeStyle = rgba(tok('--accent'), 0.6); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(-(x1 / sc)), Y(y0)); ctx.lineTo(X(hp), Y(y0)); ctx.lineTo(X(bfp), Y(0)); ctx.stroke(); ctx.setLineDash([]); } }
+      if (isFinite(fs) && bfp !== null) { const hp = bfp - fs; ctx.setLineDash([6, 4]); ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(hp), cy - lh * 0.8); ctx.lineTo(X(hp), cy + lh * 0.8); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = tok('--accent'); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText('H′', X(hp), cy + lh * 0.8 + 14);
+        ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(X(bfp), cy, 4, 0, 2 * Math.PI); ctx.fill(); ctx.fillText("F'", X(bfp), cy + 18); }
+      ctx.restore();
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left'; ctx.fillStyle = !isFinite(fs) ? tok('--bin2') : fs > 0 ? tok('--accent') : tok('--hole');
+      ctx.fillText(!isFinite(fs) ? 'afokal: parallel rein, parallel raus' : fs > 0 ? 'wirkt als Sammellinse' : 'wirkt als Zerstreuungslinse', 10, 18);
+      ctx.font = `12.5px ${MONO}`; ctx.fillStyle = tok('--fg'); ctx.fillText(isFinite(fs) ? `f_s = ${nf(fs, 1)} mm` : 'f_s = ∞', 10, 36);
+    }
+  });
+  ip.addEventListener('change', () => { const v = ip.value; if (v === 'sz') { i1.value = 80; i2.value = -80; id.value = 40; } if (v === 'kep') { i1.value = 120; i2.value = 40; id.value = 160; } if (v === 'touch') { id.value = 0; } m.draw(); });
+  [i1, i2, id].forEach(i => i.addEventListener('input', () => { ip.value = ''; m.draw(); })); m.draw();
+})();
+</script>
+<script>
+/* ---------- Sphärische Aberration ---------- */
+(() => {
+  const c = $('#cv-li5'), ia = $('#li5-a'), io = $('#li5-o'), RR = 50, T = 9, N = GLASS.bk7(587);
+  function trace(y, mode) { // gibt Punkte und Achsenschnitt zurück (mm, Linse beginnt bei x = 0)
+    let p = [-40, y], d = [1, 0]; const pts = [p];
+    if (mode === 'c') { const C = [RR, 0], t = hitCircle(p, d, C, RR); p = [p[0] + d[0] * t, p[1] + d[1] * t]; pts.push(p); d = refract(d, [(p[0] - C[0]) / RR, (p[1] - C[1]) / RR], 1, N);
+      const t2 = (T - p[0]) / d[0]; p = [T, p[1] + d[1] * t2]; pts.push(p); d = refract(d, [-1, 0], N, 1); }
+    else if (mode === 'p') { p = [0, y]; pts.push(p); d = [1, 0]; const C = [T - RR, 0], t = hitCircle(p, d, C, RR); p = [p[0] + d[0] * t, p[1] + d[1] * t]; pts.push(p); d = refract(d, [(C[0] - p[0]) / RR, (C[1] - p[1]) / RR], N, 1); }
+    else { p = [T / 2, y]; pts.push(p); const f = RR / (N - 1); d = [f, -y]; const L = Math.hypot(...d); d = [d[0] / L, d[1] / L]; }
+    if (!d) return { pts, x: NaN }; const tx = -p[1] / d[1]; return { pts, d, x: p[0] + d[0] * tx };
+  }
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), A = +ia.value, mode = io.value; $('#li5-a-o').textContent = `± ${nf(A, 1)} mm`;
+      const sc = Math.min(w / 175, h / 60), ox = w * 0.18, cy = h * 0.52, X = x => ox + x * sc, Y = y => cy - y * sc;
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      // Linse
+      const H = 24; ctx.fillStyle = rgba(tok('--elec'), 0.22); ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 1.5; ctx.beginPath();
+      if (mode === 'c') { for (let y = -H; y <= H; y += 0.5) ctx.lineTo(X(RR - Math.sqrt(RR * RR - y * y)), Y(y)); ctx.lineTo(X(T), Y(H)); ctx.lineTo(X(T), Y(-H)); }
+      else if (mode === 'p') { ctx.moveTo(X(0), Y(-H)); ctx.lineTo(X(0), Y(H)); for (let y = H; y >= -H; y -= 0.5) ctx.lineTo(X(T - RR + Math.sqrt(RR * RR - y * y)), Y(y)); }
+      else { ctx.moveTo(X(0), Y(-H)); ctx.lineTo(X(0), Y(H)); ctx.quadraticCurveTo(X(T * 1.9), Y(0), X(0), Y(-H)); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Blende
+      ctx.fillStyle = tok('--fg'); ctx.fillRect(X(-12) - 2, Y(28), 4, Y(A) - Y(28)); ctx.fillRect(X(-12) - 2, Y(-A), 4, Y(-28) - Y(-A));
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+      const par = trace(0.05, mode).x; let xmin = Infinity;
+      const K = 11; for (let i = 0; i < K; i++) { const y = -A + 2 * A * i / (K - 1); if (Math.abs(y) < 0.01) continue; const r = trace(y, mode); if (!r.d) continue; xmin = Math.min(xmin, r.x);
+        const q = Math.abs(y) / 22; ctx.strokeStyle = `rgba(${Math.round(60 + 190 * q)},${Math.round(90 - 40 * q)},${Math.round(220 - 160 * q)},0.9)`; ctx.lineWidth = 1.4; ctx.beginPath();
+        r.pts.forEach((p, k) => k ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); const e = r.pts[r.pts.length - 1], L = 200; ctx.lineTo(X(e[0] + r.d[0] * L), Y(e[1] + r.d[1] * L)); ctx.stroke(); }
+      ctx.restore();
+      ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(X(par), cy, 4, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText("F' (paraxial)", X(par), cy + 18);
+      const df = par - xmin;
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(mode === 'a' ? 'alle Strahlen treffen sich in einem Punkt' : `Längsaberration δf = ${nf(df, 2)} mm`, 10, 18);
+      ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.fillText('Farbe: blau achsnah → rot Rand', 10, h - 10);
+    }
+  });
+  ia.addEventListener('input', () => m.draw()); io.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Abbildungsfehler ---------- */
+(() => {
+  const c = $('#cv-li7'), im = $('#li7-m'), is = $('#li7-s');
+  const LAB = { dist: 'Verzeichnung k', feld: 'Sensorposition', koma: 'Feldwinkel', astig: 'Fokusposition' };
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), mode = im.value, s = +is.value; $('#li7-l').textContent = LAB[mode]; $('#li7-s-o').textContent = nf(s, 2);
+      const S = Math.min(w, h) * 0.86, ox = (w - S) / 2, oy = (h - S) / 2 + 8, cx = w / 2, cy = oy + S / 2;
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left';
+      if (mode === 'dist') {
+        const k = 0.3 * s, map = (x, y) => { const r2 = x * x + y * y, q = 1 + k * r2; return [cx + x * q * S / 2.4, cy - y * q * S / 2.4]; };
+        ctx.strokeStyle = rgba(tok('--muted'), 0.4); ctx.lineWidth = 1; for (let i = -4; i <= 4; i++) { const v = i / 4; ctx.beginPath(); ctx.moveTo(cx + v * S / 2.4, cy - S / 2.4); ctx.lineTo(cx + v * S / 2.4, cy + S / 2.4); ctx.moveTo(cx - S / 2.4, cy - v * S / 2.4); ctx.lineTo(cx + S / 2.4, cy - v * S / 2.4); ctx.stroke(); }
+        ctx.strokeStyle = tok('--accent'); ctx.lineWidth = 1.8;
+        for (let i = -4; i <= 4; i++) { const v = i / 4; for (const vert of [0, 1]) { ctx.beginPath(); for (let j = 0; j <= 40; j++) { const u = -1 + j / 20, p = vert ? map(v, u) : map(u, v); j ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); } }
+        ctx.fillStyle = tok('--fg'); ctx.fillText(Math.abs(s) < 0.02 ? 'keine Verzeichnung' : s < 0 ? 'tonnenförmig' : 'kissenförmig', 10, 18);
+      } else if (mode === 'feld') {
+        const pos = (s + 1) / 2; // Sensor von der Mitte (0) bis zum Rand (1) scharf
+        for (let i = -4; i <= 4; i++) for (let j = -3; j <= 3; j++) { const x = i / 4, y = j / 3 * 0.75, r2 = (x * x + y * y) / 1.56, blur = 2 + 26 * Math.abs(r2 - pos * 0.9);
+          const g = ctx.createRadialGradient(cx + x * S / 2.2, cy - y * S / 2.2, 0, cx + x * S / 2.2, cy - y * S / 2.2, blur); g.addColorStop(0, rgba(tok('--accent'), Math.min(1, 6 / blur))); g.addColorStop(1, rgba(tok('--accent'), 0));
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx + x * S / 2.2, cy - y * S / 2.2, blur, 0, 2 * Math.PI); ctx.fill(); }
+        ctx.fillStyle = tok('--fg'); ctx.fillText(pos < 0.1 ? 'Sensor im Mittenfokus: Rand unscharf' : pos > 0.85 ? 'Sensor im Randfokus: Mitte unscharf' : 'scharfer Ring, Mitte und Rand unscharf', 10, 18);
+      } else if (mode === 'koma') {
+        const a = (s + 1) / 2, k = 6 + 60 * a;
+        ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(cx - S / 2, cy); ctx.lineTo(cx + S / 2, cy); ctx.moveTo(cx, cy - S / 2); ctx.lineTo(cx, cy + S / 2); ctx.stroke();
+        for (let ri = 1; ri <= 8; ri++) { const rho = ri / 8; for (let p = 0; p < 48; p++) { const ph = p / 48 * 2 * Math.PI, x = k * rho * rho * (2 + Math.cos(2 * ph)) - k, y = k * rho * rho * Math.sin(2 * ph); ctx.fillStyle = `rgba(${Math.round(60 + 190 * rho)},${Math.round(90 - 40 * rho)},${Math.round(220 - 160 * rho)},0.8)`; ctx.beginPath(); ctx.arc(cx + x, cy - y, 1.8, 0, 2 * Math.PI); ctx.fill(); } }
+        ctx.fillStyle = tok('--fg'); ctx.fillText('Lichtfleck eines Punkts außerhalb der Achse', 10, 18);
+        ctx.fillStyle = tok('--muted'); ctx.font = `12px ${DISP}`; ctx.fillText('Farbe: Pupillenmitte blau → Pupillenrand rot', 10, h - 10);
+      } else {
+        const z = s, ax = Math.abs(z + 0.5), ay = Math.abs(z - 0.5), R = S * 0.32;
+        ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(cx - S / 2, cy); ctx.lineTo(cx + S / 2, cy); ctx.moveTo(cx, cy - S / 2); ctx.lineTo(cx, cy + S / 2); ctx.stroke();
+        for (let ri = 1; ri <= 8; ri++) for (let p = 0; p < 48; p++) { const ph = p / 48 * 2 * Math.PI, rho = ri / 8; ctx.fillStyle = rgba(tok('--accent'), 0.8); ctx.beginPath(); ctx.arc(cx + R * rho * ax * Math.cos(ph), cy - R * rho * ay * Math.sin(ph), 1.8, 0, 2 * Math.PI); ctx.fill(); }
+        ctx.fillStyle = tok('--fg'); ctx.fillText(Math.abs(z + 0.5) < 0.05 ? 'senkrechte Brennlinie' : Math.abs(z - 0.5) < 0.05 ? 'waagrechte Brennlinie' : Math.abs(z) < 0.05 ? 'Kreis kleinster Verwirrung' : 'elliptischer Fleck', 10, 18);
+      }
+    }
+  });
+  im.addEventListener('change', () => { is.value = im.value === 'dist' ? -0.6 : im.value === 'astig' ? 0.5 : 0.2; m.draw(); }); is.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
+<script>
+/* ---------- Chromatische Aberration ---------- */
+(() => {
+  const c = $('#cv-li6'), is = $('#li6-s'), F0 = 100, LF = 486, LD = 587, LC = 656;
+  const n1 = GLASS.bk7, n2 = GLASS.sf10, V = n => (n(LD) - 1) / (n(LF) - n(LC)), V1 = V(n1), V2 = V(n2), D = 1 / F0;
+  const D1 = D * V1 / (V1 - V2), D2 = -D * V2 / (V1 - V2);
+  const fE = l => 1 / (D * (n1(l) - 1) / (n1(LD) - 1)), fA = l => 1 / (D1 * (n1(l) - 1) / (n1(LD) - 1) + D2 * (n2(l) - 1) / (n2(LD) - 1));
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), ach = is.value === 'a', fl = ach ? fA : fE, narrow = w < 560;
+      const sh = h * 0.55, sc = (w - 40) / 140, lx = 20 + 10 * sc, cy = sh * 0.5, X = x => lx + x * sc, Y = y => cy - y * sc * 1.2;
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      ctx.fillStyle = rgba(tok('--elec'), 0.25); ctx.strokeStyle = tok('--elec'); ctx.beginPath(); ctx.ellipse(X(0), cy, 6, 18 * sc * 1.2, 0, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      if (ach) { ctx.fillStyle = rgba(tok('--hole'), 0.25); ctx.fillRect(X(0) + 5, cy - 18 * sc * 1.2, 7, 36 * sc * 1.2); }
+      const cols = [[486, 'blau'], [587, 'grün'], [656, 'rot']];
+      // Zoom-Fenster um den Fokus
+      const zx0 = X(95), zw = Math.min(w * 0.36, 220), zx = w - zw - 8, zy = 8, zh = sh - 16, zf0 = F0 - 2.5, zf1 = F0 + 2.5, ZX = x => zx + (x - zf0) / (zf1 - zf0) * zw, ZY = y => zy + zh / 2 - y * zh / 1.2;
+      for (const [l] of cols) { const f = fl(l); ctx.strokeStyle = wlcol(l === 587 ? 545 : l, 0.85); ctx.lineWidth = 1.5;
+        for (const y0 of [-15, 15]) { ctx.beginPath(); ctx.moveTo(0, Y(y0)); ctx.lineTo(X(0), Y(y0)); ctx.lineTo(X(F0 + 30), Y(y0 - y0 / f * (F0 + 30))); ctx.stroke(); } }
+      ctx.fillStyle = tok('--surface'); ctx.strokeStyle = tok('--rule'); ctx.fillRect(zx, zy, zw, zh); ctx.strokeRect(zx, zy, zw, zh);
+      ctx.save(); ctx.beginPath(); ctx.rect(zx, zy, zw, zh); ctx.clip(); ctx.strokeStyle = tok('--grid'); ctx.beginPath(); ctx.moveTo(zx, ZY(0)); ctx.lineTo(zx + zw, ZY(0)); ctx.stroke();
+      for (const [l] of cols) { const f = fl(l); ctx.strokeStyle = wlcol(l === 587 ? 545 : l, 0.95); ctx.lineWidth = 2; for (const y0 of [-15, 15]) { const yy = x => y0 - y0 / f * x; ctx.beginPath(); ctx.moveTo(ZX(zf0), ZY(yy(zf0))); ctx.lineTo(ZX(zf1), ZY(yy(zf1))); ctx.stroke(); } }
+      ctx.restore(); ctx.fillStyle = tok('--muted'); ctx.font = `11px ${DISP}`; ctx.textAlign = 'center'; ctx.fillText('Fokusbereich ±2,5 mm (vergrößert)', zx + zw / 2, zy + zh - 6);
+      ctx.strokeStyle = tok('--rule'); ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(X(F0), cy); ctx.lineTo(zx, zy + zh / 2); ctx.stroke(); ctx.setLineDash([]);
+      // f(λ)
+      const f = frame(ctx, 0, sh + 4, w, h - sh - 4, { x0: 420, x1: 700, y0: -2.2, y1: 1.2, xt: [450, 500, 550, 600, 650, 700], yt: [-2, -1, 0, 1], yf: v => (v > 0 ? '+' : '') + nf(v), xl: 'Wellenlänge (nm)', yl: 'f − 100 mm', l: 50, t: 20 });
+      clipBox(ctx, f);
+      for (let l = 420; l < 700; l += 5) { ctx.fillStyle = wlcol(l, 0.12); ctx.fillRect(f.X(l), f.by, f.X(l + 5) - f.X(l) + 0.5, f.bh); }
+      for (const [fn, lab, on] of [[fE, 'Einzellinse', !ach], [fA, 'Achromat', ach]]) { ctx.strokeStyle = on ? tok('--fg') : rgba(tok('--muted'), 0.6); ctx.lineWidth = on ? 2.4 : 1.3; ctx.beginPath(); for (let l = 420; l <= 700; l += 2) { const p = [f.X(l), f.Y(fn(l) - F0)]; l > 420 ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke(); }
+      ctx.restore();
+      ctx.font = `12.5px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg'); ctx.fillText(`f(rot) − f(blau) = ${nf(fl(LC) - fl(LF), 2)} mm`, 10, sh + 18);
+    }
+  });
+  is.addEventListener('change', () => m.draw()); m.draw();
+})();
+</script>
+</body>
+</html>

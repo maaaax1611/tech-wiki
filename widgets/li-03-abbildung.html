@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bildkonstruktion an der dünnen Linse</title>
+<!-- Erzeugt von build.py aus src/figures/li-03-abbildung.html. Nicht von Hand bearbeiten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'canvas', 'svg'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/li.css">
+<script>try{var p=new URLSearchParams(location.search),t=p.get("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(p.get("frame")==="0")document.documentElement.classList.add("noframe");}catch(e){}</script>
+</head>
+<body>
+<main class="widget">
+<figure class="fig">
+<canvas aria-label="Eine dünne Linse auf der optischen Achse, links ein Gegenstandspfeil. Drei Konstruktionsstrahlen, Parallelstrahl, Mittelpunktstrahl und Brennpunktstrahl, schneiden sich im Bildpunkt. Je nach Gegenstandsweite entsteht ein reelles, umgekehrtes oder ein virtuelles, aufrechtes Bild." class="c-li3" id="cv-li3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li3-g">Gegenstandsweite g</label><output id="li3-g-o"></output></div><input id="li3-g" max="200" min="10" step="1" type="range" value="90"/></div>
+<div class="ctrl"><div class="lab"><label for="li3-f">Brennweite f</label><output id="li3-f-o"></output></div><input id="li3-f" max="60" min="-60" step="1" type="range" value="40"/></div>
+</div>
+<figcaption><b>Abb. 3</b> Bildkonstruktion mit drei Strahlen: (1) Der <b>Parallelstrahl</b> geht hinter der Linse durch den Brennpunkt F′, (2) der <b>Mittelpunktstrahl</b> läuft ungebrochen, (3) der <b>Brennpunktstrahl</b> durch F verläuft dahinter parallel; zwei reichen. Es gilt die Abbildungsgleichung \(\frac{1}{f} = \frac{1}{g} + \frac{1}{b}\) mit dem Abbildungsmaßstab \(\beta = B/G = -b/g\). Für g &lt; f (oder bei Zerstreuungslinsen) laufen die Strahlen hinter der Linse auseinander, ihre Rückverlängerungen (gestrichelt) ergeben ein virtuelles Bild.</figcaption>
+</figure>
+</main>
+<script src="../assets/ui.js"></script>
+<script src="../assets/li.js"></script>
+<script>
+/* ---------- Abbildung ---------- */
+(() => {
+  const c = $('#cv-li3'), ig = $('#li3-g'), iff = $('#li3-f'), G = 20;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), g = +ig.value; let f = +iff.value; if (Math.abs(f) < 5) f = f < 0 ? -5 : 5;
+      $('#li3-g-o').textContent = `${g} mm`; $('#li3-f-o').textContent = `${f} mm`;
+      const b = Math.abs(g - f) < 1e-9 ? Infinity : 1 / (1 / f - 1 / g), B = isFinite(b) ? -G * b / g : NaN;
+      const sc = Math.min(w / 460, h / 90), cx = w * 0.5, cy = h * 0.55, X = x => cx + x * sc, Y = y => cy - y * sc;
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      // Linse
+      ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 2.5; const lh = Math.min(h * 0.44, 46 * sc); ctx.beginPath(); ctx.moveTo(X(0), cy - lh); ctx.lineTo(X(0), cy + lh); ctx.stroke();
+      const tip = (y, up) => { ctx.beginPath(); if (f > 0) { ctx.moveTo(X(0) - 6, y + (up ? 8 : -8)); ctx.lineTo(X(0), y); ctx.lineTo(X(0) + 6, y + (up ? 8 : -8)); } else { ctx.moveTo(X(0) - 6, y + (up ? -8 : 8)); ctx.lineTo(X(0), y); ctx.lineTo(X(0) + 6, y + (up ? -8 : 8)); } ctx.stroke(); };
+      tip(cy - lh, true); tip(cy + lh, false);
+      for (const [x, lab] of [[-f, f > 0 ? 'F' : "F'"], [f, f > 0 ? "F'" : 'F'], [-2 * f, ''], [2 * f, '']]) { if (X(x) < 0 || X(x) > w) continue; ctx.fillStyle = lab ? tok('--fg') : tok('--muted'); ctx.beginPath(); ctx.arc(X(x), cy, lab ? 4 : 2.5, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(lab || '2f', X(x), cy + 16); }
+      // Gegenstand
+      arrow(ctx, X(-g), Y(0), X(-g), Y(G), tok('--bin2'), 3, 9);
+      const O = [-g, G];
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+      const ray = (pts, col, dashFrom) => { ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke(); };
+      const far = 2000, dashed = (a, bb, col) => { ctx.setLineDash([5, 4]); ctx.strokeStyle = rgba(col, 0.55); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(bb[0]), Y(bb[1])); ctx.stroke(); ctx.setLineDash([]); };
+      const cols = [tok('--hole'), tok('--accent'), tok('--bin1')];
+      // (1) Parallelstrahl: nach der Linse Steigung −G/f
+      const s1 = -G / f; ray([O, [0, G], [far, G + s1 * far]], cols[0]);
+      // (2) Mittelpunktstrahl
+      ray([O, [0, 0], [far, -G / g * far]], cols[1]);
+      // (3) Brennpunktstrahl: zielt auf F (bei −f), trifft Linse bei Höhe y3, dahinter parallel
+      const y3b = -G * f / (g - f); if (isFinite(y3b) && Math.abs(y3b) < 200) ray([O, [0, y3b], [far, y3b]], cols[2]);
+      if (isFinite(b) && b < 0) { dashed([0, G], [b, B], cols[0]); dashed([0, 0], [b, B], cols[1]); if (Math.abs(y3b) < 200) dashed([0, y3b], [b, B], cols[2]); }
+      ctx.restore();
+      if (isFinite(b) && Math.abs(b) < 1000) { ctx.save(); if (b < 0) ctx.globalAlpha = 0.55; arrow(ctx, X(b), Y(0), X(b), Y(B), tok('--elec'), 3, 9); ctx.restore(); }
+      ctx.font = `600 13px ${DISP}`; ctx.textAlign = 'left';
+      let kind = 'Bild im Unendlichen (g = f)'; if (isFinite(b)) kind = `${b > 0 ? 'reell' : 'virtuell'}, ${B / G < 0 ? 'umgekehrt' : 'aufrecht'}, ${Math.abs(B / G) > 1 ? 'vergrößert' : 'verkleinert'}`;
+      ctx.fillStyle = isFinite(b) && b > 0 ? tok('--accent') : tok('--hole'); ctx.fillText(kind, 10, 18);
+      ctx.font = `12.5px ${MONO}`; ctx.fillStyle = tok('--fg'); ctx.fillText(isFinite(b) ? `b = ${nf(b, 1)} mm   β = B/G = ${nf(B / G, 2)}` : 'b = ∞', 10, 36);
+    }
+  });
+  [ig, iff].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+</body>
+</html>

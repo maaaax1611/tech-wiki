@@ -55,7 +55,7 @@ Formeln und Schriften werden von cdnjs bzw. Google Fonts geladen; ohne Internet 
 
 ## Widgets
 
-Jede Abbildung liegt zusätzlich einzeln unter `widgets/<slug>.html`. Die vollständige Liste mit fertigen Einbettungs-Schnipseln steht auf der Startseite; `manifest.json` enthält dieselben Daten. Präfixe: `et-` E-Technik, `la-` Lineare Algebra, `gl-` Vom Photon zum Bild, `rk-` Rekonstruktion, `pc-` Photon Counting, `wo-` Wellen und Interferenz, `bg-` Beugung und Auflösung, `gi-` Gitter, Interferometrie, Spektroskopie, `po-` Polarisation, `ls-` Laser, `so-` Strahlenoptik.
+Jede Abbildung liegt zusätzlich einzeln unter `widgets/<slug>.html`. Die vollständige Liste mit fertigen Einbettungs-Schnipseln steht auf der Startseite; `manifest.json` enthält dieselben Daten. Präfixe: `et-` E-Technik, `la-` Lineare Algebra, `gl-` Vom Photon zum Bild, `rk-` Rekonstruktion, `pc-` Photon Counting, `wo-` Wellen und Interferenz, `bg-` Beugung und Auflösung, `gi-` Gitter, Interferometrie, Spektroskopie, `po-` Polarisation, `ls-` Laser, `so-` Strahlenoptik, `li-` Linsen und Abbildung.
 
 ## Abbildungen ändern
 

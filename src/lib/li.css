@@ -1,0 +1,7 @@
+/* Zusatzstile der Seite physik/linsen-abbildung (nur, was page.css nicht schon enthält). */
+.c-li1 { aspect-ratio: 2.2 / 1; } .c-li2 { aspect-ratio: 2 / 1; } .c-li3 { aspect-ratio: 2 / 1; } .c-li4 { aspect-ratio: 2.3 / 1; }
+.c-li5 { aspect-ratio: 2.2 / 1; } .c-li6 { aspect-ratio: 2 / 1; } .c-li7 { aspect-ratio: 2 / 1; } .c-li8 { aspect-ratio: 2.6 / 1; }
+@media (max-width: 560px) {
+  .c-li1 { aspect-ratio: 1 / 1; } .c-li2 { aspect-ratio: 1 / 1; } .c-li3 { aspect-ratio: 1 / 1; } .c-li4 { aspect-ratio: 1 / 1; }
+  .c-li5 { aspect-ratio: 1 / 1; } .c-li6 { aspect-ratio: 0.75 / 1; } .c-li7 { aspect-ratio: 0.9 / 1; } .c-li8 { aspect-ratio: 1.6 / 1; }
+}
