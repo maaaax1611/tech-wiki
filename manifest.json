@@ -2448,6 +2448,13 @@
    "height": 640
   },
   {
+   "slug": "li-08-strahlensatz",
+   "page": "linsen-abbildung",
+   "title": "Herleitung der Abbildungsgleichung mit dem Strahlensatz",
+   "interactive": true,
+   "height": 640
+  },
+  {
    "slug": "li-04-linsensystem",
    "page": "linsen-abbildung",
    "title": "System aus zwei dünnen Linsen",

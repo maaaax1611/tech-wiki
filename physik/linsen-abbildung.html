@@ -128,7 +128,37 @@ f = \frac{r}{2}
 <li>Der <strong>Mittelpunktstrahl</strong> durch die Linsenmitte bleibt unabgelenkt.</li>
 <li>Der <strong>Brennpunktstrahl</strong> durch den vorderen Brennpunkt F läuft hinter der Linse parallel zur Achse.</li>
 </ol>
-<p>Aus ähnlichen Dreiecken folgt <span class="arithmatex">\(\frac{B}{G} = \frac{b}{g}\)</span> und <span class="arithmatex">\(\frac{B}{G} = \frac{b-f}{f} = \frac{b}{f} - 1\)</span>. Gleichsetzen und durch b teilen ergibt die <strong>Abbildungsgleichung</strong>:</p>
+<figure class="fig">
+<canvas aria-label="Eine dünne Linse auf der optischen Achse, links ein Gegenstandspfeil. Drei Konstruktionsstrahlen, Parallelstrahl, Mittelpunktstrahl und Brennpunktstrahl, schneiden sich im Bildpunkt. Je nach Gegenstandsweite entsteht ein reelles, umgekehrtes oder ein virtuelles, aufrechtes Bild." class="c-li3" id="cv-li3" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li3-g">Gegenstandsweite g</label><output id="li3-g-o"></output></div><input id="li3-g" max="200" min="10" step="1" type="range" value="90"/></div>
+<div class="ctrl"><div class="lab"><label for="li3-f">Brennweite f</label><output id="li3-f-o"></output></div><input id="li3-f" max="60" min="-60" step="1" type="range" value="40"/></div>
+</div>
+<figcaption><b>Abb. 3</b> Bildkonstruktion mit drei Strahlen: (1) Der <b>Parallelstrahl</b> geht hinter der Linse durch den Brennpunkt F′, (2) der <b>Mittelpunktstrahl</b> läuft ungebrochen, (3) der <b>Brennpunktstrahl</b> durch F verläuft dahinter parallel; zwei reichen. Es gilt die Abbildungsgleichung \(\frac{1}{f} = \frac{1}{g} + \frac{1}{b}\) mit dem Abbildungsmaßstab \(\beta = B/G = -b/g\). Für g &lt; f (oder bei Zerstreuungslinsen) laufen die Strahlen hinter der Linse auseinander, ihre Rückverlängerungen (gestrichelt) ergeben ein virtuelles Bild.</figcaption>
+</figure>
+<h3>Herleitung der Abbildungsgleichung</h3>
+<p>Die Abbildungsgleichung folgt aus zwei Paaren ähnlicher Dreiecke. Beide Paare haben einen gemeinsamen Scheitel, an dem sich zwei Geraden kreuzen; das ist genau die Situation des Strahlensatzes. G und B sind hier Beträge; dass das Bild auf dem Kopf steht, drückt später das Minus in β = −b/g aus.</p>
+<p><strong>Paar 1, am Mittelpunktstrahl.</strong> Der Strahl von der Pfeilspitze durch die Linsenmitte O läuft geradeaus bis zur Bildspitze. Vor der Linse bilden Gegenstand, Achse und Strahl ein rechtwinkliges Dreieck mit den Katheten g (auf der Achse) und G. Hinter der Linse bilden Bild, Achse und Strahl eines mit b und B. Der Scheitel beider Dreiecke ist O, also:</p>
+<div class="eq">\[
+\frac{B}{G} = \frac{b}{g}
+\]</div>
+<p><strong>Paar 2, am Parallelstrahl.</strong> Der Strahl läuft parallel zur Achse in der Höhe G zur Linse und dann durch F′ zur Bildspitze. Zwischen Linse und F′ bildet er mit Linse und Achse ein Dreieck mit den Katheten G (an der Linse) und f. Hinter F′ bildet er mit Achse und Bild eines mit b − f und B. Der Scheitel beider Dreiecke ist F′, also:</p>
+<div class="eq">\[
+\frac{B}{G} = \frac{b-f}{f} = \frac{b}{f} - 1
+\]</div>
+<figure class="fig">
+<canvas aria-label="Bildkonstruktion an einer Sammellinse, in der jeweils ein Paar ähnlicher Dreiecke farbig hervorgehoben ist. Paar 1 liegt am Mittelpunktstrahl mit dem gemeinsamen Scheitel in der Linsenmitte, Paar 2 am Parallelstrahl mit dem gemeinsamen Scheitel im Brennpunkt F′. Die Seitenlängen g, G, b, B, f und b minus f sind beschriftet." class="c-li8" id="cv-li8" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li8-p">Dreieckspaar</label></div><select id="li8-p"><option value="1">1: am Mittelpunktstrahl</option><option value="2">2: am Parallelstrahl</option></select></div>
+<div class="ctrl"><div class="lab"><label for="li8-g">Gegenstandsweite g</label><output id="li8-g-o"></output></div><input id="li8-g" max="160" min="55" step="1" type="range" value="100"/></div>
+</div>
+<figcaption><b>Abb. 4</b> <b>Paar 1:</b> Der Mittelpunktstrahl geht ungebrochen durch die Linsenmitte O. Links bildet er mit Achse und Gegenstand ein rechtwinkliges Dreieck mit den Katheten g und G, rechts mit Achse und Bild eines mit b und B. Beide haben den Scheitel O gemeinsam (Scheitelwinkel), also gilt nach dem Strahlensatz \(B/G = b/g\). <b>Paar 2:</b> Der Parallelstrahl trifft die Linse in der Höhe G und läuft durch F′. Vor F′ bildet er mit Linse und Achse ein Dreieck mit den Katheten f und G, hinter F′ mit Achse und Bild eines mit b − f und B. Gemeinsamer Scheitel ist F′, also \(B/G = (b-f)/f\).</figcaption>
+</figure>
+<p><strong>Gleichsetzen.</strong> Beide Ausdrücke beschreiben dasselbe Verhältnis B/G:</p>
+<div class="eq">\[
+\frac{b}{g} = \frac{b}{f} - 1 \quad \Big| : b \qquad \Rightarrow \qquad \frac{1}{g} = \frac{1}{f} - \frac{1}{b}
+\]</div>
+<p>Umgestellt ergibt das die <strong>Abbildungsgleichung</strong>:</p>
 <div class="eq">\[
 \frac{1}{f} = \frac{1}{g} + \frac{1}{b}
 \]</div>
@@ -140,14 +170,6 @@ f = \frac{r}{2}
 <div class="eq">\[
 x\,x' = f^2
 \]</div>
-<figure class="fig">
-<canvas aria-label="Eine dünne Linse auf der optischen Achse, links ein Gegenstandspfeil. Drei Konstruktionsstrahlen, Parallelstrahl, Mittelpunktstrahl und Brennpunktstrahl, schneiden sich im Bildpunkt. Je nach Gegenstandsweite entsteht ein reelles, umgekehrtes oder ein virtuelles, aufrechtes Bild." class="c-li3" id="cv-li3" role="img"></canvas>
-<div class="ctrls">
-<div class="ctrl"><div class="lab"><label for="li3-g">Gegenstandsweite g</label><output id="li3-g-o"></output></div><input id="li3-g" max="200" min="10" step="1" type="range" value="90"/></div>
-<div class="ctrl"><div class="lab"><label for="li3-f">Brennweite f</label><output id="li3-f-o"></output></div><input id="li3-f" max="60" min="-60" step="1" type="range" value="40"/></div>
-</div>
-<figcaption><b>Abb. 3</b> Bildkonstruktion mit drei Strahlen: (1) Der <b>Parallelstrahl</b> geht hinter der Linse durch den Brennpunkt F′, (2) der <b>Mittelpunktstrahl</b> läuft ungebrochen, (3) der <b>Brennpunktstrahl</b> durch F verläuft dahinter parallel; zwei reichen. Es gilt die Abbildungsgleichung \(\frac{1}{f} = \frac{1}{g} + \frac{1}{b}\) mit dem Abbildungsmaßstab \(\beta = B/G = -b/g\). Für g &lt; f (oder bei Zerstreuungslinsen) laufen die Strahlen hinter der Linse auseinander, ihre Rückverlängerungen (gestrichelt) ergeben ein virtuelles Bild.</figcaption>
-</figure>
 <h3>Brechkraft</h3>
 <p>Die <strong>Brechkraft</strong> einer Linse ist der Kehrwert der Brennweite, gemessen in Dioptrien:</p>
 <div class="eq">\[
@@ -178,7 +200,7 @@ D_{ges} = D_1 + D_2 + \dots + D_n \qquad \Leftrightarrow \qquad \frac{1}{f_{ges}
 <div class="ctrl"><div class="lab"><label for="li4-2">f₂</label><output id="li4-2-o"></output></div><input id="li4-2" max="150" min="-150" step="1" type="range" value="60"/></div>
 <div class="ctrl"><div class="lab"><label for="li4-d">Abstand d</label><output id="li4-d-o"></output></div><input id="li4-d" max="250" min="0" step="1" type="range" value="40"/></div>
 </div>
-<figcaption><b>Abb. 4</b> Paraxiale Strahlen durch zwei dünne Linsen. Das System wirkt wie eine einzige Linse mit der effektiven Brennweite \(\frac{1}{f_s} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}\); ihre Lage (Hauptebene, gestrichelt) liegt um \(f_s\) vor dem Systembrennpunkt. Für d = 0 addieren sich die Brechkräfte. Eine Sammel- und eine Zerstreuungslinse mit gleichem |f| ergeben für 0 &lt; d &lt; f immer eine Sammellinse, \(f_s = f^2/d\). Für d = f₁ + f₂ verlassen parallele Strahlen das System wieder parallel (Fernrohr, \(f_s = \infty\)).</figcaption>
+<figcaption><b>Abb. 5</b> Paraxiale Strahlen durch zwei dünne Linsen. Das System wirkt wie eine einzige Linse mit der effektiven Brennweite \(\frac{1}{f_s} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}\); ihre Lage (Hauptebene, gestrichelt) liegt um \(f_s\) vor dem Systembrennpunkt. Für d = 0 addieren sich die Brechkräfte. Eine Sammel- und eine Zerstreuungslinse mit gleichem |f| ergeben für 0 &lt; d &lt; f immer eine Sammellinse, \(f_s = f^2/d\). Für d = f₁ + f₂ verlassen parallele Strahlen das System wieder parallel (Fernrohr, \(f_s = \infty\)).</figcaption>
 </figure>
 </section>
 <section id="fehler">
@@ -206,7 +228,7 @@ D_{ges} = D_1 + D_2 + \dots + D_n \qquad \Leftrightarrow \qquad \frac{1}{f_{ges}
 <div class="ctrl"><div class="lab"><label for="li5-a">Blendenöffnung (Strahlhöhe)</label><output id="li5-a-o"></output></div><input id="li5-a" max="22" min="2" step="0.5" type="range" value="18"/></div>
 <div class="ctrl"><div class="lab"><label for="li5-o">Linse</label></div><select id="li5-o"><option value="c">plankonvex, gewölbte Seite zum Licht</option><option value="p">plankonvex, plane Seite zum Licht</option><option value="a">asphärisch (ideal)</option></select></div>
 </div>
-<figcaption><b>Abb. 5</b> Exakt berechneter Strahlengang (Snellius an jeder Fläche) durch eine plankonvexe Linse aus BK7 mit R = 50 mm. Weil die Fläche kugelförmig ist, werden Randstrahlen stärker gebrochen als achsnahe: Es gibt keinen perfekten Brennpunkt, auch nicht für achsparallele Strahlen. Das liegt an der Geometrie, nicht am Material. Abhilfe: abblenden (weniger Licht), die günstigere Orientierung, Kombinationen aus Sammel- und Zerstreuungslinsen oder asphärische Linsen.</figcaption>
+<figcaption><b>Abb. 6</b> Exakt berechneter Strahlengang (Snellius an jeder Fläche) durch eine plankonvexe Linse aus BK7 mit R = 50 mm. Weil die Fläche kugelförmig ist, werden Randstrahlen stärker gebrochen als achsnahe: Es gibt keinen perfekten Brennpunkt, auch nicht für achsparallele Strahlen. Das liegt an der Geometrie, nicht am Material. Abhilfe: abblenden (weniger Licht), die günstigere Orientierung, Kombinationen aus Sammel- und Zerstreuungslinsen oder asphärische Linsen.</figcaption>
 </figure>
 <h3>Weitere Fehler</h3>
 <ul class="tight">
@@ -221,7 +243,7 @@ D_{ges} = D_1 + D_2 + \dots + D_n \qquad \Leftrightarrow \qquad \frac{1}{f_{ges}
 <div class="ctrl"><div class="lab"><label for="li7-m">Fehler</label></div><select id="li7-m"><option value="dist">Verzeichnung</option><option value="feld">Bildfeldwölbung</option><option value="koma">Koma</option><option value="astig">Astigmatismus</option></select></div>
 <div class="ctrl"><div class="lab"><label for="li7-s" id="li7-l">Stärke</label><output id="li7-s-o"></output></div><input id="li7-s" max="1" min="-1" step="0.01" type="range" value="-0.6"/></div>
 </div>
-<figcaption><b>Abb. 6</b> Schematische Darstellungen. <b>Verzeichnung:</b> Der Abbildungsmaßstab ändert sich mit dem Abstand zur Bildmitte, gerade Linien werden tonnen- oder kissenförmig gebogen; das Bild ist scharf, aber geometrisch falsch. <b>Bildfeldwölbung:</b> Eine Ebene wird auf eine gekrümmte Fläche abgebildet, auf einem ebenen Sensor ist nur die Mitte oder ein Ring scharf. <b>Koma:</b> sphärische Aberration bei schrägem Lichteinfall, der Lichtfleck wird kometenförmig. <b>Astigmatismus:</b> unterschiedliche Brechkraft in x- und y-Richtung, statt eines Punkts entstehen zwei zueinander senkrechte Brennlinien.</figcaption>
+<figcaption><b>Abb. 7</b> Schematische Darstellungen. <b>Verzeichnung:</b> Der Abbildungsmaßstab ändert sich mit dem Abstand zur Bildmitte, gerade Linien werden tonnen- oder kissenförmig gebogen; das Bild ist scharf, aber geometrisch falsch. <b>Bildfeldwölbung:</b> Eine Ebene wird auf eine gekrümmte Fläche abgebildet, auf einem ebenen Sensor ist nur die Mitte oder ein Ring scharf. <b>Koma:</b> sphärische Aberration bei schrägem Lichteinfall, der Lichtfleck wird kometenförmig. <b>Astigmatismus:</b> unterschiedliche Brechkraft in x- und y-Richtung, statt eines Punkts entstehen zwei zueinander senkrechte Brennlinien.</figcaption>
 </figure>
 <h3>Chromatische Aberration</h3>
 <p>Wegen der Dispersion n(λ) des Linsenmaterials hat jede Farbe eine eigene Brennweite, es gibt keinen gemeinsamen Brennpunkt. Ein <strong>Achromat</strong> behebt das weitgehend: eine gekittete Kombination aus Sammel- und Zerstreuungslinse mit unterschiedlichen Brechungsindizes und Dispersionen, sodass sich die Farbfehler gegenseitig ausgleichen.</p>
@@ -230,7 +252,7 @@ D_{ges} = D_1 + D_2 + \dots + D_n \qquad \Leftrightarrow \qquad \frac{1}{f_{ges}
 <div class="ctrls">
 <div class="ctrl"><div class="lab"><label for="li6-s">Optik</label></div><select id="li6-s"><option value="e">Einzellinse (BK7)</option><option value="a">Achromat (BK7 + SF10, gekittet)</option></select></div>
 </div>
-<figcaption><b>Abb. 7</b> Wegen der Dispersion n(λ) des Glases hat eine Einzellinse für jede Farbe eine andere Brennweite: Blau wird stärker gebrochen und kommt früher in den Fokus als Rot. Ein <b>Achromat</b> kittet eine Sammellinse aus Kronglas mit einer schwächeren Zerstreuungslinse aus Flintglas (stärkere Dispersion). Die Brechkräfte sind so gewählt, dass Rot (656 nm) und Blau (486 nm) denselben Fokus haben; übrig bleibt ein kleines sekundäres Spektrum. Brennweite 100 mm, Ausschnitt um den Fokus stark vergrößert.</figcaption>
+<figcaption><b>Abb. 8</b> Wegen der Dispersion n(λ) des Glases hat eine Einzellinse für jede Farbe eine andere Brennweite: Blau wird stärker gebrochen und kommt früher in den Fokus als Rot. Ein <b>Achromat</b> kittet eine Sammellinse aus Kronglas mit einer schwächeren Zerstreuungslinse aus Flintglas (stärkere Dispersion). Die Brechkräfte sind so gewählt, dass Rot (656 nm) und Blau (486 nm) denselben Fokus haben; übrig bleibt ein kleines sekundäres Spektrum. Brennweite 100 mm, Ausschnitt um den Fokus stark vergrößert.</figcaption>
 </figure>
 </section>
 <section id="formeln">
@@ -384,6 +406,38 @@ D_{ges} = D_1 + D_2 + \dots + D_n \qquad \Leftrightarrow \qquad \frac{1}{f_{ges}
     }
   });
   [ig, iff].forEach(i => i.addEventListener('input', () => m.draw())); m.draw();
+})();
+</script>
+<script>
+/* ---------- Strahlensatz ---------- */
+(() => {
+  const c = $('#cv-li8'), ip = $('#li8-p'), ig = $('#li8-g'), f = 40, G = 22;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), g = +ig.value, pair = ip.value; $('#li8-g-o').textContent = `${g} mm`;
+      const b = 1 / (1 / f - 1 / g), B = G * b / g; // Betrag der Bildgröße, Bild liegt unter der Achse
+      const span = g + b + 30, sc = Math.min((w - 30) / span, (h - 50) / (G + B + 10)), cx = 15 + (g + 12) * sc, cy = 26 + (h - 46 - (G + B) * sc) / 2 + G * sc, X = x => cx + x * sc, Y = y => cy - y * sc;
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(0), Y(G + 6)); ctx.lineTo(X(0), Y(-B - 6)); ctx.stroke();
+      const tri = (pts, col) => { ctx.fillStyle = rgba(col, 0.28); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+      const lab = (x, y, t, col, al = 'center') => { ctx.fillStyle = col; ctx.font = `600 13px ${MONO}`; ctx.textAlign = al; ctx.fillText(t, X(x), Y(y)); };
+      const cA = tok('--accent'), cB = tok('--hole');
+      if (pair === '1') { tri([[-g, 0], [-g, G], [0, 0]], cA); tri([[0, 0], [b, 0], [b, -B]], cB);
+        lab(-g / 2, -4.5, 'g', cA);
+        lab(-g - 2.5, G / 2, 'G', cA, 'right'); lab(b / 2, 2.2, 'b', cB); lab(b + 2.5, -B / 2, 'B', cB, 'left'); lab(0, 3, 'O', tok('--fg')); }
+      else { tri([[0, 0], [0, G], [f, 0]], cA); tri([[f, 0], [b, 0], [b, -B]], cB);
+        lab(f / 2, -4.5, 'f', cA); lab(-2.5, G / 2, 'G', cA, 'right'); lab((f + b) / 2, 2.2, 'b − f', cB); lab(b + 2.5, -B / 2, 'B', cB, 'left'); }
+      // Strahlen
+      ctx.lineWidth = 1.8; ctx.strokeStyle = pair === '1' ? tok('--fg') : rgba(tok('--muted'), 0.6); ctx.beginPath(); ctx.moveTo(X(-g), Y(G)); ctx.lineTo(X(b), Y(-B)); ctx.stroke();
+      ctx.strokeStyle = pair === '2' ? tok('--fg') : rgba(tok('--muted'), 0.6); ctx.beginPath(); ctx.moveTo(X(-g), Y(G)); ctx.lineTo(X(0), Y(G)); ctx.lineTo(X(b), Y(-B)); ctx.stroke();
+      arrow(ctx, X(-g), Y(0), X(-g), Y(G), tok('--bin2'), 3, 9); arrow(ctx, X(b), Y(0), X(b), Y(-B), tok('--elec'), 3, 9);
+      for (const [x, t] of [[-f, 'F'], [f, "F'"]]) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(X(x), cy, 3.5, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(t, X(x), cy + (x > 0 && pair === '2' ? -8 : 16)); }
+      ctx.font = `600 14px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(pair === '1' ? `B/G = b/g   (Scheitel in O)` : `B/G = (b − f)/f   (Scheitel in F′)`, 10, 18);
+      ctx.font = `12px ${MONO}`; ctx.fillStyle = tok('--muted'); ctx.fillText(`g = ${g}, f = ${f}, b = ${nf(b, 1)}, B/G = ${nf(B / G, 2)}`, 10, h - 8);
+    }
+  });
+  ip.addEventListener('change', () => m.draw()); ig.addEventListener('input', () => m.draw()); m.draw();
 })();
 </script>
 <script>

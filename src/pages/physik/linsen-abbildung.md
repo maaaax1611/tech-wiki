@@ -64,7 +64,33 @@ Ein Bildpunkt lässt sich mit drei Strahlen konstruieren, zwei genügen:
 2. Der **Mittelpunktstrahl** durch die Linsenmitte bleibt unabgelenkt.
 3. Der **Brennpunktstrahl** durch den vorderen Brennpunkt F läuft hinter der Linse parallel zur Achse.
 
-Aus ähnlichen Dreiecken folgt $\frac{B}{G} = \frac{b}{g}$ und $\frac{B}{G} = \frac{b-f}{f} = \frac{b}{f} - 1$. Gleichsetzen und durch b teilen ergibt die **Abbildungsgleichung**:
+::: widget li-03-abbildung
+
+### Herleitung der Abbildungsgleichung
+
+Die Abbildungsgleichung folgt aus zwei Paaren ähnlicher Dreiecke. Beide Paare haben einen gemeinsamen Scheitel, an dem sich zwei Geraden kreuzen; das ist genau die Situation des Strahlensatzes. G und B sind hier Beträge; dass das Bild auf dem Kopf steht, drückt später das Minus in β = −b/g aus.
+
+**Paar 1, am Mittelpunktstrahl.** Der Strahl von der Pfeilspitze durch die Linsenmitte O läuft geradeaus bis zur Bildspitze. Vor der Linse bilden Gegenstand, Achse und Strahl ein rechtwinkliges Dreieck mit den Katheten g (auf der Achse) und G. Hinter der Linse bilden Bild, Achse und Strahl eines mit b und B. Der Scheitel beider Dreiecke ist O, also:
+
+$$
+\frac{B}{G} = \frac{b}{g}
+$$
+
+**Paar 2, am Parallelstrahl.** Der Strahl läuft parallel zur Achse in der Höhe G zur Linse und dann durch F′ zur Bildspitze. Zwischen Linse und F′ bildet er mit Linse und Achse ein Dreieck mit den Katheten G (an der Linse) und f. Hinter F′ bildet er mit Achse und Bild eines mit b − f und B. Der Scheitel beider Dreiecke ist F′, also:
+
+$$
+\frac{B}{G} = \frac{b-f}{f} = \frac{b}{f} - 1
+$$
+
+::: widget li-08-strahlensatz
+
+**Gleichsetzen.** Beide Ausdrücke beschreiben dasselbe Verhältnis B/G:
+
+$$
+\frac{b}{g} = \frac{b}{f} - 1 \quad \Big| : b \qquad \Rightarrow \qquad \frac{1}{g} = \frac{1}{f} - \frac{1}{b}
+$$
+
+Umgestellt ergibt das die **Abbildungsgleichung**:
 
 $$
 \frac{1}{f} = \frac{1}{g} + \frac{1}{b}
@@ -81,7 +107,6 @@ $$
 x\,x' = f^2
 $$
 
-::: widget li-03-abbildung
 
 ### Brechkraft
 

@@ -1,0 +1,42 @@
+<!-- title: Herleitung der Abbildungsgleichung mit dem Strahlensatz
+     lib: li -->
+<figure class="fig">
+<canvas aria-label="Bildkonstruktion an einer Sammellinse, in der jeweils ein Paar ähnlicher Dreiecke farbig hervorgehoben ist. Paar 1 liegt am Mittelpunktstrahl mit dem gemeinsamen Scheitel in der Linsenmitte, Paar 2 am Parallelstrahl mit dem gemeinsamen Scheitel im Brennpunkt F′. Die Seitenlängen g, G, b, B, f und b minus f sind beschriftet." class="c-li8" id="cv-li8" role="img"></canvas>
+<div class="ctrls">
+<div class="ctrl"><div class="lab"><label for="li8-p">Dreieckspaar</label></div><select id="li8-p"><option value="1">1: am Mittelpunktstrahl</option><option value="2">2: am Parallelstrahl</option></select></div>
+<div class="ctrl"><div class="lab"><label for="li8-g">Gegenstandsweite g</label><output id="li8-g-o"></output></div><input id="li8-g" max="160" min="55" step="1" type="range" value="100"/></div>
+</div>
+<figcaption><b>Abb.</b> <b>Paar 1:</b> Der Mittelpunktstrahl geht ungebrochen durch die Linsenmitte O. Links bildet er mit Achse und Gegenstand ein rechtwinkliges Dreieck mit den Katheten g und G, rechts mit Achse und Bild eines mit b und B. Beide haben den Scheitel O gemeinsam (Scheitelwinkel), also gilt nach dem Strahlensatz \(B/G = b/g\). <b>Paar 2:</b> Der Parallelstrahl trifft die Linse in der Höhe G und läuft durch F′. Vor F′ bildet er mit Linse und Achse ein Dreieck mit den Katheten f und G, hinter F′ mit Achse und Bild eines mit b − f und B. Gemeinsamer Scheitel ist F′, also \(B/G = (b-f)/f\).</figcaption>
+</figure>
+<script>
+/* ---------- Strahlensatz ---------- */
+(() => {
+  const c = $('#cv-li8'), ip = $('#li8-p'), ig = $('#li8-g'), f = 40, G = 22;
+  const m = reg({ el: c, anim: false,
+    draw() {
+      const { ctx, w, h } = fit(c), g = +ig.value, pair = ip.value; $('#li8-g-o').textContent = `${g} mm`;
+      const b = 1 / (1 / f - 1 / g), B = G * b / g; // Betrag der Bildgröße, Bild liegt unter der Achse
+      const span = g + b + 30, sc = Math.min((w - 30) / span, (h - 50) / (G + B + 10)), cx = 15 + (g + 12) * sc, cy = 26 + (h - 46 - (G + B) * sc) / 2 + G * sc, X = x => cx + x * sc, Y = y => cy - y * sc;
+      ctx.strokeStyle = tok('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      ctx.strokeStyle = tok('--elec'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(0), Y(G + 6)); ctx.lineTo(X(0), Y(-B - 6)); ctx.stroke();
+      const tri = (pts, col) => { ctx.fillStyle = rgba(col, 0.28); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+      const lab = (x, y, t, col, al = 'center') => { ctx.fillStyle = col; ctx.font = `600 13px ${MONO}`; ctx.textAlign = al; ctx.fillText(t, X(x), Y(y)); };
+      const cA = tok('--accent'), cB = tok('--hole');
+      if (pair === '1') { tri([[-g, 0], [-g, G], [0, 0]], cA); tri([[0, 0], [b, 0], [b, -B]], cB);
+        lab(-g / 2, -4.5, 'g', cA);
+        lab(-g - 2.5, G / 2, 'G', cA, 'right'); lab(b / 2, 2.2, 'b', cB); lab(b + 2.5, -B / 2, 'B', cB, 'left'); lab(0, 3, 'O', tok('--fg')); }
+      else { tri([[0, 0], [0, G], [f, 0]], cA); tri([[f, 0], [b, 0], [b, -B]], cB);
+        lab(f / 2, -4.5, 'f', cA); lab(-2.5, G / 2, 'G', cA, 'right'); lab((f + b) / 2, 2.2, 'b − f', cB); lab(b + 2.5, -B / 2, 'B', cB, 'left'); }
+      // Strahlen
+      ctx.lineWidth = 1.8; ctx.strokeStyle = pair === '1' ? tok('--fg') : rgba(tok('--muted'), 0.6); ctx.beginPath(); ctx.moveTo(X(-g), Y(G)); ctx.lineTo(X(b), Y(-B)); ctx.stroke();
+      ctx.strokeStyle = pair === '2' ? tok('--fg') : rgba(tok('--muted'), 0.6); ctx.beginPath(); ctx.moveTo(X(-g), Y(G)); ctx.lineTo(X(0), Y(G)); ctx.lineTo(X(b), Y(-B)); ctx.stroke();
+      arrow(ctx, X(-g), Y(0), X(-g), Y(G), tok('--bin2'), 3, 9); arrow(ctx, X(b), Y(0), X(b), Y(-B), tok('--elec'), 3, 9);
+      for (const [x, t] of [[-f, 'F'], [f, "F'"]]) { ctx.fillStyle = tok('--fg'); ctx.beginPath(); ctx.arc(X(x), cy, 3.5, 0, 2 * Math.PI); ctx.fill(); ctx.font = `12px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(t, X(x), cy + (x > 0 && pair === '2' ? -8 : 16)); }
+      ctx.font = `600 14px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = tok('--fg');
+      ctx.fillText(pair === '1' ? `B/G = b/g   (Scheitel in O)` : `B/G = (b − f)/f   (Scheitel in F′)`, 10, 18);
+      ctx.font = `12px ${MONO}`; ctx.fillStyle = tok('--muted'); ctx.fillText(`g = ${g}, f = ${f}, b = ${nf(b, 1)}, B/G = ${nf(B / G, 2)}`, 10, h - 8);
+    }
+  });
+  ip.addEventListener('change', () => m.draw()); ig.addEventListener('input', () => m.draw()); m.draw();
+})();
+</script>
